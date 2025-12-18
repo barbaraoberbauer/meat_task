@@ -1,0 +1,189 @@
+{
+    "styles": [
+        {
+            "name": "defaults",
+            "mainClass": [],
+            "txtClass": [],
+            "boxClass": [],
+            "labelClass": [],
+            "btnClass": [],
+            "btnTxt": [],
+            "btnSel": [],
+            "btnNotSel": []
+        },
+        {
+            "name": "cellBox",
+            "mainClass": [
+                "w3-padding-small"
+            ],
+            "txtClass": [
+                "w3-light-gray",
+                "w3-round-large"
+            ],
+            "boxClass": [
+                "w3-gray",
+                "w3-round-large"
+            ],
+            "boxType": "closed"
+        },
+        {
+            "name": "imgBox",
+            "mainClass": [
+                "w3-padding-small"
+            ],
+            "txtClass": [
+                "w3-white"
+            ],
+            "boxClass": [],
+            "boxType": "open"
+        },
+        {
+            "name": "label",
+            "width": "0",
+            "labelClass": [],
+            "height": "50px"
+        },
+        {
+            "name": "button",
+            "btnClass": [
+                "w3-button",
+                "w3-block",
+                "w3-border",
+                "w3-border-gray",
+                "w3-round-large"
+            ],
+            "btnTxt": [],
+            "btnSel": [
+                "w3-black"
+            ],
+            "btnNotSel": [
+                "w3-red"
+            ],
+            "height": [],
+            "width": []
+        }
+    ],
+    "opt": [
+        {
+            "name": "A",
+            "label": "WM775611",
+            "width": "30%"
+        },
+        {
+            "name": "B",
+            "label": "WM726489",
+            "width": "30%"
+        }
+    ],
+    "attr": [
+        {
+            "name": "img",
+            "label": "",
+            "height": "150px"
+        },
+        {
+            "name": "price",
+            "label": "",
+            "height": "60px"
+        },
+        {
+            "name": "cons",
+            "label": "",
+            "height": "60px"
+        },
+        {
+            "name": "pop",
+            "label": "",
+            "height": "60px"
+        }
+    ],
+    "cell": [
+        {
+            "A": {
+                "var": "A_img",
+                "txt": "<img src='imgs\/wm1.png' alt='Washing Machine A' style='max-height: 120px'>",
+                "box": "A_img",
+                "style": "imgBox"
+            },
+            "B": {
+                "var": "B_img",
+                "txt": "<img src='imgs\/wm2.png' alt='Washing Machine B' style='max-height: 120px'>",
+                "box": "B_img",
+                "style": "imgBox"
+            }
+        },
+        {
+            "A": {
+                "var": "A1",
+                "txt": "939 EUR<br><span style='color: #adadad;'>including VAT<\/span>",
+                "box": "Purchase Price",
+                "style": "cellBox"
+            },
+            "B": {
+                "var": "B1",
+                "txt": "1349 EUR<br><span style='color: #adadad;'>including VAT<\/span>",
+                "box": "Purchase Price",
+                "style": "cellBox"
+            }
+        },
+        {
+            "A": {
+                "var": "A2",
+                "txt": "220 kWh <span style='color: #adadad;'>per year<\/span> + 11,200?l <span style='color: #adadad;'>per year<\/span>",
+                "box": "Energy + Water Consumption",
+                "style": "cellBox"
+            },
+            "B": {
+                "var": "B2",
+                "txt": "190 kWh <span style='color: #adadad;'>per year<\/span> + 10,300?l <span style='color: #adadad;'>per year<\/span>",
+                "box": "Energy + Water Consumption",
+                "style": "cellBox"
+            }
+        },
+        {
+            "A": {
+                "var": "A3",
+                "txt": "among the 10 most sold<br><span style='color: #adadad;'>washing machines<\/span>",
+                "box": "Popularity",
+                "style": "cellBox"
+            },
+            "B": {
+                "var": "B3",
+                "txt": "among the 10 most sold<br><span style='color: #adadad;'>washing machines<\/span>",
+                "box": "Popularity",
+                "style": "cellBox"
+            }
+        }
+    ],
+    "delay": {
+        "var": [],
+        "delays": []
+    },
+    "optOrders": [
+        {
+            "name": "cond_perm",
+            "opt": [
+                "B",
+                "A"
+            ],
+            "attr": [
+                "img",
+                "price",
+                "cons",
+                "pop"
+            ]
+        }
+    ],
+    "sets": [
+        {
+            "name": "dynSet",
+            "optOrder": [
+                "cond_perm"
+            ],
+            "layout": "optionCol",
+            "buttons": "on",
+            "displayLabels": "optOnly",
+            "addedVars": []
+        }
+    ]
+}
