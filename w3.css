@@ -90,6 +90,12 @@ body {
     color: #343a40 !important;
 }
 
+.box-info {
+    color: #adadad;
+    font-size: 13px;
+    /* font-weight: lighter; */
+}
+
 article,
 aside,
 details,

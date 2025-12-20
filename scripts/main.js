@@ -546,7 +546,7 @@ function insertStimuli(
                 $('#' + cellSelector + '_txt').append(txtSelector);
               } else {
                 $('#' + cellSelector + '_txt').append(
-                  '<div class="w3-display-middle"><p>' +
+                  '<div class="w3-display-middle" style="width: 90%"><p>' +
                     txtSelector +
                     '</p></div>'
                 );
@@ -562,7 +562,7 @@ function insertStimuli(
                 $('#' + cellSelector + '_box').append(boxLabelSelector);
               } else {
                 $('#' + cellSelector + '_box').append(
-                  '<div class="w3-display-middle"><p>' +
+                  '<div class="w3-display-middle" style="width: 90%"><p>' +
                     boxLabelSelector +
                     '</p></div>'
                 );

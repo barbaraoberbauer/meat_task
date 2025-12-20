@@ -49,7 +49,7 @@ while (($row = fgetcsv(stream: $csv, separator: ';')) !== false) {
 fclose(stream: $csv);
 
 // Load JSON config and update with trial data
-$jsonPath = './data/config.json';
+$jsonPath = './data/config_t1.json';
 $jsonData = file_get_contents(filename: $jsonPath);
 $jsonData = json_decode(json: $jsonData, associative: true);
 // update opt name 
@@ -159,7 +159,7 @@ $_SESSION['trialWasVisited'] = true;
             o = $("#condnum").val();
             if (o < 0) { o = "random" };
 
-            generateTrial("data/config.json", "dynSet", o);
+            generateTrial("data/config_t1.json", "dynSet", o);
 
             //function that starts the page
             $(document).ready(function () {
