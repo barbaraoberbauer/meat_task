@@ -1,5 +1,54 @@
 # read me
 
+## URL Parameters
+
+`?subject=test12&condnum=3&condvar=rating&permnum=4`
+
+## Experiment variables
+
+Add variables to the URL to pass them to the experiment.  
+`http://[domain]/[folder]/[file].php?subject=[subjname]&condnum=[condition number]` etc  
+
+> The filename is not necessary in this case,
+because `index.php` is called by default.
+
+The following variables are recommended to set in the URL.  
+If not set, default, random or previously existing session values
+will be used.
+
+- `subject`: Name or ID of subject
+  - if no url-parameter available, takes session variable if previously set
+  - defaults to: anonymous
+- `condnum`: Number of the condition
+  - Conditions:
+    1. control
+    2. replacement
+    3. addition
+  - if no url-parameter available, takes session variable if previously set
+  - defaults to: 1
+- `condvar`: Variable for attribute translation
+  - only necessary if condnum is 2 or 3
+    - otherwise no impact if condnum is 1
+    - sets whether translation variable is 'rating' or 'emission'
+  - if no url-parameter available, takes session variable if previously set
+  - if no url or session variable present, defaults to randomly one of both values
+- `permnum`: A number to set one of the possible attribute permutations
+  - if no url-parameter available, takes session variable if previously set
+  - if no url or session variable present, defaults to randomly one value
+
+The following variables can not be set in the URL.  
+They are only used inside the sessions.
+
+- `timePoint`: 1 for first session and 2 for second session
+- `trialNum`: The number of the current trial 1-15 (two times, for session 1 and 2)
+- `orderOfTrials`: Random permutation of [1...15] to select CSV data
+
+> All variables are only set in the file index.php.  
+> After that, URL-parameters are ignored and session variables are used.
+>
+> This could mean, that the participant could change url-parameters
+> before or while on index.php.
+
 ## mouselabWEB20
 
 This project is based on the development version of

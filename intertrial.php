@@ -4,15 +4,9 @@
 <?php
 session_start();
 
-$subject = $_SESSION['subject'] ?? 'anonymous';
+$subject = $_SESSION['subject'];
+$condnum = $_SESSION['condnum'];
 $trialNum = $_SESSION['trialNum'];
-
-# condition number
-// Get from URL parameter, else from session, else default to 1
-// Ensure condnum is between 1 and 6
-$condnum = $_GET["condnum"] ?? $_SESSION['condnum'] ?? 1;
-$condnum = ($condnum < 1) ? 1 : $condnum;
-$condnum = ($condnum > 6) ? 6 : $condnum;
 
 // Increase trial number by one but only 
 // if the previous page was the trial page

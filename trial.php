@@ -2,34 +2,116 @@
 <html>
 
 <?php
+// start session
 session_start();
+?>
 
-// set trial variables
-$subject = $_SESSION['subject'] ?? 'anonymous';
+<!-- ESSENTIAL VARIABLES FOR ALL TRIALS -->
+<!---------------------------------------->
+<?php
+// name or id of the subject
+$subject = $_SESSION['subject'];
+
+// list of trial numbers in random order
+// the csv file has 15 rows, each with a fixed trial number [1-15]
+// these numbers are randomly ordered
 $orderOfTrials = $_SESSION['orderOfTrials'];
+
+// current trial number
+// starts at 1 and goes to 15
+// counts the number of trials completed in the current time point
 $trialNum = $_SESSION['trialNum'];
 
+// the time point is meant to be 1 or 2 only
+// 1: first session -> same task for all participants
+// 2: second session -> task varies by condition
+$timePoint = $_SESSION['timePoint'];
+
 # condition number
-// Get from URL parameter, else from session, else default to 1
-// Ensure condnum is between 1 and 6
-$condnum = $_GET["condnum"] ?? $_SESSION['condnum'] ?? 1;
+// Ensure condnum is between 1 and 3
+// condition: 1 = control, 2 = replacement, 3 = addition
+$condnum = $_SESSION['condnum'];
 $condnum = ($condnum < 1) ? 1 : $condnum;
-$condnum = ($condnum > 6) ? 6 : $condnum;
+$condnum = ($condnum > 3) ? 3 : $condnum;
+?>
 
-// Define condition permutations
-// Each condition number maps to a specific order of attributes
-// as long as the condnum stays the same for a subject, 
-//  the attribute order will stay the same across trials
-$cond_perms = [
-    1 => ["img", "price", "cons", "pop"],
-    2 => ["img", "price", "pop", "cons"],
-    3 => ["img", "cons", "price", "pop"],
-    4 => ["img", "cons", "pop", "price"],
-    5 => ["img", "pop", "price", "cons"],
-    6 => ["img", "pop", "cons", "price"]
-];
+<!-- PERMUTATION OF ATTRIBUTE ORDER -->
+<!------------------------------------>
+<?php
+// permutation number
+// determines which permutation of attribute order is used
+$permnum = $_SESSION['permnum'];
 
-// get data from csv file for current trial
+// Ensure permnum is within valid range based on condnum
+// in time point 1, permnum should be between 1 and 6
+// For condnum 1 or 2, permnum should be between 1 and 6
+// only in (time point 2 AND condnum 3), permnum can be up to 24
+$maxPerm = ($timePoint == 2 && $condnum == 3) ? 24 : 6;
+$permnum = ($permnum < 1) ? 1 : $permnum;
+$permnum = ($permnum > $maxPerm) ? $maxPerm : $permnum;
+
+// Each permutation number maps to a specific order of attributes
+// as long as the permnum stays the same for a subject, 
+// the attribute order will stay the same across trials
+if ($timePoint == 1 || $condnum == 1) {
+    // base permutations for time point 1 and control condition
+    $cond_perms = [
+        1 => ["img", "price", "cons", "pop"],
+        2 => ["img", "price", "pop", "cons"],
+        3 => ["img", "cons", "price", "pop"],
+        4 => ["img", "cons", "pop", "price"],
+        5 => ["img", "pop", "price", "cons"],
+        6 => ["img", "pop", "cons", "price"]
+    ];
+} else {
+    // time point / session 2
+    if ($condnum == 2) {
+        // replacement 
+        // same as control but with condvar replacing 'cons'
+        $cond_perms = [
+            1 => ["img", "price", "attr_trnsl", "pop"],
+            2 => ["img", "price", "pop", "attr_trnsl"],
+            3 => ["img", "attr_trnsl", "price", "pop"],
+            4 => ["img", "attr_trnsl", "pop", "price"],
+            5 => ["img", "pop", "price", "attr_trnsl"],
+            6 => ["img", "pop", "attr_trnsl", "price"]
+        ];
+    } else if ($condnum == 3) {
+        // addition condition
+        $cond_perms = [
+            1 => ["img", "price", "attr_trnsl", "cons", "pop"],
+            2 => ["img", "price", "attr_trnsl", "pop", "cons"],
+            3 => ["img", "price", "cons", "attr_trnsl", "pop"],
+            4 => ["img", "price", "cons", "pop", "attr_trnsl"],
+            5 => ["img", "price", "pop", "attr_trnsl", "cons"],
+            6 => ["img", "price", "pop", "cons", "attr_trnsl"],
+            7 => ["img", "attr_trnsl", "price", "cons", "pop"],
+            8 => ["img", "attr_trnsl", "price", "pop", "cons"],
+            9 => ["img", "attr_trnsl", "cons", "price", "pop"],
+            10 => ["img", "attr_trnsl", "cons", "pop", "price"],
+            11 => ["img", "attr_trnsl", "pop", "price", "cons"],
+            12 => ["img", "attr_trnsl", "pop", "cons", "price"],
+            13 => ["img", "cons", "price", "attr_trnsl", "pop"],
+            14 => ["img", "cons", "price", "pop", "attr_trnsl"],
+            15 => ["img", "cons", "attr_trnsl", "price", "pop"],
+            16 => ["img", "cons", "attr_trnsl", "pop", "price"],
+            17 => ["img", "cons", "pop", "price", "attr_trnsl"],
+            18 => ["img", "cons", "pop", "attr_trnsl", "price"],
+            19 => ["img", "pop", "price", "attr_trnsl", "cons"],
+            20 => ["img", "pop", "price", "cons", "attr_trnsl"],
+            21 => ["img", "pop", "attr_trnsl", "price", "cons"],
+            22 => ["img", "pop", "attr_trnsl", "cons", "price"],
+            23 => ["img", "pop", "cons", "price", "attr_trnsl"],
+            24 => ["img", "pop", "cons", "attr_trnsl", "price"]
+        ];
+    }
+}
+?>
+
+<!-- LOAD DATA FOR CURRENT TRIAL -->
+<!--------------------------------->
+<?php
+// load trial data from csv file
 $csvPath = './data/trial.csv';
 $csv = fopen(filename: $csvPath, mode: 'r');
 $header = fgetcsv(stream: $csv, separator: ';'); // read header row
@@ -37,8 +119,10 @@ $header = fgetcsv(stream: $csv, separator: ';'); // read header row
 // Get the trial number we need from the randomized order
 $fixedTrialNumber = $orderOfTrials[$trialNum - 1]; // -1 because array is 0-indexed
 
-// Find the row with the matching trial number
+// variable to hold trial data
 $trialData = null;
+
+// Find the row with the matching trial number
 while (($row = fgetcsv(stream: $csv, separator: ';')) !== false) {
     if ($row[0] == $fixedTrialNumber) { // Assumes trial number is in first column
         // Convert to associative array using header row
@@ -47,44 +131,95 @@ while (($row = fgetcsv(stream: $csv, separator: ';')) !== false) {
     }
 }
 fclose(stream: $csv);
+?>
+
+<!-- LOAD AND PREPARE JSON CONFIG FOR CURRENT TRIAL -->
+<!---------------------------------------------------->
+<?php
+// Path to JSON config file
+$json_config_path = './data/trial_config.json';
 
 // Load JSON config and update with trial data
-$jsonPath = './data/config_t1.json';
-$jsonData = file_get_contents(filename: $jsonPath);
-$jsonData = json_decode(json: $jsonData, associative: true);
-// update opt name 
-$jsonData['opt'][0]['label'] = $trialData['name_A'];
-$jsonData['opt'][1]['label'] = $trialData['name_B'];
-// update attribute values
-$jsonData['cell'][1]['A']['txt'] = $trialData['price_A_str'];
-$jsonData['cell'][1]['B']['txt'] = $trialData['price_B_str'];
-$jsonData['cell'][2]['A']['txt'] = $trialData['cons_A_str'];
-$jsonData['cell'][2]['B']['txt'] = $trialData['cons_B_str'];
-$jsonData['cell'][3]['A']['txt'] = $trialData['pop_A_str'];
-$jsonData['cell'][3]['B']['txt'] = $trialData['pop_B_str'];
-// update opt order 
-$opt_order = $trialData['opt_order_left'] == "A" ? ["A", "B"] : ["B", "A"];
-$jsonData['optOrders'][0]['opt'] = $opt_order;
-// update attribute order based on condnum
-$jsonData['optOrders'][0]['attr'] = $cond_perms[$condnum];
-// Save updated JSON to file again 
-file_put_contents(
-    filename: $jsonPath,
-    data: json_encode(value: $jsonData, flags: JSON_PRETTY_PRINT)
-);
+$json_config = file_get_contents(filename: $json_config_path);
+$json_config = json_decode(json: $json_config, associative: true);
+?>
 
-// Define next page (intertrial or end of task)
-// If trialNum is less then or equal the maximum number of trials, 
-// then the next page should be the inter trial page.
-// Else, the next page should proceed the experiment to the post trial stage.
-$nextPage = $trialNum < 15 ? "intertrial.php" : "thanks.html";
+<!-- UPDATE JSON CONFIG WITH TRIAL DATA -->
+<!---------------------------------------->
+<?php
+// update opt name 
+// the names of the two options (washing machine models)
+$json_config['opt'][0]['label'] = $trialData['name_A'];
+$json_config['opt'][1]['label'] = $trialData['name_B'];
+
+// update attribute values (price, cons, pop)
+$json_config['cell'][1]['A']['txt'] = $trialData['price_A_str'];
+$json_config['cell'][1]['B']['txt'] = $trialData['price_B_str'];
+$json_config['cell'][2]['A']['txt'] = $trialData['cons_A_str'];
+$json_config['cell'][2]['B']['txt'] = $trialData['cons_B_str'];
+$json_config['cell'][3]['A']['txt'] = $trialData['pop_A_str'];
+$json_config['cell'][3]['B']['txt'] = $trialData['pop_B_str'];
+
+// update opt order 
+// the order in which to display options A and B
+$opt_order = $trialData['opt_order_left'] == "A" ? ["A", "B"] : ["B", "A"];
+$json_config['optOrders'][0]['opt'] = $opt_order;
+
+// update attribute order based on permutation number
+$json_config['optOrders'][0]['attr'] = $cond_perms[$permnum];
+?>
+
+<!-- ATTRIBUTE TRANSLATION FOR CONDITION 2 OR 3 -->
+<!------------------------------------------------>
+<?php
+// the condition variable is either 'rating' or 'emission'
+// it determines which attribute is added or replaced in time point 2
+if ($timePoint == 2 && ($condnum == 2 || $condnum == 3)) {
+    // update for attribute translation (replacement or addition)
+    switch ($_SESSION['condvar']) {
+        case 'rating':
+            $json_config['cell'][4]['A']['txt'] = $trialData['rating_A_str'];
+            $json_config['cell'][4]['B']['txt'] = $trialData['rating_B_str'];
+            $json_config['cell'][4]['A']['box'] = 'Environmental Friendliness Rating';
+            $json_config['cell'][4]['B']['box'] = 'Environmental Friendliness Rating';
+            break;
+        case 'emission':
+            $json_config['cell'][4]['A']['txt'] = $trialData['emission_A_str'];
+            $json_config['cell'][4]['B']['txt'] = $trialData['emission_B_str'];
+            $json_config['cell'][4]['A']['box'] = 'Carbon Emission';
+            $json_config['cell'][4]['B']['box'] = 'Carbon Emission';
+            break;
+    }
+}
+?>
+
+<!-- Save updated JSON config back to file -->
+<!------------------------------------------->
+<?php
+file_put_contents(
+    filename: $json_config_path,
+    data: json_encode(value: $json_config, flags: JSON_PRETTY_PRINT)
+);
+?>
+
+<!-- DETERMINE NEXT PAGE -->
+<!------------------------->
+<?php
+// If at end of time point 1, go to new_session.php
+// If at end of time point 2, go to thanks.html
+// Otherwise, go to intertrial.html
+$nextPage = "intertrial.php";
+if ($trialNum == 15 && $timePoint == 1) {
+    $nextPage = "new_session.php";
+} else if ($trialNum == 15 && $timePoint == 2) {
+    $nextPage = "thanks.html";
+}
 
 // Create a session variable that confirms that the trial page has been visited
 // This variable will be used on the inter trial page again. 
 // It is necessary to prevent participants from rushing through the experiment
 // by refreshing the inter trial page
 $_SESSION['trialWasVisited'] = true;
-
 ?>
 
 <head>
@@ -120,7 +255,7 @@ $_SESSION['trialWasVisited'] = true;
         <input type=hidden id="condnum" name="condnum" value="<?php echo $condnum ?>">
         <input type=hidden name="trialNum" value=<?php echo $trialNum; ?>>
         <input type=hidden name="fixedTrialNum" value=<?php echo $orderOfTrials[$trialNum - 1]; ?>>
-        <input type=hidden name="condPermutation" value=<?php echo implode("_", $cond_perms[$condnum]); ?>>
+        <input type=hidden name="condPermutation" value=<?php echo implode("_", $cond_perms[$permnum]); ?>>
         <input type="hidden" name="price_A" value="<?php echo $trialData['price_A']; ?>">
         <input type="hidden" name="price_B" value="<?php echo $trialData['price_B']; ?>">
         <input type="hidden" name="cons_A" value="<?php echo $trialData['cons_A']; ?>">
@@ -129,6 +264,8 @@ $_SESSION['trialWasVisited'] = true;
         <input type="hidden" name="pop_B" value="<?php echo $trialData['pop_B']; ?>">
         <input type="hidden" name="emission_A" value="<?php echo $trialData['emission_A']; ?>">
         <input type="hidden" name="emission_B" value="<?php echo $trialData['emission_B']; ?>">
+        <input type="hidden" name="rating_A" value="<?php echo $trialData['rating_A']; ?>">
+        <input type="hidden" name="rating_B" value="<?php echo $trialData['rating_B']; ?>">
         <input type="hidden" name="opt_order_left" value="<?php echo $trialData['opt_order_left']; ?>">
 
         <div class="cont-box">
@@ -159,7 +296,7 @@ $_SESSION['trialWasVisited'] = true;
             o = $("#condnum").val();
             if (o < 0) { o = "random" };
 
-            generateTrial("data/config_t1.json", "dynSet", o);
+            generateTrial(<?php echo json_encode($json_config_path); ?>, "dynSet", o);
 
             //function that starts the page
             $(document).ready(function () {
