@@ -6,6 +6,7 @@ session_start();
 <!-- THESE CAN BE OVERRIDDEN BY URL PARAMETERS -->
 <!-- OTHERWISE THEY USE DEFAULTS, RANDOMIZATION, OR VALUES FROM PREVIOUS SESSIONS -->
 <?php
+
 // Set subject ID from Prolific PID if available
 if (!empty($_GET['PROLIFIC_PID'])) {
     $subject = $_GET['PROLIFIC_PID'];
@@ -26,20 +27,13 @@ $_SESSION['condnum'] = $condnum;
 $condvar = 'rating';
 $_SESSION['condvar'] = $condvar;
 
-// set permutation number
-if (isset($_GET['permnum'])) {
-    $permnum = $_GET['permnum'];
-    $_SESSION['permnum'] = $permnum;
-} else {
-    $permnum = $_SESSION['permnum'] ?? -1;
-    if ($permnum === -1) {
-        // randomly assign permnum based on condnum
-        // if condnum is 1 (control) or 2 (replacement), permnum is between 1 and 6
-        // if condnum is 3 (addition), permnum is between 1 and 24
-        $permnum = $condnum == 3 ? rand(min: 1, max: 24) : rand(min: 1, max: 6);
-    }
-    $_SESSION['permnum'] = $permnum;
-}
+// Set attribute order
+// In Session 1, three attributes are displayed, hence there are
+// 6 possible orders
+// Randomly assign order
+$permnum = rand(min: 1, max: 6);
+$_SESSION['permnum'] = $permnum;
+
 ?>
 
 <!-- FOLLOWING VARIABLES ARE INITIALIZED ONLY ONCE PER SESSION -->
