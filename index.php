@@ -6,12 +6,12 @@ session_start();
 <!-- THESE CAN BE OVERRIDDEN BY URL PARAMETERS -->
 <!-- OTHERWISE THEY USE DEFAULTS, RANDOMIZATION, OR VALUES FROM PREVIOUS SESSIONS -->
 <?php
-// set subject
-// Get from URL parameter, else from session, else default to 'anonymous'
-if (isset($_GET['PROLIFIC_PID'] && !empty($_GET['PROLIFIC_PID'])) {
+// Set subject ID from Prolific PID if available
+if (!empty($_GET['PROLIFIC_PID'])) {
     $subject = $_GET['PROLIFIC_PID'];
     $_SESSION['subject'] = $subject;
 } else {
+    // Use existing session value or default to 'anonymous'
     $subject = $_SESSION['subject'] ?? 'anonymous';
     $_SESSION['subject'] = $subject;
 }
