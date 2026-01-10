@@ -145,8 +145,8 @@ $_SESSION['trialWasVisited'] = true;
 ?>
 
 <head>
-    <title>MlWeb2</title>
-    <meta lang="en">
+    <title>Experiment</title>
+    <html lang="en">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script type="text/javascript" src="scripts/main.js"></script>
@@ -169,9 +169,11 @@ $_SESSION['trialWasVisited'] = true;
 
         <INPUT type=hidden id='processData' name="procdata" value="">
         <!-- set all variables here -->
-        <input id="expName" type=hidden name="expname" value="t1_barb">
+        <input id="expName" type=hidden name="expname" value="trial">
         <input type=hidden name="nextURL" value="<?php echo $nextPage; ?>">
         <input type=hidden name="to_email" value="">
+	<input id= "trial" type="hidden" name="trial" value="<?php echo $trialNum ?>">
+
         <!-- additional variables to save -->
         <input type=hidden name="subject" value="<?php echo $subject ?>">
         <input type=hidden id="condnum" name="condnum" value="<?php echo $condnum ?>">
