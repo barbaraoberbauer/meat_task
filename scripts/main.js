@@ -56,16 +56,21 @@ var jsonFile = '';
 var set = '';
 
 //Main function to call from LimeSurvey or standalon HTML page --> jsonIdentifier is the filename, trialIdentifier is the name of the set element (trial) to call
-function generateTrial(jsonUrl, trialIdentifier, orderNum) {
-  //store values for datafile
-  jsonFile = jsonUrl;
-  set = trialIdentifier;
-  //retrieve data from json file
-  var retrieveData = $.getJSON(jsonUrl);
+function generateTrial(jsonInput, trialIdentifier, orderNum) {
+    // store values for datafile
+    jsonFile = jsonInput;
+    set = trialIdentifier;
 
-  retrieveData.done(function (JSONdata) {
-    interpreter(JSONdata, trialIdentifier, orderNum);
-  });
+    if (typeof jsonInput === "string") {
+        // original behavior: fetch JSON from a file
+        var retrieveData = $.getJSON(jsonInput);
+        retrieveData.done(function (JSONdata) {
+            interpreter(JSONdata, trialIdentifier, orderNum);
+        });
+    } else {
+        // new behavior: jsonInput is already a JS object
+        interpreter(jsonInput, trialIdentifier, orderNum);
+    }
 }
 
 //Main function calling all subfunctions
