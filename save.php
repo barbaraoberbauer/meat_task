@@ -19,16 +19,17 @@
 //    along with this program; if not, write to the Free Software
 //    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
-include('mlwebdb.inc.php');
-session_start();
+// include database connection and start session
+include('mlwebdb.inc.php'); // contains MySCL connectin ($link) and database table name ($table)
+session_start(); // access to $_SESSION[...]
 
 $expname = "";
 $subject = "";
 $condnum = "";
 $choice = "";
-$procdata = "";
+$procdata = ""; // will hold the trial-by-trial CSV data
 $nextURL = "";
-$addvar = "";
+$addvar = ""; // store extra form fields not explicitly handled
 $adddata = "";
 
 foreach ($_POST as $key => $value) { 
@@ -42,6 +43,9 @@ foreach ($_POST as $key => $value) {
 			case "condnum":
 				$condnum= $value;
 				break;
+			case "trial":          // <<< ADD THIS
+            			$trial = $value;
+            			break;
 			case "choice":
 				$choice= $value;
 				break;
@@ -59,18 +63,21 @@ foreach ($_POST as $key => $value) {
 			$adddata .= "\"".mysqli_real_escape_string($link,$value)."\";" ; 
 			}	
     }
-	
+
+// capture participant's IP	
 $ipstr = $_SERVER['REMOTE_ADDR'];
 
+// determine new row ID -> caution: only fine for low traffic, could cause collisions if many people submit at the same exact time
 $sqlquery = "select MAX(id) from $table";
 $result = mysqli_query($link, $sqlquery);
 
 $id = mysqli_fetch_array($result)[0];
 if (is_null($id)) $id=0; else $id++; 
 
-$sqlquery = "INSERT INTO $table (id, expname, subject, ip, condnum, choice, submitted, procdata, addvar, adddata) VALUES ($id,'$expname','$subject','$ipstr', $condnum,'$choice',NOW(),'$procdata', '$addvar', '$adddata')";
+// insert data into the database
+$sqlquery = "INSERT INTO $table (id, expname, subject, ip, condnum, trial, choice, submitted, procdata, addvar, adddata) VALUES ($id,'$expname','$subject','$ipstr', $condnum, $trial, $choice',NOW(),'$procdata', '$addvar', '$adddata')";
 $result = mysqli_query($link, $sqlquery);
-mysqli_close($link);
+mysqli_close($link); // saves resources
 
 // overrule session variable with form output
 if ($_SESSION['subject']!=$subject) {$_SESSION['subject']=$subject;}
