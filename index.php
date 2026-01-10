@@ -38,9 +38,11 @@ $_SESSION['permnum'] = $permnum;
 
 <!-- FOLLOWING VARIABLES ARE INITIALIZED ONLY ONCE PER SESSION -->
 <!-- IT IS NOT MEANT TO OVERRIDE THEM VIA URL PARAMETERS -->
+
 <?php
-// set time point 
-// there are 2 time points: 
+
+// Set session number 
+// Two possible sessions: 
 // 1 (first session) and 2 (second session)
 if (isset($_SESSION['timePoint'])) {
     // timePoint already set in session
@@ -52,7 +54,7 @@ if (isset($_SESSION['timePoint'])) {
     $_SESSION['timePoint'] = $timePoint;
 }
 
-// set trial number
+// Set trial number
 if (isset($_SESSION['trialNum'])) {
     // trialNum already set in session
     $trialNum = $_SESSION['trialNum'];
@@ -63,7 +65,7 @@ if (isset($_SESSION['trialNum'])) {
     $_SESSION['trialNum'] = $trialNum;
 }
 
-// set order of trials
+// Set order of trials
 if (isset($_SESSION['orderOfTrials'])) {
     // orderOfTrials already set in session
     $orderOfTrials = $_SESSION['orderOfTrials'];
@@ -80,8 +82,8 @@ if (isset($_SESSION['orderOfTrials'])) {
 <html>
 
 <head>
-    <title>MlWeb2</title>
-    <meta lang="en">
+    <title>Experiment</title>
+    <html lang="en">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script type="text/javascript" src="scripts/main.js"></script>
@@ -94,22 +96,25 @@ if (isset($_SESSION['orderOfTrials'])) {
 <body onLoad="timefunction('onload', 'body', 'body')">
     <script type="text/javascript">
         //override defaults
-        mlweb_outtype = "CSV";
+        mlweb_outtype = "CSV"; // must match what save.php expects
         mlweb_fname = "mlwebform";
-        chkFrm = true; // not sure what this does
+        chkFrm = true; // enables validation
         warningTxt = "Some questions have not been answered. Please answer all questions before continuing!";
     </script>
-
+	
+	// wrap all data to be sent, send via POST, call save.php
     <FORM id="mlwebform" name="mlwebform" onSubmit="return checkForm(this)" method="POST" action="save.php">
 
         <INPUT type=hidden id='processData' name="procdata" value="">
         <!-- set all variables here -->
-        <input id="expName" type=hidden name="expname" value="gamble">
+        <input id="expName" type=hidden name="expname" value="prolific_meat_s1">
         <input type=hidden name="nextURL" value="new_session.php">
         <input type=hidden name="to_email" value="">
         <!--these will be set by the script -->
         <input type=hidden name="subject" value="<?php echo $subject ?>">
         <input type=hidden id="condnum" name="condnum" value="<?php echo $condnum ?>">
+	<input type="hidden" name="trial" value="<?php echo $trialNum ?>">
+
 
         <div class="cont-box">
 
