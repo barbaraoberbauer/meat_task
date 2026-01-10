@@ -8,8 +8,8 @@ session_start();
 <?php
 // set subject
 // Get from URL parameter, else from session, else default to 'anonymous'
-if (isset($_GET['subject'])) {
-    $subject = $_GET['subject'];
+if (isset($_GET['PROLIFIC_PID'] && !empty($_GET['PROLIFIC_PID'])) {
+    $subject = $_GET['PROLIFIC_PID'];
     $_SESSION['subject'] = $subject;
 } else {
     $subject = $_SESSION['subject'] ?? 'anonymous';
