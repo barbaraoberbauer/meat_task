@@ -64,6 +64,7 @@ $cond_perms = [
 
 <!-- LOAD DATA FOR CURRENT TRIAL -->
 <!--------------------------------->
+
 <?php
 
 // load trial data from csv file
@@ -85,19 +86,17 @@ while (($row = fgetcsv(stream: $csv, separator: ';')) !== false) {
         break;
     }
 }
+
+// release file handle
 fclose(stream: $csv);
 
 ?>
 
-<!-- LOAD AND PREPARE JSON CONFIG FOR CURRENT TRIAL -->
+<!-- LOAD JSON CONFIG FOR CURRENT TRIAL -->
 <!---------------------------------------------------->
 <?php
-// Path to JSON config file
 $json_config_path = './data/trial_config.json';
-
-// Load JSON config and update with trial data
-$json_config = file_get_contents(filename: $json_config_path);
-$json_config = json_decode(json: $json_config, associative: true);
+$json_config = json_decode(file_get_contents($json_config_path), true);
 ?>
 
 <!-- UPDATE JSON CONFIG WITH TRIAL DATA -->
@@ -125,51 +124,18 @@ $json_config['optOrders'][0]['opt'] = $opt_order;
 $json_config['optOrders'][0]['attr'] = $cond_perms[$permnum];
 ?>
 
-<!-- ATTRIBUTE TRANSLATION FOR CONDITION 2 OR 3 -->
-<!------------------------------------------------>
-<?php
-// the condition variable is either 'rating' or 'emission'
-// it determines which attribute is added or replaced in time point 2
-if ($timePoint == 2 && ($condnum == 2 || $condnum == 3)) {
-    // update for attribute translation (replacement or addition)
-    switch ($_SESSION['condvar']) {
-        case 'rating':
-            $json_config['cell'][4]['A']['txt'] = $trialData['rating_A_str'];
-            $json_config['cell'][4]['B']['txt'] = $trialData['rating_B_str'];
-            $json_config['cell'][4]['A']['box'] = 'Environmental Friendliness Rating';
-            $json_config['cell'][4]['B']['box'] = 'Environmental Friendliness Rating';
-            break;
-        case 'emission':
-            $json_config['cell'][4]['A']['txt'] = $trialData['emission_A_str'];
-            $json_config['cell'][4]['B']['txt'] = $trialData['emission_B_str'];
-            $json_config['cell'][4]['A']['box'] = 'Carbon Emission';
-            $json_config['cell'][4]['B']['box'] = 'Carbon Emission';
-            break;
-    }
-}
-?>
-
-<!-- Save updated JSON config back to file -->
-<!------------------------------------------->
-<?php
-file_put_contents(
-    filename: $json_config_path,
-    data: json_encode(value: $json_config, flags: JSON_PRETTY_PRINT)
-);
+// no longer write JSON to file - instead, we will pass $json_config directly to JS
 ?>
 
 <!-- DETERMINE NEXT PAGE -->
 <!------------------------->
 <?php
-// If at end of time point 1, go to new_session.php
-// If at end of time point 2, go to thanks.html
+// If at end of the experiment, go to thanks.html
 // Otherwise, go to intertrial.html
 $nextPage = "intertrial.php";
-if ($trialNum == 15 && $timePoint == 1) {
+if ($trialNum == 15) {
     $nextPage = "new_session.php";
-} else if ($trialNum == 15 && $timePoint == 2) {
-    $nextPage = "thanks.html";
-}
+} 
 
 // Create a session variable that confirms that the trial page has been visited
 // This variable will be used on the inter trial page again. 
@@ -246,15 +212,16 @@ $_SESSION['trialWasVisited'] = true;
         </div>
 
         <script type="text/javascript">
+            // Pass trial config to JS safely
+            const trialConfig = <?php echo json_encode($json_config, JSON_PRETTY_PRINT); ?>;
+            console.log("Trial config:", trialConfig);
 
-            // here the json file to generate the trial, for a particular set in the json file is generated. If the third attribute is set to random, it will select an order at random.
-            // if you enter a number, it will choose one of the orders using modulo of that number
+            // Generate trial using participant-specific config
             o = $("#condnum").val();
-            if (o < 0) { o = "random" };
+            if (o < 0) { o = "random"; }
 
-            generateTrial(<?php echo json_encode($json_config_path); ?>, "dynSet", o);
+            generateTrial(trialConfig, "dynSet", o);
 
-            //function that starts the page
             $(document).ready(function () {
                 $(".confirm").click(function (event) {
                     if (choice == "" && $(".choiceButton").length > 0) {
@@ -263,8 +230,8 @@ $_SESSION['trialWasVisited'] = true;
                     }
                 });
             });
-
         </script>
+    </FORM>
 </body>
 
 </html>
