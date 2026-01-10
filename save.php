@@ -26,6 +26,7 @@ session_start(); // access to $_SESSION[...]
 $expname = "";
 $subject = "";
 $condnum = "";
+$trial = "";
 $choice = "";
 $procdata = ""; // will hold the trial-by-trial CSV data
 $nextURL = "";
@@ -64,6 +65,13 @@ foreach ($_POST as $key => $value) {
 			}	
     }
 
+// REMOVE LATER
+// if trial is not set, set it to 1
+// this way, there is always a trial variable to record and the experiment won't break
+if (!isset($trial) || $trial === "") {
+    $trial = 1; // default to 1 if not set
+}
+
 // capture participant's IP	
 $ipstr = $_SERVER['REMOTE_ADDR'];
 
@@ -75,7 +83,7 @@ $id = mysqli_fetch_array($result)[0];
 if (is_null($id)) $id=0; else $id++; 
 
 // insert data into the database
-$sqlquery = "INSERT INTO $table (id, expname, subject, ip, condnum, trial, choice, submitted, procdata, addvar, adddata) VALUES ($id,'$expname','$subject','$ipstr', $condnum, $trial, $choice',NOW(),'$procdata', '$addvar', '$adddata')";
+$sqlquery = "INSERT INTO $table (id, expname, subject, ip, condnum, trial, choice, submitted, procdata, addvar, adddata) VALUES ($id,'$expname','$subject','$ipstr',$condnum,$trial, '$choice',NOW(),'$procdata', '$addvar', '$adddata')";
 $result = mysqli_query($link, $sqlquery);
 mysqli_close($link); // saves resources
 
