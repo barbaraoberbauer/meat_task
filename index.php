@@ -16,16 +16,10 @@ if (!empty($_GET['PROLIFIC_PID'])) {
     $_SESSION['subject'] = $subject;
 }
 
-// set condnum
-// Get from URL parameter, else from session, else default to 1
-// conditions: 1 = control, 2 = replacement, 3 = addition
-if (isset($_GET['condnum'])) {
-    $condnum = $_GET['condnum'];
-    $_SESSION['condnum'] = $condnum;
-} else {
-    $condnum = $_SESSION['condnum'] ?? 1;
-    $_SESSION['condnum'] = $condnum;
-}
+// Set condition number (fixed)
+// 1 = control
+$condnum = 1;
+$_SESSION['condnum'] = $condnum;
 
 // set condvar
 if (isset($_GET['condvar'])) {
