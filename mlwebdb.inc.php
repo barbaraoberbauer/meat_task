@@ -22,8 +22,8 @@
 $DBhost = "localhost"; 		// hostname of the mySQL database 
 $DBuser = "root"; 		// username of user on this database
 $DBpass = "";		// user password
-$DBname = "test";			// name of the database
-$table = "mlwebtest";			// name of the table containing MLWEB Data (can be left to mlweb)
+$DBname = "mouselabweb";			// name of the database
+$table = "mlweb";			// name of the table containing MLWEB Data (can be left to mlweb)
 
 $link = mysqli_connect( 'p:'.$DBhost, $DBuser, $DBpass, $DBname);
 if (!$link) {
