@@ -21,23 +21,10 @@ if (!empty($_GET['PROLIFIC_PID'])) {
 $condnum = 1;
 $_SESSION['condnum'] = $condnum;
 
-// set condvar
-if (isset($_GET['condvar'])) {
-    $condvar = $_GET['condvar'];
-    // validate condvar
-    if ($condvar !== 'rating' && $condvar !== 'emission') {
-        // randomly assign condvar to 'rating' or 'emission' if invalid
-        $condvar = (rand(min: 0, max: 1) === 0) ? 'rating' : 'emission';
-    }
-    $_SESSION['condvar'] = $condvar;
-} else {
-    $condvar = $_SESSION['condvar'] ?? 'random';
-    if ($condvar === 'random') {
-        // randomly assign condvar to 'rating' or 'emission'
-        $condvar = (rand(min: 0, max: 1) === 0) ? 'rating' : 'emission';
-    }
-    $_SESSION['condvar'] = $condvar;
-}
+// Set attribute translation (fixed)
+// Will be deleted later as this is only session 1
+$condvar = 'rating';
+$_SESSION['condvar'] = $condvar;
 
 // set permutation number
 if (isset($_GET['permnum'])) {
