@@ -75,15 +75,10 @@ if (!isset($trial) || $trial === "") {
 // capture participant's IP	
 $ipstr = $_SERVER['REMOTE_ADDR'];
 
-// determine new row ID -> caution: only fine for low traffic, could cause collisions if many people submit at the same exact time
-$sqlquery = "select MAX(id) from $table";
-$result = mysqli_query($link, $sqlquery);
-
-$id = mysqli_fetch_array($result)[0];
-if (is_null($id)) $id=0; else $id++; 
+// determining new row id not necessary as this is done automatically 
 
 // insert data into the database
-$sqlquery = "INSERT INTO $table (id, expname, subject, ip, condnum, trial, choice, submitted, procdata, addvar, adddata) VALUES ($id,'$expname','$subject','$ipstr',$condnum,$trial, '$choice',NOW(),'$procdata', '$addvar', '$adddata')";
+$sqlquery = "INSERT INTO $table (expname, subject, ip, condnum, trial, choice, submitted, procdata, addvar, adddata) VALUES ('$expname','$subject','$ipstr',$condnum ,$trial ,'$choice',NOW() ,'$procdata', '$addvar', '$adddata')";
 $result = mysqli_query($link, $sqlquery);
 mysqli_close($link); // saves resources
 
