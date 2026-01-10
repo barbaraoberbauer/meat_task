@@ -9,6 +9,7 @@ session_start();
 <!-- ESSENTIAL VARIABLES FOR ALL TRIALS -->
 <!---------------------------------------->
 <?php
+
 // name or id of the subject
 $subject = $_SESSION['subject'];
 
@@ -27,93 +28,47 @@ $trialNum = $_SESSION['trialNum'];
 // 2: second session -> task varies by condition
 $timePoint = $_SESSION['timePoint'];
 
-# condition number
-// Ensure condnum is between 1 and 3
-// condition: 1 = control, 2 = replacement, 3 = addition
+// set condition number
 $condnum = $_SESSION['condnum'];
-$condnum = ($condnum < 1) ? 1 : $condnum;
-$condnum = ($condnum > 3) ? 3 : $condnum;
+
 ?>
 
 <!-- PERMUTATION OF ATTRIBUTE ORDER -->
 <!------------------------------------>
 <?php
+
 // permutation number
-// determines which permutation of attribute order is used
+// determines the attribute order (1-6)
 $permnum = $_SESSION['permnum'];
 
-// Ensure permnum is within valid range based on condnum
-// in time point 1, permnum should be between 1 and 6
-// For condnum 1 or 2, permnum should be between 1 and 6
-// only in (time point 2 AND condnum 3), permnum can be up to 24
-$maxPerm = ($timePoint == 2 && $condnum == 3) ? 24 : 6;
+// Ensure permnum is within valid range 
+// if permnum is below 1, assign it to be 1
+// if permnum is above 6, assign it to 6
+$maxPerm = 6;
 $permnum = ($permnum < 1) ? 1 : $permnum;
 $permnum = ($permnum > $maxPerm) ? $maxPerm : $permnum;
 
 // Each permutation number maps to a specific order of attributes
 // as long as the permnum stays the same for a subject, 
 // the attribute order will stay the same across trials
-if ($timePoint == 1 || $condnum == 1) {
-    // base permutations for time point 1 and control condition
-    $cond_perms = [
+$cond_perms = [
         1 => ["img", "price", "cons", "pop"],
         2 => ["img", "price", "pop", "cons"],
         3 => ["img", "cons", "price", "pop"],
         4 => ["img", "cons", "pop", "price"],
         5 => ["img", "pop", "price", "cons"],
         6 => ["img", "pop", "cons", "price"]
-    ];
-} else {
-    // time point / session 2
-    if ($condnum == 2) {
-        // replacement 
-        // same as control but with condvar replacing 'cons'
-        $cond_perms = [
-            1 => ["img", "price", "attr_trnsl", "pop"],
-            2 => ["img", "price", "pop", "attr_trnsl"],
-            3 => ["img", "attr_trnsl", "price", "pop"],
-            4 => ["img", "attr_trnsl", "pop", "price"],
-            5 => ["img", "pop", "price", "attr_trnsl"],
-            6 => ["img", "pop", "attr_trnsl", "price"]
-        ];
-    } else if ($condnum == 3) {
-        // addition condition
-        $cond_perms = [
-            1 => ["img", "price", "attr_trnsl", "cons", "pop"],
-            2 => ["img", "price", "attr_trnsl", "pop", "cons"],
-            3 => ["img", "price", "cons", "attr_trnsl", "pop"],
-            4 => ["img", "price", "cons", "pop", "attr_trnsl"],
-            5 => ["img", "price", "pop", "attr_trnsl", "cons"],
-            6 => ["img", "price", "pop", "cons", "attr_trnsl"],
-            7 => ["img", "attr_trnsl", "price", "cons", "pop"],
-            8 => ["img", "attr_trnsl", "price", "pop", "cons"],
-            9 => ["img", "attr_trnsl", "cons", "price", "pop"],
-            10 => ["img", "attr_trnsl", "cons", "pop", "price"],
-            11 => ["img", "attr_trnsl", "pop", "price", "cons"],
-            12 => ["img", "attr_trnsl", "pop", "cons", "price"],
-            13 => ["img", "cons", "price", "attr_trnsl", "pop"],
-            14 => ["img", "cons", "price", "pop", "attr_trnsl"],
-            15 => ["img", "cons", "attr_trnsl", "price", "pop"],
-            16 => ["img", "cons", "attr_trnsl", "pop", "price"],
-            17 => ["img", "cons", "pop", "price", "attr_trnsl"],
-            18 => ["img", "cons", "pop", "attr_trnsl", "price"],
-            19 => ["img", "pop", "price", "attr_trnsl", "cons"],
-            20 => ["img", "pop", "price", "cons", "attr_trnsl"],
-            21 => ["img", "pop", "attr_trnsl", "price", "cons"],
-            22 => ["img", "pop", "attr_trnsl", "cons", "price"],
-            23 => ["img", "pop", "cons", "price", "attr_trnsl"],
-            24 => ["img", "pop", "cons", "attr_trnsl", "price"]
-        ];
-    }
-}
+];
+
 ?>
 
 <!-- LOAD DATA FOR CURRENT TRIAL -->
 <!--------------------------------->
 <?php
+
 // load trial data from csv file
 $csvPath = './data/trial.csv';
-$csv = fopen(filename: $csvPath, mode: 'r');
+$csv = fopen(filename: $csvPath, mode: 'r'); // open csv for reading
 $header = fgetcsv(stream: $csv, separator: ';'); // read header row
 
 // Get the trial number we need from the randomized order
@@ -131,6 +86,7 @@ while (($row = fgetcsv(stream: $csv, separator: ';')) !== false) {
     }
 }
 fclose(stream: $csv);
+
 ?>
 
 <!-- LOAD AND PREPARE JSON CONFIG FOR CURRENT TRIAL -->
