@@ -110,10 +110,11 @@ if (isset($_SESSION['orderOfTrials'])) {
         <input id="expName" type=hidden name="expname" value="prolific_meat_s1">
         <input type=hidden name="nextURL" value="new_session.php">
         <input type=hidden name="to_email" value="">
+	<input id= "trial" type="hidden" name="trial" value="<?php echo $trialNum ?>">
         <!--these will be set by the script -->
         <input type=hidden name="subject" value="<?php echo $subject ?>">
         <input type=hidden id="condnum" name="condnum" value="<?php echo $condnum ?>">
-	<input type="hidden" name="trial" value="<?php echo $trialNum ?>">
+	
 
 
         <div class="cont-box">
