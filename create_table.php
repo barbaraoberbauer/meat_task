@@ -20,7 +20,7 @@
 //    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 include('mlwebdb.inc.php');
-$sqlquery = "CREATE TABLE IF NOT EXISTS $table (id INTEGER PRIMARY KEY, expname VARCHAR(50), subject VARCHAR(50), ip varchar(20), condnum INTEGER, choice VARCHAR(50), submitted DATETIME, procdata TEXT, addvar TEXT, adddata TEXT)";
+$sqlquery = "CREATE TABLE IF NOT EXISTS $table (id INTEGER PRIMARY KEY, expname VARCHAR(50), subject VARCHAR(50), ip varchar(20), condnum INTEGER, trial INTEGER, choice VARCHAR(50), submitted DATETIME, procdata TEXT, addvar TEXT, adddata TEXT)";
 $result=mysqli_query($link,$sqlquery) or die("Invalid Query : ".mysqli_error($link)); 
 echo('Table created');
 mysqli_close($link);
