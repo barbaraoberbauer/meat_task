@@ -121,6 +121,9 @@ if (isset($_SESSION['orderOfTrials'])) {
             <!-- The container where the form is created inside -->
             <div id="container" style="padding: 24px;"></div>
 
+		<!-- Your text above the button -->
+    		<p style="margin-bottom: 12px; font-size:16px;">Consent Form</p>
+
             <!-- Button to submit the form -->
             <button class="confirm-button" name="submit" value="confirm">
                 Confirm
