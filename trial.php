@@ -127,8 +127,6 @@ $json_config['optOrders'][0]['attr'] = $cond_perms[$permnum];
 
 ?>
 
-?>
-
 <!-- DETERMINE NEXT PAGE -->
 <!------------------------->
 <?php
