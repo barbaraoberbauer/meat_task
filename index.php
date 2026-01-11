@@ -118,6 +118,8 @@ if (isset($_SESSION['orderOfTrials'])) {
         <INPUT type=hidden id='processData' name="procdata" value="">
         <!-- set all variables here -->
         <input id="expName" type=hidden name="expname" value="prolific_meat_s1">
+	<input type="hidden" name="trial" value="<?php echo $trialNum ?>">
+	<input type="hidden" name="session" value="<?php echo $timePoint ?>">
         <input type=hidden name="nextURL" value="intertrial.php">
         <input type=hidden name="to_email" value="">
 	<input id= "trial" type="hidden" name="trial" value="<?php echo $trialNum ?>">
