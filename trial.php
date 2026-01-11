@@ -172,7 +172,7 @@ $_SESSION['trialWasVisited'] = true;
         <input id="expName" type=hidden name="expname" value="trial">
         <input type=hidden name="nextURL" value="<?php echo $nextPage; ?>">
         <input type=hidden name="to_email" value="">
-	<input id= "trial" type="hidden" name="trial" value="<?php echo $trialNum ?>">
+	<input type="hidden" name="trial" value="<?php echo $trialNum ?>">
 
         <!-- additional variables to save -->
         <input type=hidden name="subject" value="<?php echo $subject ?>">

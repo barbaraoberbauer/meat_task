@@ -20,8 +20,8 @@ if ($_SESSION['trialWasVisited']) {
 ?>
 
 <head>
-	<title>MlWeb2</title>
-	<meta lang="en">
+	<title>Experiment</title>
+	<html lang="en">
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<script type="text/javascript" src="scripts/main.js"></script>
@@ -45,6 +45,7 @@ if ($_SESSION['trialWasVisited']) {
 		<!-- set all variables here -->
 		<input type=hidden name="expname" value="intertrial">
 		<input type=hidden name="nextURL" value="trial.php">
+		<input type="hidden" name="trial" value="<?php echo $trialNum ?>">
 		<input type=hidden name="to_email" value="">
 		<!--these will be set by the script -->
 		<input type=hidden name="subject" value="<?php echo $subject ?>">
