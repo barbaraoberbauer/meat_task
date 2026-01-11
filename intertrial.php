@@ -7,6 +7,7 @@ session_start();
 $subject = $_SESSION['subject'];
 $condnum = $_SESSION['condnum'];
 $trialNum = $_SESSION['trialNum'];
+$timePoint = $_SESSION['timePoint'];
 
 // Increase trial number by one but only 
 // if the previous page was the trial page
