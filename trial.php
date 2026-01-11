@@ -122,9 +122,11 @@ $json_config['optOrders'][0]['opt'] = $opt_order;
 
 // update attribute order based on permutation number
 $json_config['optOrders'][0]['attr'] = $cond_perms[$permnum];
-?>
 
 // no longer write JSON to file - instead, we will pass $json_config directly to JS
+
+?>
+
 ?>
 
 <!-- DETERMINE NEXT PAGE -->
