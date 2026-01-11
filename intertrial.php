@@ -54,7 +54,6 @@ if ($_SESSION['trialWasVisited']) {
 		<div class="cont-box">
 			<div class="intertrial-box">
 				<INPUT type="submit" value="+" class="intertrial-button">
-				<p class="intertrial-info">Click + to proceed</p>
 			</div>
 		</div>
 
