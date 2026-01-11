@@ -24,7 +24,7 @@ include('mlwebdb.inc.php'); // contains mysqli $link and table name $table
 session_start();
 
 // Initialize all expected variables with defaults
-$expname = $subject = $condPermutation = $rating_A = $rating_B = "";
+$expname = $subject = $cond_var = $condPermutation = $rating_A = $rating_B = "";
 $opt_order_left = $optionOrder = $attributeOrder = $choice = "";
 $procdata = $nextURL = "";
 $addvar = $adddata = "";
@@ -38,6 +38,7 @@ foreach ($_POST as $key => $value) {
         case "expname":        $expname = $value; break;
         case "subject":        $subject = $value; break;
         case "condnum":        $condnum = $value; break;
+	case "condvar":	       $condvar = $value; break;
         case "session":        $session = $value; break;
         case "trial":          $trial = $value; break;
         case "fixedTrialNum":  $fixedTrialNum = $value; break;
@@ -82,6 +83,7 @@ $emission_B    = ($emission_B !== "") ? intval($emission_B) : "NULL";
 // Escape all string variables
 $expname         = mysqli_real_escape_string($link, $expname);
 $subject         = mysqli_real_escape_string($link, $subject);
+$condvar	 = mysqli_real_escape_string($link, $condvar);
 $condPermutation = mysqli_real_escape_string($link, $condPermutation);
 $rating_A        = mysqli_real_escape_string($link, $rating_A);
 $rating_B        = mysqli_real_escape_string($link, $rating_B);
@@ -98,11 +100,11 @@ $ipstr = $_SERVER['REMOTE_ADDR'];
 
 // Build INSERT query
 $sqlquery = "INSERT INTO $table
-    (expname, subject, session, ip, condnum, trial, fixedTrialNum, condPermutation,
+    (expname, subject, session, ip, condnum, condvar, trial, fixedTrialNum, condPermutation,
      price_A, price_B, cons_A, cons_B, pop_A, pop_B, emission_A, emission_B,
      rating_A, rating_B, opt_order_left, optionOrder, attributeOrder, choice, submitted, procdata, addvar, adddata)
 VALUES
-    ('$expname', '$subject', $session, '$ipstr', $condnum, $trial, $fixedTrialNum, '$condPermutation',
+    ('$expname', '$subject', $session, '$ipstr', $condnum, $condvar, $trial, $fixedTrialNum, '$condPermutation',
      $price_A, $price_B, $cons_A, $cons_B, $pop_A, $pop_B, $emission_A, $emission_B,
      '$rating_A', '$rating_B', '$opt_order_left', '$optionOrder', '$attributeOrder', '$choice', NOW(), '$procdata', '$addvar', '$adddata')";
 

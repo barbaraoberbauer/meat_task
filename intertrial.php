@@ -6,6 +6,7 @@ session_start();
 
 $subject = $_SESSION['subject'];
 $condnum = $_SESSION['condnum'];
+$condvar = $_SESSION['condvar];
 $trialNum = $_SESSION['trialNum'];
 $timePoint = $_SESSION['timePoint'];
 
@@ -56,6 +57,7 @@ if ($trialNum == 0) {
 		<!--these will be set by the script -->
 		<input type=hidden name="subject" value="<?php echo $subject ?>">
 		<input type=hidden name="condnum" value="<?php echo $condnum ?>">
+		<input type=hidden id="condnvar" name="condvar" value="<?php echo $condvar ?>">
 
 		<div class="cont-box">
 			<div class="intertrial-box">
