@@ -20,75 +20,104 @@
 //    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 // include database connection and start session
-include('mlwebdb.inc.php'); // contains MySCL connectin ($link) and database table name ($table)
-session_start(); // access to $_SESSION[...]
+include('mlwebdb.inc.php'); // contains mysqli $link and table name $table
+session_start();
 
-$expname = "";
-$subject = "";
-$condnum = "";
-$trial = "";
-$choice = "";
-$procdata = ""; // will hold the trial-by-trial CSV data
-$nextURL = "";
-$addvar = ""; // store extra form fields not explicitly handled
-$adddata = "";
+// Initialize all expected variables with defaults
+$expname = $subject = $condPermutation = $rating_A = $rating_B = "";
+$opt_order_left = $optionOrder = $attributeOrder = $choice = "";
+$procdata = $nextURL = "";
+$addvar = $adddata = "";
+$session = $condnum = $trial = $fixedTrialNum = $price_A = $price_B = "";
+$cons_A = $cons_B = $pop_A = $pop_B = "";
+$emission_A = $emission_B = "";
 
+// Loop through POSTed variables
 foreach ($_POST as $key => $value) { 
-     switch ($key) {
-			case "expname":
-				$expname = $value;
-				break;
-			case "subject":
-				$subject = $value;
-				break;
-			case "condnum":
-				$condnum= $value;
-				break;
-			case "trial":          // <<< ADD THIS
-            			$trial = $value;
-            			break;
-			case "choice":
-				$choice= $value;
-				break;
-			case "procdata":
-				$procdata= mysqli_real_escape_string($link,$value);
-				break;
-			case "nextURL":
-				$nextURL= $value;
-				break;
-			case "to_email":
-				// ignore emailaddress 
-				break;
-			default:
-			$addvar .= mysqli_real_escape_string($link,$key).";";
-			$adddata .= "\"".mysqli_real_escape_string($link,$value)."\";" ; 
-			}	
+    switch ($key) {
+        case "expname":        $expname = $value; break;
+        case "subject":        $subject = $value; break;
+        case "condnum":        $condnum = $value; break;
+        case "session":        $session = $value; break;
+        case "trial":          $trial = $value; break;
+        case "fixedTrialNum":  $fixedTrialNum = $value; break;
+        case "condPermutation":$condPermutation = $value; break;
+        case "price_A":        $price_A = $value; break;
+        case "price_B":        $price_B = $value; break;
+        case "cons_A":         $cons_A = $value; break;
+        case "cons_B":         $cons_B = $value; break;
+        case "pop_A":          $pop_A = $value; break;
+        case "pop_B":          $pop_B = $value; break;
+        case "emission_A":     $emission_A = $value; break;
+        case "emission_B":     $emission_B = $value; break;
+        case "rating_A":       $rating_A = $value; break;
+        case "rating_B":       $rating_B = $value; break;
+        case "opt_order_left": $opt_order_left = $value; break;
+        case "optionOrder":    $optionOrder = $value; break;
+        case "attributeOrder": $attributeOrder = $value; break;
+        case "choice":         $choice = $value; break;
+        case "procdata":       $procdata = $value; break;
+        case "nextURL":        $nextURL = $value; break;
+        case "to_email":       break; // ignore
+        default:
+            $addvar  .= mysqli_real_escape_string($link, $key) . ";";
+            $adddata .= "\"" . mysqli_real_escape_string($link, $value) . "\";";
     }
-
-// REMOVE LATER
-// if trial is not set, set it to 1
-// this way, there is always a trial variable to record and the experiment won't break
-if (!isset($trial) || $trial === "") {
-    $trial = 1; // default to 1 if not set
 }
 
-// capture participant's IP	
+// Ensure numeric variables are valid or NULL
+$session       = ($session !== "") ? intval($session) : "NULL";
+$condnum       = ($condnum !== "") ? intval($condnum) : "NULL";
+$trial         = ($trial !== "") ? intval($trial) : "NULL";
+$fixedTrialNum = ($fixedTrialNum !== "") ? intval($fixedTrialNum) : "NULL";
+$price_A       = ($price_A !== "") ? intval($price_A) : "NULL";
+$price_B       = ($price_B !== "") ? intval($price_B) : "NULL";
+$cons_A        = ($cons_A !== "") ? intval($cons_A) : "NULL";
+$cons_B        = ($cons_B !== "") ? intval($cons_B) : "NULL";
+$pop_A         = ($pop_A !== "") ? intval($pop_A) : "NULL";
+$pop_B         = ($pop_B !== "") ? intval($pop_B) : "NULL";
+$emission_A    = ($emission_A !== "") ? intval($emission_A) : "NULL";
+$emission_B    = ($emission_B !== "") ? intval($emission_B) : "NULL";
+
+// Escape all string variables
+$expname         = mysqli_real_escape_string($link, $expname);
+$subject         = mysqli_real_escape_string($link, $subject);
+$condPermutation = mysqli_real_escape_string($link, $condPermutation);
+$rating_A        = mysqli_real_escape_string($link, $rating_A);
+$rating_B        = mysqli_real_escape_string($link, $rating_B);
+$opt_order_left  = mysqli_real_escape_string($link, $opt_order_left);
+$optionOrder     = mysqli_real_escape_string($link, $optionOrder);
+$attributeOrder  = mysqli_real_escape_string($link, $attributeOrder);
+$choice          = mysqli_real_escape_string($link, $choice);
+$procdata        = mysqli_real_escape_string($link, $procdata);
+$addvar          = mysqli_real_escape_string($link, $addvar);
+$adddata         = mysqli_real_escape_string($link, $adddata);
+
+// Capture participant's IP
 $ipstr = $_SERVER['REMOTE_ADDR'];
 
-// determining new row id not necessary as this is done automatically 
+// Build INSERT query
+$sqlquery = "INSERT INTO $table
+    (expname, subject, session, ip, condnum, trial, fixedTrialNum, condPermutation,
+     price_A, price_B, cons_A, cons_B, pop_A, pop_B, emission_A, emission_B,
+     rating_A, rating_B, opt_order_left, optionOrder, attributeOrder, choice, submitted, procdata, addvar, adddata)
+VALUES
+    ('$expname', '$subject', $session, '$ipstr', $condnum, $trial, $fixedTrialNum, '$condPermutation',
+     $price_A, $price_B, $cons_A, $cons_B, $pop_A, $pop_B, $emission_A, $emission_B,
+     '$rating_A', '$rating_B', '$opt_order_left', '$optionOrder', '$attributeOrder', '$choice', NOW(), '$procdata', '$addvar', '$adddata')";
 
-// insert data into the database
-$sqlquery = "INSERT INTO $table (expname, subject, ip, condnum, trial, choice, submitted, procdata, addvar, adddata) VALUES ('$expname','$subject','$ipstr',$condnum ,$trial ,'$choice',NOW() ,'$procdata', '$addvar', '$adddata')";
-$result = mysqli_query($link, $sqlquery);
-mysqli_close($link); // saves resources
+// Execute query
+$result = mysqli_query($link, $sqlquery) or die("Insert failed: " . mysqli_error($link));
+mysqli_close($link);
 
-// overrule session variable with form output
-if ($_SESSION['subject']!=$subject) {$_SESSION['subject']=$subject;}
-if ($_SESSION['condnum']!=$condnum) {$_SESSION['condnum']=$condnum;}
+// Update session variables
+$_SESSION['subject'] = $subject;
+$_SESSION['condnum'] = $condnum;
 
-/* Redirect to a different page in the current directory that was requested */
-$host  = $_SERVER['HTTP_HOST'];
-$uri   = rtrim(dirname($_SERVER['PHP_SELF']), '/\\');
+// Redirect to next page
+if ($nextURL === "") { $nextURL = "intertrial.php"; }
+$host = $_SERVER['HTTP_HOST'];
+$uri  = rtrim(dirname($_SERVER['PHP_SELF']), '/\\');
 header("Location: http://$host$uri/$nextURL");
 exit;
 ?>
