@@ -132,18 +132,39 @@ if (isset($_SESSION['orderOfTrials'])) {
 
         <div class="cont-box">
 
-            <!-- The container where the form is created inside -->
-            <div id="container" style="padding: 24px;"></div>
+    <!-- The container where the form is created inside -->
+    <div id="container" style="padding: 24px;"></div>
 
-		<!-- Your text above the button -->
-    		<p style="margin-bottom: 12px; font-size:16px;">Consent Form</p>
+    <h4>Informed Consent</h4>
 
-            <!-- Button to submit the form -->
-            <button class="confirm-button" name="submit" value="confirm">
-                Confirm
-            </button>
+    <p><strong>I hereby confirm that:</strong><br>
+        I was informed in writing about the study and the test procedure and that I understood the information completely.<br>
+        I have read and understood my rights, as given by Art. 13 paragraph 2 lit. b of the General Data Protection Regulation (GDPR) by the European Union (EU).<br>
+        I was given the opportunity to contact the primary researcher (Barbara Oberbauer) with any questions or concerns.
+    </p>
 
-        </div>
+    <p><strong>I understand that:</strong><br>
+        I am allowed to withdraw consent at any time during the study without any negative consequences for myself, while still being entitled to partial monetary compensation for my participation.<br>
+        I will be allowed to request the deletion of my data either until they have been analyzed and shared, or until 5 years have passed since data collection (whichever comes first).
+    </p>
+
+    <p><strong>Furthermore, I agree:</strong><br>
+        to the collection and further processing of my data by the primary researcher and any affiliated parties.<br>
+        that my anonymous data can be used for research purposes and will be stored for at least 10 years.
+    </p>
+
+    <p>
+        If you agree to the above, please click on the button <strong>“Begin Experiment”</strong>.
+        If you do not agree to any of these conditions, please close the browser window to terminate the experiment.
+    </p>
+
+    <!-- Button to submit the form -->
+    <button class="confirm-button" name="submit" value="confirm">
+        Begin Experiment
+    </button>
+
+</div>
+
 
 </body>
 
