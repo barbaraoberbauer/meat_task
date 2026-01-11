@@ -59,8 +59,8 @@ if (isset($_SESSION['trialNum'])) {
     // trialNum already set in session
     $trialNum = $_SESSION['trialNum'];
 } else {
-    // initialize trialNum to 1
-    $trialNum = 1;
+    // initialize trialNum to 0 and increment in intertrial.php
+    $trialNum = 0;
     // save trialNum as a session variable
     $_SESSION['trialNum'] = $trialNum;
 }

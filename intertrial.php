@@ -12,7 +12,9 @@ $trialNum = $_SESSION['trialNum'];
 // if the previous page was the trial page
 // These lines of code ensure that 
 // refreshing the page does not increase the trial number
-if ($trialNum > 1) {
+if ($trialNum == 0) {
+	$_SESSION['trialNum'] += 1;
+} else {
 	if ($_SESSION['trialWasVisited']) {
 		$_SESSION['trialNum'] += 1;
 		$_SESSION['trialWasVisited'] = false;
