@@ -34,6 +34,16 @@ $_SESSION['condvar'] = $condvar;
 $permnum = rand(min: 1, max: 6);
 $_SESSION['permnum'] = $permnum;
 
+// Set array we use for choosing whether the more ecological option
+// will be displayed on the right or on the left side of the screen
+$ecoSide = ["sus_left", "sus_left", "sus_left", "sus_left", "sus_left", "sus_left",
+		"sus_right", "sus_right", "sus_right", "sus_right", "sus_right", "sus_right"];
+// shuffle the array
+shuffle($ecoSide);
+// store it in session
+$_SESSION['ecoSide'] = $ecoSide;
+
+
 ?>
 
 <!-- FOLLOWING VARIABLES ARE INITIALIZED ONLY ONCE PER SESSION -->
