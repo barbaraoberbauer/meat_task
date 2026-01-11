@@ -39,7 +39,7 @@ $sqlquery = "CREATE TABLE IF NOT EXISTS $table (
 	cons_A INTEGER,
 	cons_B INTEGER,
 	pop_A INTEGER,
-	pop_B INTEGER
+	pop_B INTEGER,
 	emission_A INTEGER,
 	emission_B INTEGER,
 	rating_A VARCHAR(10),
