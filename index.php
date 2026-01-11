@@ -36,8 +36,8 @@ $_SESSION['permnum'] = $permnum;
 
 // Set array we use for choosing whether the more ecological option
 // will be displayed on the right or on the left side of the screen
-$ecoSide = ["sus_left", "sus_left", "sus_left", "sus_left", "sus_left", "sus_left",
-		"sus_right", "sus_right", "sus_right", "sus_right", "sus_right", "sus_right"];
+$ecoSide = ["eco_left", "eco_left", "eco_left", "eco_left", "eco_left", "eco_left",
+		"eco_right", "eco_right", "eco_right", "eco_right", "eco_right", "eco_right"];
 // shuffle the array
 shuffle($ecoSide);
 // store it in session
