@@ -211,7 +211,7 @@ $_SESSION['trialWasVisited'] = true;
         <!-- additional variables to save -->
         <input type=hidden name="subject" value="<?php echo $subject ?>">
         <input type=hidden id="condnum" name="condnum" value="<?php echo $condnum ?>">
-	<input type=hidden id="condnvar" name="condvar" value="<?php echo $condvar ?>">
+	<input type=hidden id="condvar" name="condvar" value="<?php echo $condvar ?>">
         <input type=hidden name="trialNum" value=<?php echo $trialNum; ?>>
 	<input type="hidden" name="session" value="<?php echo $timePoint ?>">
         <input type=hidden name="fixedTrialNum" value=<?php echo $orderOfTrials[$trialNum - 1]; ?>>

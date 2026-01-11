@@ -126,7 +126,7 @@ if (isset($_SESSION['orderOfTrials'])) {
         <!--these will be set by the script -->
         <input type=hidden name="subject" value="<?php echo $subject ?>">
         <input type=hidden id="condnum" name="condnum" value="<?php echo $condnum ?>">
-	<input type=hidden id="condnvar" name="condvar" value="<?php echo $condvar ?>">
+	<input type=hidden id="condvar" name="condvar" value="<?php echo $condvar ?>">
 	
 
 

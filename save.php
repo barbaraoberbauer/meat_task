@@ -24,7 +24,7 @@ include('mlwebdb.inc.php'); // contains mysqli $link and table name $table
 session_start();
 
 // Initialize all expected variables with defaults
-$expname = $subject = $cond_var = $condPermutation = $rating_A = $rating_B = "";
+$expname = $subject = $condvar = $condPermutation = $rating_A = $rating_B = "";
 $opt_order_left = $optionOrder = $attributeOrder = $choice = "";
 $procdata = $nextURL = "";
 $addvar = $adddata = "";
@@ -104,7 +104,7 @@ $sqlquery = "INSERT INTO $table
      price_A, price_B, cons_A, cons_B, pop_A, pop_B, emission_A, emission_B,
      rating_A, rating_B, opt_order_left, optionOrder, attributeOrder, choice, submitted, procdata, addvar, adddata)
 VALUES
-    ('$expname', '$subject', $session, '$ipstr', $condnum, $condvar, $trial, $fixedTrialNum, '$condPermutation',
+    ('$expname', '$subject', $session, '$ipstr', $condnum, '$condvar', $trial, $fixedTrialNum, '$condPermutation',
      $price_A, $price_B, $cons_A, $cons_B, $pop_A, $pop_B, $emission_A, $emission_B,
      '$rating_A', '$rating_B', '$opt_order_left', '$optionOrder', '$attributeOrder', '$choice', NOW(), '$procdata', '$addvar', '$adddata')";
 
