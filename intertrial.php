@@ -50,6 +50,7 @@ if ($trialNum == 0) {
 		<input type=hidden name="expname" value="intertrial">
 		<input type=hidden name="nextURL" value="trial.php">
 		<input type="hidden" name="trial" value="<?php echo $trialNum ?>">
+		<input type="hidden" name="session" value="<?php echo $timePoint ?>">
 		<input type=hidden name="to_email" value="">
 		<!--these will be set by the script -->
 		<input type=hidden name="subject" value="<?php echo $subject ?>">
