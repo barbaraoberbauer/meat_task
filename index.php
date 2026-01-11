@@ -102,13 +102,13 @@ if (isset($_SESSION['orderOfTrials'])) {
         warningTxt = "Some questions have not been answered. Please answer all questions before continuing!";
     </script>
 	
-	// wrap all data to be sent, send via POST, call save.php
+	<!-- wrap all data to be sent, send via POST, call save.php -->
     <FORM id="mlwebform" name="mlwebform" onSubmit="return checkForm(this)" method="POST" action="save.php">
 
         <INPUT type=hidden id='processData' name="procdata" value="">
         <!-- set all variables here -->
         <input id="expName" type=hidden name="expname" value="prolific_meat_s1">
-        <input type=hidden name="nextURL" value="new_session.php">
+        <input type=hidden name="nextURL" value="intertrial.php">
         <input type=hidden name="to_email" value="">
 	<input id= "trial" type="hidden" name="trial" value="<?php echo $trialNum ?>">
         <!--these will be set by the script -->
