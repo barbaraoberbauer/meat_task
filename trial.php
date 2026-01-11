@@ -168,7 +168,7 @@ $json_config['optOrders'][0]['attr'] = $cond_perms[$permnum];
 // Otherwise, go to intertrial.html
 $nextPage = "intertrial.php";
 if ($trialNum == 15) {
-    $nextPage = "thanks.html";
+    $nextPage = "end.php";
 } 
 
 // Create a session variable that confirms that the trial page has been visited
