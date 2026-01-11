@@ -31,6 +31,10 @@ $timePoint = $_SESSION['timePoint'];
 // set condition number
 $condnum = $_SESSION['condnum'];
 
+// Set array for choosing whether the more ecological option
+// will be displayed on the right or on the left side of the screen
+$ecoSide = $_SESSION['ecoSide'];
+
 ?>
 
 <!-- PERMUTATION OF ATTRIBUTE ORDER -->
@@ -117,7 +121,34 @@ $json_config['cell'][3]['B']['txt'] = $trialData['pop_B_str'];
 
 // update opt order 
 // the order in which to display options A and B
-$opt_order = $trialData['opt_order_left'] == "A" ? ["A", "B"] : ["B", "A"];
+if ($trialData['more_ecological_option'] == "none") { // equal eco value, choose randomly
+	$opt_order = ["A", "B"];
+	shuffle($opt_order);  // randomizes the order
+} else {
+	// check the first element of $ecoSide
+	if ($ecoSide[0] === "sus_left") {
+        	// ecological option must be on the left
+		if ($trialData['more_ecological_option'] == "A") {
+			$opt_order = ["A", "B"];
+		} else if ($trialData['more_ecological_option'] == "B") {
+			$opt_order = ["B", "A"];
+		}	
+    	} else if ($ecoSide[0] === "sus_right") {
+        	// ecological option must be on the right 
+		if ($trialData['more_ecological_option'] == "A") {
+			$opt_order = ["B", "A"];
+		} else if ($trialData['more_ecological_option'] == "B") {
+			$opt_order = ["A", "B"];
+		}
+    	}
+
+	// remove the first element so next trial uses the next one
+    	array_shift($ecoSide);
+
+    	// save updated array back to session so it persists for the next trial
+    	$_SESSION['ecoSide'] = $ecoSide;
+}
+
 $json_config['optOrders'][0]['opt'] = $opt_order;
 
 // update attribute order based on permutation number
