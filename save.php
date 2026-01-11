@@ -117,9 +117,20 @@ $_SESSION['subject'] = $subject;
 $_SESSION['condnum'] = $condnum;
 
 // Redirect to next page
-if ($nextURL === "") { $nextURL = "intertrial.php"; }
-$host = $_SERVER['HTTP_HOST'];
-$uri  = rtrim(dirname($_SERVER['PHP_SELF']), '/\\');
-header("Location: http://$host$uri/$nextURL");
+if ($nextURL === "" || $nextURL === null) {
+    $nextURL = "intertrial.php";
+}
+
+// If nextURL is an absolute URL (e.g., Prolific), redirect directly
+if (preg_match('/^https?:\/\//i', $nextURL)) {
+    header("Location: $nextURL");
+} else {
+    // Otherwise treat it as a local relative path
+    $host = $_SERVER['HTTP_HOST'];
+    $uri  = rtrim(dirname($_SERVER['PHP_SELF']), '/\\');
+    header("Location: http://$host$uri/$nextURL");
+}
+
 exit;
+
 ?>
