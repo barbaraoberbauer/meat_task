@@ -52,24 +52,28 @@ $timePoint = $_SESSION['timePoint'];
 
     	<h4>Instruktionen (1/4)</h4>
 
-    <p> Im Verlauf des Experiments werden Sie <strong>15 Entscheidungen</strong> treffen – eine Entscheidung pro Runde. 
-    </p>
-
-    <p> In jeder Runde wählen Sie zwischen zwei verschiedenen Waschmaschinen-Modellen, die sich in mehreren Merkmalen unterscheiden.    
-	</p>
-
-    <p> Bitte treffen Sie Ihre Entscheidungen so, <strong>als würden Sie tatsächlich eine neue Waschmaschine kaufen.</strong>
-    </p>
-
-    <p> Überlegen Sie sich, welches Modell am besten zu Ihren persönlichen Vorlieben passt. Stellen Sie sich vor, dass Sie diese Waschmaschine zu Hause verwenden werden (wobei Sie wissen, dass die durchschnittliche Lebensdauer einer Waschmaschine 10 Jahre beträgt). Wählen Sie das Modell aus, für das Sie sich auch in einer echten Kaufsituation entscheiden würden.
+            <p>
+                Im Verlauf des Experiments werden Sie <strong>15 Entscheidungen</strong> treffen – eine Entscheidung pro Runde.
             </p>
 
-    <!-- Button to submit the form -->
-    <button class="confirm-button" name="submit" value="confirm">
-        Weiter
-    </button>
+            <p>
+                In jeder Runde wählen Sie zwischen zwei verschiedenen Waschmaschinen-Modellen, die sich in mehreren Merkmalen unterscheiden.
+            </p>
 
-</div>
+            <p>
+                Bitte treffen Sie Ihre Entscheidungen so, <strong>als würden Sie tatsächlich eine neue Waschmaschine kaufen.</strong>
+            </p>
+
+            <p>
+                Überlegen Sie sich, welches Modell am besten zu Ihren persönlichen Vorlieben passt. Stellen Sie sich vor, dass Sie diese Waschmaschine zu Hause verwenden werden (wobei Sie wissen, dass die durchschnittliche Lebensdauer einer Waschmaschine 10 Jahre beträgt). Wählen Sie das Modell aus, für das Sie sich auch in einer echten Kaufsituation entscheiden würden.
+            </p>
+
+        <!-- Button to submit the form -->
+        <button class="confirm-button" name="submit" value="confirm">
+            Weiter
+        </button>
+
+    </div>
 
 	</FORM>
 
