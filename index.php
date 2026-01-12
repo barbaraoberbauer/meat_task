@@ -8,14 +8,13 @@ session_start();
 <?php
 
 // Set subject ID from Prolific PID if available
-if (!empty($_GET['PROLIFIC_PID'])) {
-    $subject = $_GET['PROLIFIC_PID'];
-    $_SESSION['subject'] = $subject;
-} else {
+if (empty($_GET['PROLIFIC_PID'])) {
     // Use existing session value or default to 'anonymous'
     $subject = $_SESSION['subject'] ?? 'anonymous';
-    $_SESSION['subject'] = $subject;
+} else {
+    $subject = $_GET['PROLIFIC_PID'];
 }
+$_SESSION['subject'] = $subject;
 
 // Set condition number (fixed)
 // 1 = control
