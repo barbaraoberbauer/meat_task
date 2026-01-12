@@ -120,7 +120,7 @@ if (isset($_SESSION['orderOfTrials'])) {
         <input id="expName" type=hidden name="expname" value="prolific_meat_s1">
 	<input type="hidden" name="trial" value="<?php echo $trialNum ?>">
 	<input type="hidden" name="session" value="<?php echo $timePoint ?>">
-        <input type=hidden name="nextURL" value="intertrial.php">
+        <input type=hidden name="nextURL" value="instructions1.php">
         <input type=hidden name="to_email" value="">
 	<input id= "trial" type="hidden" name="trial" value="<?php echo $trialNum ?>">
         <!--these will be set by the script -->
