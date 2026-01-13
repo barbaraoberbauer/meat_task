@@ -68,7 +68,16 @@ $timePoint = $_SESSION['timePoint'];
 	</p>
 
     <!-- Button to submit the form -->
-    <button class="confirm-button" name="submit" value="confirm">
+    <button type="button"
+            class="confirm-button"
+            onclick="window.location.href='instructions2.php'">
+        Zurück
+    </button>
+
+    <button type="submit"
+            class="confirm-button"
+            name="submit"
+            value="confirm">
         Weiter
     </button>
 
