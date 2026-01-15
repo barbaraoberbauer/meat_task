@@ -36,7 +36,7 @@ $timePoint = $_SESSION['timePoint'];
 		<INPUT type=hidden name="procdata" value="">
 		<!-- set all variables here -->
 		<input type=hidden name="expname" value="preparePracticeTrials">
-		<input type=hidden name="nextURL" value="intertrial.php">
+		<input type=hidden name="nextURL" value="intertrialPractice.php">
 		<input type="hidden" name="trial" value="<?php echo $trialNum ?>">
 		<input type="hidden" name="session" value="<?php echo $timePoint ?>">
 		<input type=hidden name="to_email" value="">
