@@ -74,6 +74,16 @@ shuffle(array: $orderOfTrials);
 // save orderOfTrials as a session variable
 $_SESSION['orderOfTrials'] = $orderOfTrials;
 
+// Set practice trial number
+$trialNumPractice = 0;
+$_SESSION['trialNumPractice'] = $trialNumPractice;
+
+// Set order of trials practice
+$orderOfTrialsPractice = range(start: 1, end: 4);
+shuffle(array: $orderOfTrialsPractice);
+// save orderOfTrials as a session variable
+$_SESSION['orderOfTrialsPractice'] = $orderOfTrialsPractice;
+
 ?>
 
 <!DOCTYPE html>
