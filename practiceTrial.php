@@ -221,7 +221,7 @@ $_SESSION['trialWasVisited'] = true;
         <div class="cont-box">
 
             <h4 class="h4-info">
-                <?php echo htmlspecialchars($trialData['instruction']); ?>
+                <?php echo strip_tags($trialData['instruction'], '<b><strong>'); ?>
             </h4>
             <h6 class="h6-info">
                 Please indicate your choice by clicking the corresponding button below.
