@@ -120,7 +120,9 @@ $_SESSION['orderOfTrials'] = $orderOfTrials;
     <!-- The container where the form is created inside -->
     <div id="container" style="padding: 24px;"></div>
 
-        <h4>Informed Consent</h4>
+        <h4>Welcome to this experiment!</h4>
+
+            <p>Please review the following information carefully, before getting started.</p>
 
             <p><strong>I hereby confirm that:</strong><br>
                 I was informed in writing about the study and the test procedure and that I understood the information completely.<br>
