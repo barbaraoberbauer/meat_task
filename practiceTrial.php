@@ -140,7 +140,7 @@ switch ($trialData['rule']) {
         $correctChoice = ($trialData['price_A'] < $trialData['price_B']) ? "A" : "B";
         break;
     case 'most_popular':
-        $correctChoice = ($trialData['pop_A'] > $trialData['pop_B']) ? "A" : "B";
+        $correctChoice = ($trialData['pop_A'] < $trialData['pop_B']) ? "A" : "B";
         break;
     case 'most_ecological':
         $correctChoice = ($trialData['cons_A'] < $trialData['cons_B']) ? "A" : "B";
