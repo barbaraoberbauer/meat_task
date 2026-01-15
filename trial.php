@@ -206,14 +206,15 @@ $_SESSION['trialWasVisited'] = true;
         <input id="expName" type=hidden name="expname" value="trial">
         <input type=hidden name="nextURL" value="<?php echo $nextPage; ?>">
         <input type=hidden name="to_email" value="">
-	<input type="hidden" name="trial" value="<?php echo $trialNum ?>">
+	    <input type="hidden" name="trial" value="<?php echo $trialNum ?>">
 
         <!-- additional variables to save -->
         <input type=hidden name="subject" value="<?php echo $subject ?>">
+        <input type="hidden" id="choice" name="choice" value="">
         <input type=hidden id="condnum" name="condnum" value="<?php echo $condnum ?>">
-	<input type=hidden id="condvar" name="condvar" value="<?php echo $condvar ?>">
+	    <input type=hidden id="condvar" name="condvar" value="<?php echo $condvar ?>">
         <input type=hidden name="trialNum" value=<?php echo $trialNum; ?>>
-	<input type="hidden" name="session" value="<?php echo $timePoint ?>">
+	    <input type="hidden" name="session" value="<?php echo $timePoint ?>">
         <input type=hidden name="fixedTrialNum" value=<?php echo $orderOfTrials[$trialNum - 1]; ?>>
         <input type=hidden name="condPermutation" value=<?php echo implode("_", $cond_perms[$permnum]); ?>>
         <input type="hidden" name="price_A" value="<?php echo $trialData['price_A']; ?>">
