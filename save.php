@@ -126,9 +126,9 @@ if ($nextURL === "" || $nextURL === null) {
 // If next page is set after confirm (for practice trials, based on correct answer)
 if ($nextURL === "setAfterConfirm") {
     if ($choice === $correctChoice) {
-        $nextURL = "intertrialPractice.php";
+        $nextURL = "intertrialPracticeFeedbackPositive.php";
     } else {
-        $nextURL = "end.php";
+        $nextURL = "intertrialPracticeFeedbackNegative.php";
     }
 }
 
