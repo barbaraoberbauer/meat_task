@@ -169,7 +169,7 @@ if ($trialNum == 3) {
 <?php
 // If at end of the experiment, go to thanks.html
 // Otherwise, go to intertrial.html
-$nextPage = "intertrialPractice.php";
+$nextPage = "setAfterConfirm";
 if ($trialNum == 4) {
     $nextPage = "intertrial.php";
 } 
