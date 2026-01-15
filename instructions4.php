@@ -10,6 +10,22 @@ $condvar = $_SESSION['condvar'];
 $trialNum = $_SESSION['trialNum'];
 $timePoint = $_SESSION['timePoint'];
 
+// Set practice trial number
+$trialNumPractice = 0;
+$_SESSION['trialNumPractice'] = $trialNumPractice;
+
+// Set order of trials practice
+// Trials 1–3 should be randomized
+// Set order here to make it possible for participants to repeat instructions and practice trials
+$orderOfTrialsPractice = range(1, 3);
+shuffle($orderOfTrialsPractice);
+
+// Trial 4 should always be last
+$orderOfTrialsPractice[] = 4;
+
+// Save order as session variable
+$_SESSION['orderOfTrialsPractice'] = $orderOfTrialsPractice;
+
 ?>
 
 <head>
