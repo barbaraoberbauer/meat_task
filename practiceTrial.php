@@ -135,32 +135,18 @@ $json_config['optOrders'][0]['attr'] = $cond_perms[$permnum];
 <!------------------------->
 <?php
 
-// 1. Round (== first trial) pick the cheapest machine
-if ($trialNum == 1) {
-    if ($trialData['price_A'] < $trialData['price_B']) {
-        $correctChoice = "A";
-    } else {
-        $correctChoice = "B";
-    }
+switch ($trialData['rule']) {
+    case 'cheapest':
+        $correctChoice = ($trialData['price_A'] < $trialData['price_B']) ? "A" : "B";
+        break;
+    case 'most_popular':
+        $correctChoice = ($trialData['pop_A'] > $trialData['pop_B']) ? "A" : "B";
+        break;
+    case 'most_ecological':
+        $correctChoice = ($trialData['cons_A'] < $trialData['cons_B']) ? "A" : "B";
+        break;
 }
 
-// 2. Round (== second trial) pick the most popular machine
-if ($trialNum == 2) {
-    if ($trialData['pop_A'] < $trialData['pop_B']) {
-        $correctChoice = "A";
-    } else {
-        $correctChoice = "B";
-    }
-}
-
-// 3. Round (== third trial) pick the most ecological machine
-if ($trialNum == 3) {
-    if ($trialData['cons_A'] < $trialData['cons_B']) {
-        $correctChoice = "A";
-    } else {
-        $correctChoice = "B";
-    }
-}
 
 ?>
 
@@ -236,7 +222,7 @@ $_SESSION['trialWasVisited'] = true;
         <div class="cont-box">
 
             <h4 class="h4-info">
-                Please choose a specific washing machine.
+                <?php echo htmlspecialchars($trialData['instruction']); ?>
             </h4>
             <h6 class="h6-info">
                 Please indicate your choice by clicking the corresponding button below.
