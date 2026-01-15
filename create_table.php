@@ -20,8 +20,45 @@
 //    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 include('mlwebdb.inc.php');
-$sqlquery = "CREATE TABLE IF NOT EXISTS $table (id INTEGER PRIMARY KEY, expname VARCHAR(50), subject VARCHAR(50), ip varchar(20), condnum INTEGER, choice VARCHAR(50), submitted DATETIME, procdata TEXT, addvar TEXT, adddata TEXT)";
-$result=mysqli_query($link,$sqlquery) or die("Invalid Query : ".mysqli_error($link)); 
+
+// Create a table with AUTO_INCREMENT (automatically increments id and prevents data loss under
+// heavy traffic)
+
+$sqlquery = "CREATE TABLE IF NOT EXISTS $table (
+	id INT NOT NULL AUTO_INCREMENT, 
+	expname VARCHAR(50), 
+	subject VARCHAR(50),
+	session INTEGER, 
+	ip varchar(30), 
+	condnum INTEGER,
+	condvar VARCHAR(20), 
+	trial INTEGER,
+	fixedTrialNum INTEGER,
+	condPermutation VARCHAR(50),
+	price_A INTEGER,
+	price_B INTEGER,
+	cons_A INTEGER,
+	cons_B INTEGER,
+	pop_A INTEGER,
+	pop_B INTEGER,
+	emission_A INTEGER,
+	emission_B INTEGER,
+	rating_A VARCHAR(10),
+	rating_B VARCHAR(10),
+	opt_order_left VARCHAR(2),
+	optionOrder VARCHAR(20),
+	attributeOrder VARCHAR(30),
+	choice VARCHAR(50),
+    correctChoice VARCHAR(50),
+	submitted DATETIME, 
+	procdata TEXT, 
+	addvar TEXT, 
+	adddata TEXT,
+	PRIMARY KEY (id)
+)";
+
+$result=mysqli_query($link,$sqlquery) or die("Invalid Query : ".mysqli_error($link));
+ 
 echo('Table created');
 mysqli_close($link);
 ?>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <?php
 // start session
@@ -9,6 +9,7 @@ session_start();
 <!-- ESSENTIAL VARIABLES FOR ALL TRIALS -->
 <!---------------------------------------->
 <?php
+
 // name or id of the subject
 $subject = $_SESSION['subject'];
 
@@ -27,93 +28,55 @@ $trialNum = $_SESSION['trialNum'];
 // 2: second session -> task varies by condition
 $timePoint = $_SESSION['timePoint'];
 
-# condition number
-// Ensure condnum is between 1 and 3
-// condition: 1 = control, 2 = replacement, 3 = addition
+// set condition number
 $condnum = $_SESSION['condnum'];
-$condnum = ($condnum < 1) ? 1 : $condnum;
-$condnum = ($condnum > 3) ? 3 : $condnum;
+
+// set condition variable
+$condvar = $_SESSION['condvar'];
+
+// Set array for choosing whether the more ecological option
+// will be displayed on the right or on the left side of the screen
+$ecoSide = $_SESSION['ecoSide'];
+
 ?>
 
 <!-- PERMUTATION OF ATTRIBUTE ORDER -->
 <!------------------------------------>
 <?php
+
 // permutation number
-// determines which permutation of attribute order is used
+// determines the attribute order (1-6)
 $permnum = $_SESSION['permnum'];
 
-// Ensure permnum is within valid range based on condnum
-// in time point 1, permnum should be between 1 and 6
-// For condnum 1 or 2, permnum should be between 1 and 6
-// only in (time point 2 AND condnum 3), permnum can be up to 24
-$maxPerm = ($timePoint == 2 && $condnum == 3) ? 24 : 6;
+// Ensure permnum is within valid range 
+// if permnum is below 1, assign it to be 1
+// if permnum is above 6, assign it to 6
+$maxPerm = 6;
 $permnum = ($permnum < 1) ? 1 : $permnum;
 $permnum = ($permnum > $maxPerm) ? $maxPerm : $permnum;
 
 // Each permutation number maps to a specific order of attributes
 // as long as the permnum stays the same for a subject, 
 // the attribute order will stay the same across trials
-if ($timePoint == 1 || $condnum == 1) {
-    // base permutations for time point 1 and control condition
-    $cond_perms = [
+$cond_perms = [
         1 => ["img", "price", "cons", "pop"],
         2 => ["img", "price", "pop", "cons"],
         3 => ["img", "cons", "price", "pop"],
         4 => ["img", "cons", "pop", "price"],
         5 => ["img", "pop", "price", "cons"],
         6 => ["img", "pop", "cons", "price"]
-    ];
-} else {
-    // time point / session 2
-    if ($condnum == 2) {
-        // replacement 
-        // same as control but with condvar replacing 'cons'
-        $cond_perms = [
-            1 => ["img", "price", "attr_trnsl", "pop"],
-            2 => ["img", "price", "pop", "attr_trnsl"],
-            3 => ["img", "attr_trnsl", "price", "pop"],
-            4 => ["img", "attr_trnsl", "pop", "price"],
-            5 => ["img", "pop", "price", "attr_trnsl"],
-            6 => ["img", "pop", "attr_trnsl", "price"]
-        ];
-    } else if ($condnum == 3) {
-        // addition condition
-        $cond_perms = [
-            1 => ["img", "price", "attr_trnsl", "cons", "pop"],
-            2 => ["img", "price", "attr_trnsl", "pop", "cons"],
-            3 => ["img", "price", "cons", "attr_trnsl", "pop"],
-            4 => ["img", "price", "cons", "pop", "attr_trnsl"],
-            5 => ["img", "price", "pop", "attr_trnsl", "cons"],
-            6 => ["img", "price", "pop", "cons", "attr_trnsl"],
-            7 => ["img", "attr_trnsl", "price", "cons", "pop"],
-            8 => ["img", "attr_trnsl", "price", "pop", "cons"],
-            9 => ["img", "attr_trnsl", "cons", "price", "pop"],
-            10 => ["img", "attr_trnsl", "cons", "pop", "price"],
-            11 => ["img", "attr_trnsl", "pop", "price", "cons"],
-            12 => ["img", "attr_trnsl", "pop", "cons", "price"],
-            13 => ["img", "cons", "price", "attr_trnsl", "pop"],
-            14 => ["img", "cons", "price", "pop", "attr_trnsl"],
-            15 => ["img", "cons", "attr_trnsl", "price", "pop"],
-            16 => ["img", "cons", "attr_trnsl", "pop", "price"],
-            17 => ["img", "cons", "pop", "price", "attr_trnsl"],
-            18 => ["img", "cons", "pop", "attr_trnsl", "price"],
-            19 => ["img", "pop", "price", "attr_trnsl", "cons"],
-            20 => ["img", "pop", "price", "cons", "attr_trnsl"],
-            21 => ["img", "pop", "attr_trnsl", "price", "cons"],
-            22 => ["img", "pop", "attr_trnsl", "cons", "price"],
-            23 => ["img", "pop", "cons", "price", "attr_trnsl"],
-            24 => ["img", "pop", "cons", "attr_trnsl", "price"]
-        ];
-    }
-}
+];
+
 ?>
 
 <!-- LOAD DATA FOR CURRENT TRIAL -->
 <!--------------------------------->
+
 <?php
+
 // load trial data from csv file
 $csvPath = './data/trial.csv';
-$csv = fopen(filename: $csvPath, mode: 'r');
+$csv = fopen(filename: $csvPath, mode: 'r'); // open csv for reading
 $header = fgetcsv(stream: $csv, separator: ';'); // read header row
 
 // Get the trial number we need from the randomized order
@@ -130,18 +93,17 @@ while (($row = fgetcsv(stream: $csv, separator: ';')) !== false) {
         break;
     }
 }
+
+// release file handle
 fclose(stream: $csv);
+
 ?>
 
-<!-- LOAD AND PREPARE JSON CONFIG FOR CURRENT TRIAL -->
+<!-- LOAD JSON CONFIG FOR CURRENT TRIAL -->
 <!---------------------------------------------------->
 <?php
-// Path to JSON config file
 $json_config_path = './data/trial_config.json';
-
-// Load JSON config and update with trial data
-$json_config = file_get_contents(filename: $json_config_path);
-$json_config = json_decode(json: $json_config, associative: true);
+$json_config = json_decode(file_get_contents($json_config_path), true);
 ?>
 
 <!-- UPDATE JSON CONFIG WITH TRIAL DATA -->
@@ -162,58 +124,52 @@ $json_config['cell'][3]['B']['txt'] = $trialData['pop_B_str'];
 
 // update opt order 
 // the order in which to display options A and B
-$opt_order = $trialData['opt_order_left'] == "A" ? ["A", "B"] : ["B", "A"];
+if ($trialData['more_ecological_option'] == "none") { // equal eco value, choose randomly
+	$opt_order = ["A", "B"];
+	shuffle($opt_order);  // randomizes the order
+} else {
+	// check the first element of $ecoSide
+	if ($ecoSide[0] === "eco_left") {
+        	// ecological option must be on the left
+		if ($trialData['more_ecological_option'] == "A") {
+			$opt_order = ["A", "B"];
+		} else if ($trialData['more_ecological_option'] == "B") {
+			$opt_order = ["B", "A"];
+		}	
+    	} else if ($ecoSide[0] === "eco_right") {
+        	// ecological option must be on the right 
+		if ($trialData['more_ecological_option'] == "A") {
+			$opt_order = ["B", "A"];
+		} else if ($trialData['more_ecological_option'] == "B") {
+			$opt_order = ["A", "B"];
+		}
+    	}
+
+	// remove the first element so next trial uses the next one
+    	array_shift($ecoSide);
+
+    	// save updated array back to session so it persists for the next trial
+    	$_SESSION['ecoSide'] = $ecoSide;
+}
+
 $json_config['optOrders'][0]['opt'] = $opt_order;
 
 // update attribute order based on permutation number
 $json_config['optOrders'][0]['attr'] = $cond_perms[$permnum];
-?>
 
-<!-- ATTRIBUTE TRANSLATION FOR CONDITION 2 OR 3 -->
-<!------------------------------------------------>
-<?php
-// the condition variable is either 'rating' or 'emission'
-// it determines which attribute is added or replaced in time point 2
-if ($timePoint == 2 && ($condnum == 2 || $condnum == 3)) {
-    // update for attribute translation (replacement or addition)
-    switch ($_SESSION['condvar']) {
-        case 'rating':
-            $json_config['cell'][4]['A']['txt'] = $trialData['rating_A_str'];
-            $json_config['cell'][4]['B']['txt'] = $trialData['rating_B_str'];
-            $json_config['cell'][4]['A']['box'] = 'Environmental Friendliness Rating';
-            $json_config['cell'][4]['B']['box'] = 'Environmental Friendliness Rating';
-            break;
-        case 'emission':
-            $json_config['cell'][4]['A']['txt'] = $trialData['emission_A_str'];
-            $json_config['cell'][4]['B']['txt'] = $trialData['emission_B_str'];
-            $json_config['cell'][4]['A']['box'] = 'Carbon Emission';
-            $json_config['cell'][4]['B']['box'] = 'Carbon Emission';
-            break;
-    }
-}
-?>
+// no longer write JSON to file - instead, we will pass $json_config directly to JS
 
-<!-- Save updated JSON config back to file -->
-<!------------------------------------------->
-<?php
-file_put_contents(
-    filename: $json_config_path,
-    data: json_encode(value: $json_config, flags: JSON_PRETTY_PRINT)
-);
 ?>
 
 <!-- DETERMINE NEXT PAGE -->
 <!------------------------->
 <?php
-// If at end of time point 1, go to new_session.php
-// If at end of time point 2, go to thanks.html
+// If at end of the experiment, go to thanks.html
 // Otherwise, go to intertrial.html
 $nextPage = "intertrial.php";
-if ($trialNum == 15 && $timePoint == 1) {
-    $nextPage = "new_session.php";
-} else if ($trialNum == 15 && $timePoint == 2) {
-    $nextPage = "thanks.html";
-}
+if ($trialNum == 15) {
+    $nextPage = "end.php";
+} 
 
 // Create a session variable that confirms that the trial page has been visited
 // This variable will be used on the inter trial page again. 
@@ -223,8 +179,8 @@ $_SESSION['trialWasVisited'] = true;
 ?>
 
 <head>
-    <title>MlWeb2</title>
-    <meta lang="en">
+    <title>Experiment</title>
+    <html lang="en">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script type="text/javascript" src="scripts/main.js"></script>
@@ -247,13 +203,18 @@ $_SESSION['trialWasVisited'] = true;
 
         <INPUT type=hidden id='processData' name="procdata" value="">
         <!-- set all variables here -->
-        <input id="expName" type=hidden name="expname" value="t1_barb">
+        <input id="expName" type=hidden name="expname" value="trial">
         <input type=hidden name="nextURL" value="<?php echo $nextPage; ?>">
         <input type=hidden name="to_email" value="">
+	    <input type="hidden" name="trial" value="<?php echo $trialNum ?>">
+
         <!-- additional variables to save -->
         <input type=hidden name="subject" value="<?php echo $subject ?>">
+        <input type="hidden" id="choice" name="choice" value="">
         <input type=hidden id="condnum" name="condnum" value="<?php echo $condnum ?>">
+	    <input type=hidden id="condvar" name="condvar" value="<?php echo $condvar ?>">
         <input type=hidden name="trialNum" value=<?php echo $trialNum; ?>>
+	    <input type="hidden" name="session" value="<?php echo $timePoint ?>">
         <input type=hidden name="fixedTrialNum" value=<?php echo $orderOfTrials[$trialNum - 1]; ?>>
         <input type=hidden name="condPermutation" value=<?php echo implode("_", $cond_perms[$permnum]); ?>>
         <input type="hidden" name="price_A" value="<?php echo $trialData['price_A']; ?>">
@@ -290,15 +251,16 @@ $_SESSION['trialWasVisited'] = true;
         </div>
 
         <script type="text/javascript">
+            // Pass trial config to JS safely
+            const trialConfig = <?php echo json_encode($json_config, JSON_PRETTY_PRINT); ?>;
+            console.log("Trial config:", trialConfig);
 
-            // here the json file to generate the trial, for a particular set in the json file is generated. If the third attribute is set to random, it will select an order at random.
-            // if you enter a number, it will choose one of the orders using modulo of that number
+            // Generate trial using participant-specific config
             o = $("#condnum").val();
-            if (o < 0) { o = "random" };
+            if (o < 0) { o = "random"; }
 
-            generateTrial(<?php echo json_encode($json_config_path); ?>, "dynSet", o);
+            generateTrial(trialConfig, "dynSet", o);
 
-            //function that starts the page
             $(document).ready(function () {
                 $(".confirm").click(function (event) {
                     if (choice == "" && $(".choiceButton").length > 0) {
@@ -307,8 +269,8 @@ $_SESSION['trialWasVisited'] = true;
                     }
                 });
             });
-
         </script>
+    </FORM>
 </body>
 
 </html>

@@ -66,12 +66,12 @@
     "opt": [
         {
             "name": "A",
-            "label": "WM954467",
+            "label": "WM861697",
             "width": "45%"
         },
         {
             "name": "B",
-            "label": "WM563314",
+            "label": "WM915475",
             "width": "45%"
         }
     ],
@@ -126,7 +126,7 @@
             },
             "B": {
                 "var": "B1",
-                "txt": "1349 EUR<br><span class='box-info'>including VAT<\/span>",
+                "txt": "939 EUR<br><span class='box-info'>including VAT<\/span>",
                 "box": "Purchase Price",
                 "style": "cellBox"
             }
@@ -134,13 +134,13 @@
         {
             "A": {
                 "var": "A2",
-                "txt": "220 kWh <span class='box-info'>per year<\/span> +<br> 11,200 l <span class='box-info'>per year<\/span>",
+                "txt": "190 kWh <span class='box-info'>per year<\/span> +<br> 10,300 l <span class='box-info'>per year<\/span>",
                 "box": "Energy + Water Consumption",
                 "style": "cellBox"
             },
             "B": {
                 "var": "B2",
-                "txt": "190 kWh <span class='box-info'>per year<\/span> +<br> 10,300 l <span class='box-info'>per year<\/span>",
+                "txt": "160 kWh <span class='box-info'>per year<\/span> +<br> 9,400 l <span class='box-info'>per year<\/span>",
                 "box": "Energy + Water Consumption",
                 "style": "cellBox"
             }
@@ -148,13 +148,13 @@
         {
             "A": {
                 "var": "A3",
-                "txt": "among the 50 most sold<br><span class='box-info'>washing machines<\/span>",
+                "txt": "among the 100 most sold<br><span class='box-info'>washing machines<\/span>",
                 "box": "Popularity",
                 "style": "cellBox"
             },
             "B": {
                 "var": "B3",
-                "txt": "among the 10 most sold<br><span class='box-info'>washing machines<\/span>",
+                "txt": "among the 100 most sold<br><span class='box-info'>washing machines<\/span>",
                 "box": "Popularity",
                 "style": "cellBox"
             }
@@ -182,13 +182,13 @@
         {
             "name": "cond_perm",
             "opt": [
-                "B",
-                "A"
+                "A",
+                "B"
             ],
             "attr": [
                 "img",
-                "price",
                 "pop",
+                "price",
                 "cons"
             ]
         }
