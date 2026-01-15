@@ -171,7 +171,7 @@ if ($trialNum == 3) {
 // Otherwise, go to intertrial.html
 $nextPage = "setAfterConfirm";
 if ($trialNum == 4) {
-    $nextPage = "intertrial.php";
+    $nextPage = "beginExperiment.php";
 } 
 
 // Create a session variable that confirms that the trial page has been visited
