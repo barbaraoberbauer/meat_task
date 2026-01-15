@@ -193,6 +193,7 @@ $_SESSION['trialWasVisited'] = true;
         <!-- additional variables to save -->
         <input type=hidden name="subject" value="<?php echo $subject ?>">
         <input type="hidden" id="choice" name="choice" value="">
+        <input type="hidden" name="correctChoice" value="<?php echo $correctChoice ?>">
         <input type=hidden id="condnum" name="condnum" value="<?php echo $condnum ?>">
 	    <input type=hidden id="condvar" name="condvar" value="<?php echo $condvar ?>">
         <input type=hidden name="trialNum" value=<?php echo $trialNum; ?>>
