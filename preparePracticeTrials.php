@@ -59,22 +59,16 @@ $timePoint = $_SESSION['timePoint'];
         Wählen Sie das <strong>günstigste</strong> Modell.
     </h4>
 
-    <p> Die Anweisungen lauten:
+    <p> Die Anweisungen lauten jeweils:
 	</p>
 
-    <p> <strong>1. Runde</strong>: Wählen Sie das <strong>günstigste</strong> Modell.
-	</p>
+            <p>Wählen Sie das <strong>günstigste</strong> Modell.</p>
+            <p>Wählen Sie das <strong>beliebteste</strong> Modell.</p>
+            <p>Wählen Sie das Modell mit dem <strong>geringsten</strong> Energieverbrauch.</p>
+            <p>Keine Anweisung – wählen Sie das Modell, das Sie bevorzugen.</p>
 
-    <p> <strong>2. Runde</strong>: Wählen Sie das <strong>beliebteste</strong> Modell.
-    </p>
-
-    <p> <strong>3. Runde</strong>: Wählen Sie das Modell mit dem <strong>geringsten</strong> Energieverbrauch.
-    </p>
-
-    <p> <strong>4. Runde</strong>: Keine Anweisung - wählen Sie das Modell, das Sie bevorzugen.
-    </p>
-
-    <p> Sie müssen sich diese Anweisungen nicht einprägen, sie werden jeweils oben auf dem Bildschirm vorhergehoben.
+    <p> Sie müssen sich diese Anweisungen nicht einprägen, sie werden jeweils oben auf dem Bildschirm angezeigt. <br>
+        Die Reihenfolge ist zufällig.
     </p>
 
     <!-- Button to submit the form -->

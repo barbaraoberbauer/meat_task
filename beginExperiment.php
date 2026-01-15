@@ -58,6 +58,15 @@ $timePoint = $_SESSION['timePoint'];
     <p> Sie können die Übungsrunden entweder <strong>wiederholen</strong> oder <strong>das Experiment beginnen</strong>.
 	</p>
 
+    <p>
+        <strong>Zur Erinnerung</strong>: Treffen Sie Ihre Entscheidungen so, <strong>als würden Sie tatsächlich eine neue Waschmaschine kaufen.</strong>
+    </p>
+
+    <p>
+        Überlegen Sie sich, welches Modell am besten zu Ihren persönlichen Vorlieben passt. Stellen Sie sich vor, dass Sie diese Waschmaschine zu Hause verwenden werden (wobei Sie wissen, dass die durchschnittliche Lebensdauer einer Waschmaschine 10 Jahre beträgt). <br>
+        <strong>Wählen Sie das Modell aus, für das Sie sich auch in einer echten Kaufsituation entscheiden würden.</strong>
+    </p>
+
     <!-- Button to submit the form -->
     <button type="button"
             class="confirm-button"
