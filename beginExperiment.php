@@ -59,13 +59,15 @@ $timePoint = $_SESSION['timePoint'];
 	</p>
 
     <p>
-        <strong>Zur Erinnerung</strong>: Treffen Sie Ihre Entscheidungen so, <strong>als würden Sie tatsächlich eine neue Waschmaschine kaufen.</strong>
+        <strong>Zur Erinnerung</strong>: Treffen Sie Ihre Entscheidungen so,<br>
+        <strong>als würden Sie tatsächlich eine neue Waschmaschine kaufen.</strong>
     </p>
 
     <p>
-        Überlegen Sie sich, welches Modell am besten zu Ihren persönlichen Vorlieben passt. Stellen Sie sich vor, dass Sie diese Waschmaschine zu Hause verwenden werden (wobei Sie wissen, dass die durchschnittliche Lebensdauer einer Waschmaschine 10 Jahre beträgt). <br>
-        <strong>Wählen Sie das Modell aus, für das Sie sich auch in einer echten Kaufsituation entscheiden würden.</strong>
+        Überlegen Sie sich, welches Modell am besten zu Ihren persönlichen Vorlieben passt. <br> Stellen Sie sich vor, dass Sie diese Waschmaschine zu Hause verwenden werden (wobei Sie wissen, dass die durchschnittliche Lebensdauer einer Waschmaschine 10 Jahre beträgt).
     </p>
+
+    <p><strong>Wählen Sie das Modell aus, für das Sie sich auch in einer echten Kaufsituation entscheiden würden.</strong></p>
 
     <!-- Button to submit the form -->
     <button type="button"
