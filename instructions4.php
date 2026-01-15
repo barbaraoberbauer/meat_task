@@ -95,7 +95,7 @@ $_SESSION['orderOfTrialsPractice'] = $orderOfTrialsPractice;
             <input type="button" value="+" class="w3-button w3-circle w3-black w3-large w3-border w3-border-black">
         </div>
 
-        <p> Sie werden zunächst <strong>3 Übungsrunden</strong> durchlaufen, um sich mit der Aufgabe vertraut zu machen.
+        <p> Sie werden zunächst <strong>4 Übungsrunden</strong> durchlaufen, um sich mit der Aufgabe vertraut zu machen.
         </p>
 
 
