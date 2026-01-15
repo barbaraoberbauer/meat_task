@@ -16,12 +16,12 @@ $subject = $_SESSION['subject'];
 // list of trial numbers in random order
 // the csv file has 15 rows, each with a fixed trial number [1-15]
 // these numbers are randomly ordered
-$orderOfTrials = $_SESSION['orderOfTrials'];
+$orderOfTrials = $_SESSION['orderOfTrialsPractice'];
 
 // current trial number
 // starts at 1 and goes to 15
 // counts the number of trials completed in the current time point
-$trialNum = $_SESSION['trialNum'];
+$trialNum = $_SESSION['trialNumPractice'];
 
 // the time point is meant to be 1 or 2 only
 // 1: first session -> same task for all participants
@@ -33,10 +33,6 @@ $condnum = $_SESSION['condnum'];
 
 // set condition variable
 $condvar = $_SESSION['condvar'];
-
-// Set array for choosing whether the more ecological option
-// will be displayed on the right or on the left side of the screen
-$ecoSide = $_SESSION['ecoSide'];
 
 ?>
 
@@ -75,7 +71,7 @@ $cond_perms = [
 <?php
 
 // load trial data from csv file
-$csvPath = './data/trial.csv';
+$csvPath = './data/trial_practice.csv';
 $csv = fopen(filename: $csvPath, mode: 'r'); // open csv for reading
 $header = fgetcsv(stream: $csv, separator: ';'); // read header row
 
@@ -122,35 +118,9 @@ $json_config['cell'][2]['B']['txt'] = $trialData['cons_B_str'];
 $json_config['cell'][3]['A']['txt'] = $trialData['pop_A_str'];
 $json_config['cell'][3]['B']['txt'] = $trialData['pop_B_str'];
 
-// update opt order 
-// the order in which to display options A and B
-if ($trialData['more_ecological_option'] == "none") { // equal eco value, choose randomly
-	$opt_order = ["A", "B"];
-	shuffle($opt_order);  // randomizes the order
-} else {
-	// check the first element of $ecoSide
-	if ($ecoSide[0] === "eco_left") {
-        	// ecological option must be on the left
-		if ($trialData['more_ecological_option'] == "A") {
-			$opt_order = ["A", "B"];
-		} else if ($trialData['more_ecological_option'] == "B") {
-			$opt_order = ["B", "A"];
-		}	
-    	} else if ($ecoSide[0] === "eco_right") {
-        	// ecological option must be on the right 
-		if ($trialData['more_ecological_option'] == "A") {
-			$opt_order = ["B", "A"];
-		} else if ($trialData['more_ecological_option'] == "B") {
-			$opt_order = ["A", "B"];
-		}
-    	}
-
-	// remove the first element so next trial uses the next one
-    	array_shift($ecoSide);
-
-    	// save updated array back to session so it persists for the next trial
-    	$_SESSION['ecoSide'] = $ecoSide;
-}
+// update opt order - for practice trials, this is done randomly
+$opt_order = ["A", "B"];
+shuffle($opt_order);
 
 $json_config['optOrders'][0]['opt'] = $opt_order;
 
@@ -167,7 +137,7 @@ $json_config['optOrders'][0]['attr'] = $cond_perms[$permnum];
 // If at end of the experiment, go to thanks.html
 // Otherwise, go to intertrial.html
 $nextPage = "intertrial.php";
-if ($trialNum == 15) {
+if ($trialNum == 4) {
     $nextPage = "end.php";
 } 
 
@@ -203,7 +173,7 @@ $_SESSION['trialWasVisited'] = true;
 
         <INPUT type=hidden id='processData' name="procdata" value="">
         <!-- set all variables here -->
-        <input id="expName" type=hidden name="expname" value="trial">
+        <input id="expName" type=hidden name="expname" value="practiceTrial">
         <input type=hidden name="nextURL" value="<?php echo $nextPage; ?>">
         <input type=hidden name="to_email" value="">
 	<input type="hidden" name="trial" value="<?php echo $trialNum ?>">
