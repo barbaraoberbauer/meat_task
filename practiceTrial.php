@@ -201,8 +201,7 @@ $_SESSION['trialWasVisited'] = true;
         <div class="cont-box">
 
             <h4 class="h4-info">
-                If you were buying a new washing machine, <br>
-                which of the following two models would you choose?
+                Please choose a specific washing machine.
             </h4>
             <h6 class="h6-info">
                 Please indicate your choice by clicking the corresponding button below.
