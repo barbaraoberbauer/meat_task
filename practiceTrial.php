@@ -131,6 +131,18 @@ $json_config['optOrders'][0]['attr'] = $cond_perms[$permnum];
 
 ?>
 
+<!-- DETERMINE CORRECT ANSWER -->
+<!------------------------->
+<?php
+if ($trialNum == 1) {
+    if ($trialData['price_A'] < $trialData['price_B']) {
+        $correctChoice = "A";
+    } else {
+        $correctChoice = "B";
+    }
+}
+?>
+
 <!-- DETERMINE NEXT PAGE -->
 <!------------------------->
 <?php
