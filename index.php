@@ -64,27 +64,16 @@ if (isset($_SESSION['timePoint'])) {
 }
 
 // Set trial number
-if (isset($_SESSION['trialNum'])) {
-    // trialNum already set in session
-    $trialNum = $_SESSION['trialNum'];
-} else {
-    // initialize trialNum to 0 and increment in intertrial.php
-    $trialNum = 0;
-    // save trialNum as a session variable
-    $_SESSION['trialNum'] = $trialNum;
-}
+$trialNum = 0;
+// save trialNum as a session variable
+$_SESSION['trialNum'] = $trialNum;
 
 // Set order of trials
-if (isset($_SESSION['orderOfTrials'])) {
-    // orderOfTrials already set in session
-    $orderOfTrials = $_SESSION['orderOfTrials'];
-} else {
-    // create random order of 15 trials in an array
-    $orderOfTrials = range(start: 1, end: 15);
-    shuffle(array: $orderOfTrials);
-    // save orderOfTrials as a session variable
-    $_SESSION['orderOfTrials'] = $orderOfTrials;
-}
+$orderOfTrials = range(start: 1, end: 15);
+shuffle(array: $orderOfTrials);
+// save orderOfTrials as a session variable
+$_SESSION['orderOfTrials'] = $orderOfTrials;
+
 ?>
 
 <!DOCTYPE html>
