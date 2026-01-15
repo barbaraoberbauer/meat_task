@@ -136,7 +136,7 @@ $json_config['optOrders'][0]['attr'] = $cond_perms[$permnum];
 <?php
 // If at end of the experiment, go to thanks.html
 // Otherwise, go to intertrial.html
-$nextPage = "intertrial.php";
+$nextPage = "intertrialPractice.php";
 if ($trialNum == 4) {
     $nextPage = "end.php";
 } 
