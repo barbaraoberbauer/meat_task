@@ -123,6 +123,15 @@ if ($nextURL === "" || $nextURL === null) {
     $nextURL = "intertrial.php";
 }
 
+// If next page is set after confirm (for practice trials, based on correct answer)
+if ($nextURL === "setAfterConfirm") {
+    if ($choice === $correctChoice) {
+        $nextURL = "intertrialPractice.php";
+    } else {
+        $nextURL = "end.php";
+    }
+}
+
 // If nextURL is an absolute URL (e.g., Prolific), redirect directly
 if (preg_match('/^https?:\/\//i', $nextURL)) {
     header("Location: $nextURL");
