@@ -74,6 +74,9 @@ $timePoint = $_SESSION['timePoint'];
     <p> <strong>4. Runde</strong>: Keine Anweisung - wählen Sie das Modell, das Sie bevorzugen.
     </p>
 
+    <p> Sie müssen sich diese Anweisungen nicht einprägen, sie werden jeweils oben auf dem Bildschirm vorhergehoben.
+    </p>
+
     <!-- Button to submit the form -->
     <button type="button"
             class="confirm-button"
