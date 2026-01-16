@@ -24,7 +24,7 @@
 // set password 
 // adjust password if published on a public website to prevent others
 // from downloading your data
-$password = "mlweb";
+$password = "Ja0EUoOu8u";
 // set a larger memory limit required for processing large files
 ini_set('memory_limit', '64M'); 
 include('mlwebdb.inc.php');
