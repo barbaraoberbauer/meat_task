@@ -253,7 +253,7 @@ $_SESSION['trialWasVisited'] = true;
             const trialConfig = <?php echo json_encode($json_config, JSON_PRETTY_PRINT); ?>;
             console.log("Trial config:", trialConfig);
 
-            // Generate trial using participant-specific config
+            // Set default trial order
             o = 1;
             if (o < 0) { o = "random"; }
 
