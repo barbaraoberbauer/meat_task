@@ -145,6 +145,9 @@ switch ($trialData['rule']) {
     case 'most_ecological':
         $correctChoice = ($trialData['cons_A'] < $trialData['cons_B']) ? "A" : "B";
         break;
+    case 'any':
+        $correctChoice = ""; // both choices are possible
+        break;
 }
 
 
