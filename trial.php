@@ -226,7 +226,6 @@ $_SESSION['trialWasVisited'] = true;
         <input type="hidden" name="emission_B" value="<?php echo $trialData['emission_B']; ?>">
         <input type="hidden" name="rating_A" value="<?php echo $trialData['rating_A']; ?>">
         <input type="hidden" name="rating_B" value="<?php echo $trialData['rating_B']; ?>">
-        <!-- optionOrder and attributeOrder are set in the datalyser.php -->
 
         <div class="cont-box">
 
@@ -254,8 +253,8 @@ $_SESSION['trialWasVisited'] = true;
             const trialConfig = <?php echo json_encode($json_config, JSON_PRETTY_PRINT); ?>;
             console.log("Trial config:", trialConfig);
 
-            // Generate trial using participant-specific config
-            o = $("#condnum").val();
+            // Set default trial order
+            o = 1;
             if (o < 0) { o = "random"; }
 
             generateTrial(trialConfig, "dynSet", o);
