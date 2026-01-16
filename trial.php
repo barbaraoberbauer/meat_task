@@ -226,7 +226,7 @@ $_SESSION['trialWasVisited'] = true;
         <input type="hidden" name="emission_B" value="<?php echo $trialData['emission_B']; ?>">
         <input type="hidden" name="rating_A" value="<?php echo $trialData['rating_A']; ?>">
         <input type="hidden" name="rating_B" value="<?php echo $trialData['rating_B']; ?>">
-        // optionOrder and attributeOrder are set in the datalyser.php
+        <!-- optionOrder and attributeOrder are set in the datalyser.php -->
 
         <div class="cont-box">
 
