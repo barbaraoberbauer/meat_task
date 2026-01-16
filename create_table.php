@@ -45,7 +45,6 @@ $sqlquery = "CREATE TABLE IF NOT EXISTS $table (
 	emission_B INTEGER,
 	rating_A VARCHAR(10),
 	rating_B VARCHAR(10),
-	opt_order_left VARCHAR(2),
 	optionOrder VARCHAR(20),
 	attributeOrder VARCHAR(30),
 	choice VARCHAR(50),

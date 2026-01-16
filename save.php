@@ -25,7 +25,7 @@ session_start();
 
 // Initialize all expected variables with defaults
 $expname = $subject = $condvar = $condPermutation = $rating_A = $rating_B = "";
-$opt_order_left = $optionOrder = $attributeOrder = $choice = $correctChoice = "";
+$optionOrder = $attributeOrder = $choice = $correctChoice = "";
 $procdata = $nextURL = "";
 $addvar = $adddata = "";
 $session = $condnum = $trial = $fixedTrialNum = $price_A = $price_B = "";
@@ -53,7 +53,6 @@ foreach ($_POST as $key => $value) {
         case "emission_B":     $emission_B = $value; break;
         case "rating_A":       $rating_A = $value; break;
         case "rating_B":       $rating_B = $value; break;
-        case "opt_order_left": $opt_order_left = $value; break;
         case "optionOrder":    $optionOrder = $value; break;
         case "attributeOrder": $attributeOrder = $value; break;
         case "choice":         $choice = $value; break;
@@ -88,7 +87,6 @@ $condvar	 = mysqli_real_escape_string($link, $condvar);
 $condPermutation = mysqli_real_escape_string($link, $condPermutation);
 $rating_A        = mysqli_real_escape_string($link, $rating_A);
 $rating_B        = mysqli_real_escape_string($link, $rating_B);
-$opt_order_left  = mysqli_real_escape_string($link, $opt_order_left);
 $optionOrder     = mysqli_real_escape_string($link, $optionOrder);
 $attributeOrder  = mysqli_real_escape_string($link, $attributeOrder);
 $choice          = mysqli_real_escape_string($link, $choice);
@@ -104,11 +102,11 @@ $ipstr = $_SERVER['REMOTE_ADDR'];
 $sqlquery = "INSERT INTO $table
     (expname, subject, session, ip, condnum, condvar, trial, fixedTrialNum, condPermutation,
      price_A, price_B, cons_A, cons_B, pop_A, pop_B, emission_A, emission_B,
-     rating_A, rating_B, opt_order_left, optionOrder, attributeOrder, choice, correctChoice, submitted, procdata, addvar, adddata)
+     rating_A, rating_B, optionOrder, attributeOrder, choice, correctChoice, submitted, procdata, addvar, adddata)
 VALUES
     ('$expname', '$subject', $session, '$ipstr', $condnum, '$condvar', $trial, $fixedTrialNum, '$condPermutation',
      $price_A, $price_B, $cons_A, $cons_B, $pop_A, $pop_B, $emission_A, $emission_B,
-     '$rating_A', '$rating_B', '$opt_order_left', '$optionOrder', '$attributeOrder', '$choice', '$correctChoice', NOW(), '$procdata', '$addvar', '$adddata')";
+     '$rating_A', '$rating_B', '$optionOrder', '$attributeOrder', '$choice', '$correctChoice', NOW(), '$procdata', '$addvar', '$adddata')";
 
 // Execute query
 $result = mysqli_query($link, $sqlquery) or die("Insert failed: " . mysqli_error($link));

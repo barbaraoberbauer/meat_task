@@ -213,7 +213,6 @@ $_SESSION['trialWasVisited'] = true;
         <input type="hidden" id="choice" name="choice" value="">
         <input type=hidden id="condnum" name="condnum" value="<?php echo $condnum ?>">
 	    <input type=hidden id="condvar" name="condvar" value="<?php echo $condvar ?>">
-        <input type=hidden name="trialNum" value=<?php echo $trialNum; ?>>
 	    <input type="hidden" name="session" value="<?php echo $timePoint ?>">
         <input type=hidden name="fixedTrialNum" value=<?php echo $orderOfTrials[$trialNum - 1]; ?>>
         <input type=hidden name="condPermutation" value=<?php echo implode("_", $cond_perms[$permnum]); ?>>
@@ -227,7 +226,7 @@ $_SESSION['trialWasVisited'] = true;
         <input type="hidden" name="emission_B" value="<?php echo $trialData['emission_B']; ?>">
         <input type="hidden" name="rating_A" value="<?php echo $trialData['rating_A']; ?>">
         <input type="hidden" name="rating_B" value="<?php echo $trialData['rating_B']; ?>">
-        <input type="hidden" name="opt_order_left" value="<?php echo $trialData['opt_order_left']; ?>">
+        <!-- optionOrder and attributeOrder are set in the datalyser.php -->
 
         <div class="cont-box">
 
