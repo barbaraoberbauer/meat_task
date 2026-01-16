@@ -109,7 +109,6 @@ $_SESSION['orderOfTrials'] = $orderOfTrials;
     <input type="hidden" name="session" value="<?php echo $timePoint ?>">
     <input type=hidden name="nextURL" value="instructions1.php">
     <input type=hidden name="to_email" value="">
-    <input id= "trial" type="hidden" name="trial" value="<?php echo $trialNum ?>">
     <!--these will be set by the script -->
     <input type=hidden name="subject" value="<?php echo $subject ?>">
     <input type=hidden id="condnum" name="condnum" value="<?php echo $condnum ?>">
