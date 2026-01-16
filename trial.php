@@ -254,7 +254,7 @@ $_SESSION['trialWasVisited'] = true;
             console.log("Trial config:", trialConfig);
 
             // Generate trial using participant-specific config
-            o = $("#condnum").val();
+            o = 1;
             if (o < 0) { o = "random"; }
 
             generateTrial(trialConfig, "dynSet", o);
