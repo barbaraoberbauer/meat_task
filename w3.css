@@ -15,6 +15,11 @@ html {
     -webkit-text-size-adjust: 100%
 }
 
+:root {
+    --experiment-height: 90vh;
+    --experiment-width: 100%;
+}
+
 body {
     text-align: center !important;
     padding: 18px;
@@ -29,7 +34,8 @@ body {
     padding: 18px;
     border-radius: 8px;
     box-shadow: 1px 2px 4px 1px black;
-    min-height: 80vh;
+    width: var(--experiment-width);
+    height: var(--experiment-height);
 }
 
 .h4-info {
@@ -62,7 +68,8 @@ body {
 }
 
 .intertrial-box {
-    height: 85vh;
+    width: var(--experiment-width);
+    height: var(--experiment-height);
     display: flex;
     flex-direction: column;
     justify-content: center;
