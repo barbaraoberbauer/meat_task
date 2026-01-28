@@ -240,12 +240,6 @@ $_SESSION['trialWasVisited'] = true;
             <!-- The container where the form is created inside -->
             <div id="container" class="main-content"></div>
 
-            <!-- Button to submit the form -->
-            <!-- class .confirm is used to check if a choice has been made before proceeding -->
-            <button class="confirm confirm-button" name="submit" value="confirm">
-                Confirm
-            </button>
-
         </div>
 
         <script type="text/javascript">
@@ -260,13 +254,11 @@ $_SESSION['trialWasVisited'] = true;
             generateTrial(trialConfig, "dynSet", o);
 
             $(document).ready(function () {
-                $(".confirm").click(function (event) {
-                    if (choice == "" && $(".choiceButton").length > 0) {
-                        event.preventDefault();
-                        return false;
-                    }
-                });
+                $(".choiceButton").bind("click", function() {
+                    document.getElementById("mlwebform").submit();
+	            });
             });
+
         </script>
     </FORM>
 </body>
