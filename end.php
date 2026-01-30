@@ -49,11 +49,11 @@ $timePoint = $_SESSION['timePoint'];
 
     			<!-- Placeholder text (you can change this anytime) -->
     			<h4 class="h4-info">
-        			Thank you for participating in this study.
+        			Vielen Dank für Ihre Teilnahme an dieser Studie!
     			</h4>
 
     			<h6 class="h6-info">
-        			You may now end the experiment and get redirected to Prolific by clicking the button below.
+                    Sie können die Studie nun beenden und werden durch Klicken auf die untenstehende Schaltfläche zu Prolific weitergeleitet.
     			</h6>
 
     			<!-- Optional placeholder area (keep if layout expects it) -->
@@ -61,7 +61,7 @@ $timePoint = $_SESSION['timePoint'];
 
     			<!-- End Experiment button -->
     			<button class="confirm confirm-button" name="submit" value="end">
-        			End Experiment
+        			Studie beenden
     			</button>
 
 		</div>
