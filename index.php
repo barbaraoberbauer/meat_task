@@ -119,34 +119,37 @@ $_SESSION['orderOfTrials'] = $orderOfTrials;
     <!-- The container where the form is created inside -->
     <div id="container" style="padding: 24px;"></div>
 
-        <h4>Welcome to this experiment!</h4>
+        <h4>Willkommen zu diesem Experiment!</h4>
 
-            <p>Please review the following information carefully, before getting started.</p>
+        <p><strong>Um eine optimale Darstellung zu gewährleisten, bitten wir Sie, Ihren Browser in den Vollbildmodus zu schalten.</strong>
+            Verwenden Sie dafür <strong>F11 (Windows/Linux)</strong> oder <strong>Control + Command + F (macOS)</strong>.</p>
 
-            <p><strong>I hereby confirm that:</strong><br>
-                I was informed in writing about the study and the test procedure and that I understood the information completely.<br>
-                I have read and understood my rights, as given by Art. 13 paragraph 2 lit. b of the General Data Protection Regulation (GDPR) by the European Union (EU).<br>
-                I was given the opportunity to contact the primary researcher (Barbara Oberbauer) with any questions or concerns.
-            </p>
+        <p>Bitte lesen Sie die folgenden Informationen sorgfältig durch, bevor Sie beginnen.</p>
 
-            <p><strong>I understand that:</strong><br>
-                I am allowed to withdraw consent at any time during the study without any negative consequences for myself, while still being entitled to partial monetary compensation for my participation.<br>
-                I will be allowed to request the deletion of my data either until they have been analyzed and shared, or until 5 years have passed since data collection (whichever comes first).
-            </p>
+        <p><strong>Hiermit bestätige ich, dass:</strong><br>
+            ich schriftlich über die Studie und den Versuchsablauf informiert wurde und diese Informationen vollständig verstanden habe.<br>
+            ich meine Rechte gemäß Art. 13 Abs. 2 lit. b der Datenschutz-Grundverordnung (DSGVO) der Europäischen Union (EU) gelesen und verstanden habe.<br>
+            ich die Möglichkeit hatte, die hauptverantwortliche Forscherin (Barbara Oberbauer) bei Fragen oder Unklarheiten zu kontaktieren.
+        </p>
 
-            <p><strong>Furthermore, I agree:</strong><br>
-                to the collection and further processing of my data by the primary researcher and any affiliated parties.<br>
-                that my anonymous data can be used for research purposes and will be stored for at least 10 years.
-            </p>
+        <p><strong>Ich verstehe, dass:</strong><br>
+            ich meine Einwilligung jederzeit während der Studie ohne negative Konsequenzen für mich widerrufen kann und weiterhin Anspruch auf eine anteilige finanzielle Vergütung für meine Teilnahme habe.<br>
+            ich die Löschung meiner Daten entweder bis zu dem Zeitpunkt verlangen kann, an dem sie analysiert und weitergegeben wurden, oder bis 5 Jahre nach der Datenerhebung vergangen sind (je nachdem, was zuerst eintritt).
+        </p>
 
-            <p>
-                If you agree to the above, please click on the button <strong>“Begin Experiment”</strong>.
-                If you do not agree to any of these conditions, please close the browser window to terminate the experiment.
-            </p>
+        <p><strong>Darüber hinaus erkläre ich mich damit einverstanden,</strong><br>
+            dass meine Daten von der hauptverantwortlichen Forscherin sowie gegebenenfalls von mit ihr verbundenen Parteien erhoben und weiterverarbeitet werden.<br>
+            dass meine anonymisierten Daten zu Forschungszwecken verwendet und für mindestens 10 Jahre gespeichert werden.
+        </p>
+
+        <p> Wenn Sie den oben genannten Bedingungen zustimmen, klicken Sie bitte auf die Schaltfläche <strong>„Experiment starten“</strong>.<br>
+            Wenn Sie mit einer oder mehreren dieser Bedingungen nicht einverstanden sind, schließen Sie bitte das Browserfenster, um das Experiment zu beenden.
+        </p>
+
 
         <!-- Button to submit the form -->
         <button class="confirm-button" name="submit" value="confirm">
-            Begin Experiment
+            Experiment starten
         </button>
 
     </div>
