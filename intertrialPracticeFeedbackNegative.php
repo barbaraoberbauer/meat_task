@@ -55,16 +55,18 @@ if ($_SESSION['trialWasVisited']) {
 
 		<div class="cont-box">
 
-            <h4 class="h4-info">
-                <strong>Wrong!</strong>
-            </h4>
-
-            <h6 class="h6-info">
-                Try again.
-            </h6>
-
 			<div class="intertrial-box">
+
+                <h4 class="h4-info">
+                    <strong>Falsch!</strong>
+                </h4>
+
 				<INPUT type="submit" value="+" class="intertrial-button">
+
+                <h6 class="h6-info">
+                    Versuchen Sie es noch einmal.
+                </h6>
+
 			</div>
 		</div>
 

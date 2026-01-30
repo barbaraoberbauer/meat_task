@@ -60,16 +60,18 @@ if ($trialNum == 0) {
 
 		<div class="cont-box">
 
-            <h4 class="h4-info">
-                <strong>Correct!</strong>
-            </h4>
-
-            <h6 class="h6-info">
-                Continue with the next trial.
-            </h6>
-
 			<div class="intertrial-box">
+
+                <h4 class="h4-info">
+                    <strong>Richtig!</strong>
+                </h4>
+
 				<INPUT type="submit" value="+" class="intertrial-button">
+
+                <h6 class="h6-info">
+                    Machen Sie weiter mit dem nächsten Durchgang.
+                </h6>
+
 			</div>
 		</div>
 
