@@ -52,33 +52,30 @@ $timePoint = $_SESSION['timePoint'];
 
     	<h4>Instruktionen (2/4)</h4>
 
-    <p> Zu jedem Waschmaschinen-Modell erhalten Sie folgende Informationen: 
-    </p>
+        <p> Zu jedem Waschmaschinen-Modell erhalten Sie folgende Informationen:
+        </p>
 
-    <p> <strong>Kaufpreis</strong>: Der Marktpreis in Euro, inklusive Mehrwertsteuer (MwSt).
-	</p>
+        <div class="instruction-box">
+            <p> <strong>Kaufpreis</strong>: Der Marktpreis in Euro, inklusive Mehrwertsteuer (MwSt).</p>
+            <p> <strong>Energieverbrauch</strong>: Der jährliche Stromverbrauch in Kilowattstunden (kWh) und Wasserverbrauch in Litern (l), basierend auf dem durchschnittlichen Nutzungsverhalten in Deutschland.</p>
+            <p> <strong>Beliebtheit</strong>: Die Beliebtheit der Waschmaschine bei den Kunden, basierend auf den Verkaufszahlen.</p>
+        </div>
 
-    <p> <strong>Energieverbrauch</strong>: Der jährliche Stromverbrauch in Kilowattstunden (kWh) und Wasserverbrauch in Litern (l), basierend auf dem durchschnittlichen Nutzungsverhalten in Deutschland.
-	</p>
+        <p> Die beiden Waschmaschinen-Modelle unterscheiden sich in allen oder manchen dieser Merkmale. </p>
 
-	<p> <strong>Beliebtheit</strong>: Die Beliebtheit der Waschmaschine bei den Kunden, basierend auf den Verkaufszahlen.
-	</p>
+        <!-- Button to submit the form -->
+        <button type="button"
+                class="confirm-button"
+                onclick="window.location.href='instructions1.php'">
+            Zurück
+        </button>
 
-    <p> Die beiden Waschmaschinen-Modelle unterscheiden sich in allen oder manchen dieser Merkmale. </p>
-
-    <!-- Button to submit the form -->
-    <button type="button"
-            class="confirm-button"
-            onclick="window.location.href='instructions1.php'">
-        Zurück
-    </button>
-
-    <button type="submit"
-            class="confirm-button"
-            name="submit"
-            value="confirm">
-        Weiter
-    </button>
+        <button type="submit"
+                class="confirm-button"
+                name="submit"
+                value="confirm">
+            Weiter
+        </button>
 
 </div>
 
