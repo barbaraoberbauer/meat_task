@@ -58,10 +58,10 @@ if ($trialNum == 0) {
 		<input type=hidden name="condnum" value="<?php echo $condnum ?>">
 		<input type=hidden id="condvar" name="condvar" value="<?php echo $condvar ?>">
 
-		<div class="cont-box">
-			<div class="intertrial-box">
-				<INPUT type="submit" value="+" class="intertrial-button">
-			</div>
+		<div class="cont-box intertrial-box">
+
+            <INPUT type="submit" value="+" class="intertrial-button">
+
 		</div>
 
 	</FORM>

@@ -53,21 +53,18 @@ if ($_SESSION['trialWasVisited']) {
 		<input type=hidden name="condnum" value="<?php echo $condnum ?>">
 		<input type=hidden id="condvar" name="condvar" value="<?php echo $condvar ?>">
 
-		<div class="cont-box">
+		<div class="cont-box intertrial-box">
 
-			<div class="intertrial-box">
+            <h4 class="h4-info">
+                <strong>Falsch!</strong>
+            </h4>
 
-                <h4 class="h4-info">
-                    <strong>Falsch!</strong>
-                </h4>
+            <INPUT type="submit" value="+" class="intertrial-button">
 
-				<INPUT type="submit" value="+" class="intertrial-button">
+            <h6 class="h6-info">
+                Versuchen Sie es noch einmal.
+            </h6>
 
-                <h6 class="h6-info">
-                    Versuchen Sie es noch einmal.
-                </h6>
-
-			</div>
 		</div>
 
 	</FORM>
