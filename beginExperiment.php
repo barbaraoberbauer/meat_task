@@ -55,7 +55,7 @@ $timePoint = $_SESSION['timePoint'];
     <p> Sie haben alle Übungsrunden abgeschlossen.
     </p>
 
-    <p> Sie können die Übungsrunden entweder <strong>wiederholen</strong> oder <strong>das Experiment beginnen</strong>.
+    <p> Sie können die Übungsrunden entweder <strong>wiederholen</strong> oder mit der <strong>Aufgabe beginnen</strong>.
 	</p>
 
     <p>
@@ -80,7 +80,7 @@ $timePoint = $_SESSION['timePoint'];
             class="confirm-button"
             name="submit"
             value="confirm">
-        Beginn Experiment
+        Aufgabe starten
     </button>
 
 </div>
