@@ -68,8 +68,8 @@ body {
 }
 
 .intertrial-box {
-    width: var(--experiment-width);
-    height: var(--experiment-height);
+    min-width: var(--experiment-width);
+    min-height: var(--experiment-height);
     display: flex;
     flex-direction: column;
     justify-content: center;
