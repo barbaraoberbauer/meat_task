@@ -121,13 +121,13 @@
             "A": {
                 "var": "A1",
                 "txt": "529 EUR<br><span class='box-info'>including VAT<\/span>",
-                "box": "Purchase Price",
+                "box": "Kaufpreis",
                 "style": "cellBox"
             },
             "B": {
                 "var": "B1",
                 "txt": "939 EUR<br><span class='box-info'>including VAT<\/span>",
-                "box": "Purchase Price",
+                "box": "Kaufpreis",
                 "style": "cellBox"
             }
         },
@@ -135,13 +135,13 @@
             "A": {
                 "var": "A2",
                 "txt": "190 kWh <span class='box-info'>per year<\/span> +<br> 10,300 l <span class='box-info'>per year<\/span>",
-                "box": "Energy + Water Consumption",
+                "box": "Strom + Wasserverbrauch",
                 "style": "cellBox"
             },
             "B": {
                 "var": "B2",
                 "txt": "160 kWh <span class='box-info'>per year<\/span> +<br> 9,400 l <span class='box-info'>per year<\/span>",
-                "box": "Energy + Water Consumption",
+                "box": "Strom + Wasserverbrauch",
                 "style": "cellBox"
             }
         },
@@ -149,13 +149,13 @@
             "A": {
                 "var": "A3",
                 "txt": "among the 100 most sold<br><span class='box-info'>washing machines<\/span>",
-                "box": "Popularity",
+                "box": "Beliebtheit",
                 "style": "cellBox"
             },
             "B": {
                 "var": "B3",
                 "txt": "among the 100 most sold<br><span class='box-info'>washing machines<\/span>",
-                "box": "Popularity",
+                "box": "Beliebtheit",
                 "style": "cellBox"
             }
         },
@@ -163,13 +163,13 @@
             "A": {
                 "var": "A4",
                 "txt": "insufficient <br><span class='box-info'>in category<i> environmental friendliness<\/i><\/span>",
-                "box": "Environmental Friendliness Rating",
+                "box": "Bewertung der Umweltfreundlichkeit",
                 "style": "cellBox"
             },
             "B": {
                 "var": "B4",
                 "txt": "satisfactory <br><span class='box-info'>in category<i> environmental friendliness<\/i><\/span>",
-                "box": "Environmental Friendliness Rating",
+                "box": "Bewertung der Umweltfreundlichkeit",
                 "style": "cellBox"
             }
         }
