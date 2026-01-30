@@ -55,13 +55,13 @@ $timePoint = $_SESSION['timePoint'];
     <p> Zu jedem Waschmaschinen-Modell erhalten Sie folgende Informationen: 
     </p>
 
-    <p> <strong>Kaufpreis</strong>: Der Marktpreis in Euro, inklusive Mehrwertsteuer (MwSt) (zwischen 529 und 1349 Euro).     
+    <p> <strong>Kaufpreis</strong>: Der Marktpreis in Euro, inklusive Mehrwertsteuer (MwSt).
 	</p>
 
-    <p> <strong>Energieverbrauch</strong>: Der jährliche Stromverbrauch in Kilowattstunden (kWh) und Wasserverbrauch in Litern (l), basierend auf dem durchschnittlichen Nutzungsverhalten in Deutschland (zwischen 160 and 220 kWh und zwischen 9.400 und 11.200 Litern).     
+    <p> <strong>Energieverbrauch</strong>: Der jährliche Stromverbrauch in Kilowattstunden (kWh) und Wasserverbrauch in Litern (l), basierend auf dem durchschnittlichen Nutzungsverhalten in Deutschland.
 	</p>
 
-	<p> <strong>Beliebtheit</strong>: Die Beliebtheit der Waschmachine bei den Kunden, basierend auf den Verkaufszahlen (zwischen "unter den 100 meistverkauften" und "unter den 10 meistverkauften").     
+	<p> <strong>Beliebtheit</strong>: Die Beliebtheit der Waschmaschine bei den Kunden, basierend auf den Verkaufszahlen.
 	</p>
 
     <p> Die beiden Waschmaschinen-Modelle unterscheiden sich in allen oder manchen dieser Merkmale. </p>
