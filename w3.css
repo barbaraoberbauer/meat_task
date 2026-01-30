@@ -34,8 +34,8 @@ body {
     padding: 18px;
     border-radius: 8px;
     box-shadow: 1px 2px 4px 1px black;
-    width: var(--experiment-width);
-    height: var(--experiment-height);
+    min-width: var(--experiment-width);
+    min-height: var(--experiment-height);
 }
 
 .h4-info {
