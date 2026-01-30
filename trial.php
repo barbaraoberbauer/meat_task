@@ -230,12 +230,9 @@ $_SESSION['trialWasVisited'] = true;
         <div class="cont-box">
 
             <h4 class="h4-info">
-                If you were buying a new washing machine, <br>
-                which of the following two models would you choose?
+                Wenn Sie eine neue Waschmaschine kaufen würden, <br>
+                welches der folgenden zwei Modelle würden Sie eher wählen?
             </h4>
-            <h6 class="h6-info">
-                Please indicate your choice by clicking the corresponding button below.
-            </h6>
 
             <!-- The container where the form is created inside -->
             <div id="container" class="main-content"></div>
