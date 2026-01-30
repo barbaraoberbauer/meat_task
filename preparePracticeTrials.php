@@ -50,40 +50,43 @@ $timePoint = $_SESSION['timePoint'];
     <!-- The container where the form is created inside -->
     <div id="container" style="padding: 24px;"></div>
 
-    	<h4>Übungsrunden</h4>
+        <h4>Übungsrunden</h4>
 
-    <p> Für die Übungsrunden folgen Sie bitte den Anweisungen, die oben auf dem Bildschirm hervorgehoben angezeigt werden – zum Beispiel so:
-    </p>
+        <p>
+            Für die Übungsrunden folgen Sie bitte den Anweisungen, die oben auf dem Bildschirm
+            hervorgehoben angezeigt werden – zum Beispiel so:
+        </p>
 
-    <h4 class="h4-info">
-        Wählen Sie das <strong>günstigste</strong> Modell.
-    </h4>
+        <h4 class="h4-info">
+            Wählen Sie das <strong>günstigste</strong> Modell.
+        </h4>
 
-    <p> Die Anweisungen lauten jeweils:
-	</p>
+        <p>Die Anweisungen können lauten:</p>
 
+        <div class="instruction-box">
             <p>Wählen Sie das <strong>günstigste</strong> Modell.</p>
             <p>Wählen Sie das <strong>beliebteste</strong> Modell.</p>
             <p>Wählen Sie das Modell mit dem <strong>geringsten</strong> Energieverbrauch.</p>
-            <p>Keine Anweisung – wählen Sie das Modell, das Sie bevorzugen.</p>
+            <p><em>Keine Anweisung</em> – wählen Sie das Modell, das Sie bevorzugen.</p>
+        </div>
 
-    <p> Sie müssen sich diese Anweisungen nicht einprägen, sie werden jeweils oben auf dem Bildschirm angezeigt. <br>
-        Die Reihenfolge ist zufällig.
-    </p>
+        <p>Sie müssen sich diese Anweisungen nicht merken – sie werden jeweils oben auf dem Bildschirm angezeigt.<br>
+            Die Reihenfolge ist zufällig.
+        </p>
 
-    <!-- Button to submit the form -->
-    <button type="button"
-            class="confirm-button"
-            onclick="window.location.href='instructions4.php'">
-        Zurück
-    </button>
+        <!-- Button to submit the form -->
+        <button type="button"
+                class="confirm-button"
+                onclick="window.location.href='instructions4.php'">
+            Zurück
+        </button>
 
-    <button type="submit"
-            class="confirm-button"
-            name="submit"
-            value="confirm">
-        Weiter
-    </button>
+        <button type="submit"
+                class="confirm-button"
+                name="submit"
+                value="confirm">
+            Weiter
+        </button>
 
 </div>
 

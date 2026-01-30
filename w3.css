@@ -103,6 +103,17 @@ body {
     /* font-weight: lighter; */
 }
 
+.instruction-box {
+    background-color: #f4f6f8;
+    border-left: 4px solid #3b6ea5;
+    padding: 12px 16px;
+    margin: 12px 0 16px 0;
+}
+
+.instruction-box p {
+    margin: 6px 0;
+}
+
 article,
 aside,
 details,
