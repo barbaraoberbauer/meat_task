@@ -224,9 +224,6 @@ $_SESSION['trialWasVisited'] = true;
             <h4 class="h4-info">
                 <?php echo strip_tags($trialData['instruction'], '<b><strong>'); ?>
             </h4>
-            <h6 class="h6-info">
-                Please indicate your choice by clicking the corresponding button below.
-            </h6>
 
             <!-- The container where the form is created inside -->
             <div id="container" class="main-content"></div>
