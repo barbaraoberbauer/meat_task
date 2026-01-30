@@ -119,7 +119,7 @@ $_SESSION['orderOfTrials'] = $orderOfTrials;
     <!-- The container where the form is created inside -->
     <div id="container" style="padding: 24px;"></div>
 
-        <h4>Willkommen zu diesem Experiment!</h4>
+        <h4>Willkommen zu dieser Studie!</h4>
 
         <p><strong>Um eine optimale Darstellung zu gewährleisten, bitten wir Sie, Ihren Browser in den Vollbildmodus zu schalten.</strong>
             Verwenden Sie dafür <strong>F11 (Windows/Linux)</strong> oder <strong>Control + Command + F (macOS)</strong>.</p>
@@ -142,14 +142,14 @@ $_SESSION['orderOfTrials'] = $orderOfTrials;
             dass meine anonymisierten Daten zu Forschungszwecken verwendet und für mindestens 10 Jahre gespeichert werden.
         </p>
 
-        <p> Wenn Sie den oben genannten Bedingungen zustimmen, klicken Sie bitte auf die Schaltfläche <strong>„Experiment starten“</strong>.<br>
-            Wenn Sie mit einer oder mehreren dieser Bedingungen nicht einverstanden sind, schließen Sie bitte das Browserfenster, um das Experiment zu beenden.
+        <p> Wenn Sie den oben genannten Bedingungen zustimmen, klicken Sie bitte auf die Schaltfläche <strong>„Studie starten“</strong>.<br>
+            Wenn Sie mit einer oder mehreren dieser Bedingungen nicht einverstanden sind, schließen Sie bitte das Browserfenster, um die Studie zu beenden.
         </p>
 
 
         <!-- Button to submit the form -->
         <button class="confirm-button" name="submit" value="confirm">
-            Experiment starten
+            Studie starten
         </button>
 
     </div>
