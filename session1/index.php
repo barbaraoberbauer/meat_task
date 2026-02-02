@@ -124,6 +124,12 @@ $_SESSION['orderOfTrials'] = $orderOfTrials;
         <p><strong>Um eine optimale Darstellung zu gewährleisten, bitten wir Sie, Ihren Browser in den Vollbildmodus zu schalten.</strong>
             Verwenden Sie dafür <strong>F11 (Windows/Linux)</strong> oder <strong>Control + Command + F (macOS)</strong>.</p>
 
+        <div class="instruction-box">
+            <p>Dieses Experiment besteht aus <strong>zwei Sitzungen, die an unterschiedlichen Tagen stattfinden</strong>. <strong>13 Tage nach Abschluss der ersten Sitzung werden Sie erneut eingeladen</strong>,
+                an der zweiten Sitzung teilzunehmen. Ab diesem Zeitpunkt haben Sie <strong>11 Tage Zeit, um die zweite Sitzung abzuschließen</strong>.
+                Bitte stellen Sie sicher, dass Sie nach besten Möglichkeiten beide Sitzungen rechtzeitig absolvieren können.</p>
+        </div>
+
         <p>Bitte lesen Sie die folgenden Informationen sorgfältig durch, bevor Sie beginnen.</p>
 
         <p><strong>Hiermit bestätige ich, dass:</strong><br>
