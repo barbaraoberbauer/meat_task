@@ -7,8 +7,21 @@ session_start();
 $subject = $_SESSION['subject'];
 $condnum = $_SESSION['condnum'];
 $condvar = $_SESSION['condvar'];
-$trialNum = $_SESSION['trialNum'];
+$trialNum = $_SESSION['trialNumPractice'];
 $timePoint = $_SESSION['timePoint'];
+
+// Increase trial number by one but only 
+// if the previous page was the trial page
+// These lines of code ensure that 
+// refreshing the page does not increase the trial number
+if ($trialNum == 0) {
+	$_SESSION['trialNumPractice'] += 1;
+} else {
+	if ($_SESSION['trialWasVisited']) {
+		$_SESSION['trialNumPractice'] += 1;
+		$_SESSION['trialWasVisited'] = false;
+	}
+}
 
 ?>
 
@@ -35,8 +48,8 @@ $timePoint = $_SESSION['timePoint'];
 	<FORM name="mlwebform" method="POST" onSubmit="return checkForm(this)" action="save.php">
 		<INPUT type=hidden name="procdata" value="">
 		<!-- set all variables here -->
-		<input type=hidden name="expname" value="instructions2">
-		<input type=hidden name="nextURL" value="instructions3.php">
+		<input type=hidden name="expname" value="intertrial">
+		<input type=hidden name="nextURL" value="practiceTrial.php">
 		<input type="hidden" name="trial" value="<?php echo $trialNum ?>">
 		<input type="hidden" name="session" value="<?php echo $timePoint ?>">
 		<input type=hidden name="to_email" value="">
@@ -45,42 +58,11 @@ $timePoint = $_SESSION['timePoint'];
 		<input type=hidden name="condnum" value="<?php echo $condnum ?>">
 		<input type=hidden id="condvar" name="condvar" value="<?php echo $condvar ?>">
 
-		<div class="cont-box">
+		<div class="cont-box intertrial-box">
 
-    <!-- The container where the form is created inside -->
-    <div id="container" style="padding: 24px;"></div>
+            <INPUT type="submit" value="+" class="intertrial-button">
 
-    	<h4>Instruktionen (2/4)</h4>
-
-    <p> Zu jedem Waschmaschinen-Modell erhalten Sie folgende Informationen: 
-    </p>
-
-    <p> <strong>Kaufpreis</strong>: Der Marktpreis in Euro, inklusive Mehrwertsteuer (MwSt) (zwischen 529 und 1349 Euro).     
-	</p>
-
-    <p> <strong>Energieverbrauch</strong>: Der jährliche Stromverbrauch in Kilowattstunden (kWh) und Wasserverbrauch in Litern (l), basierend auf dem durchschnittlichen Nutzungsverhalten in Deutschland (zwischen 160 and 220 kWh und zwischen 9.400 und 11.200 Litern).     
-	</p>
-
-	<p> <strong>Beliebtheit</strong>: Die Beliebtheit der Waschmachine bei den Kunden, basierend auf den Verkaufszahlen (zwischen "unter den 100 meistverkauften" und "unter den 10 meistverkauften").     
-	</p>
-
-    <p> Die beiden Waschmaschinen-Modelle unterscheiden sich in allen oder manchen dieser Merkmale. </p>
-
-    <!-- Button to submit the form -->
-    <button type="button"
-            class="confirm-button"
-            onclick="window.location.href='instructions1.php'">
-        Zurück
-    </button>
-
-    <button type="submit"
-            class="confirm-button"
-            name="submit"
-            value="confirm">
-        Weiter
-    </button>
-
-</div>
+		</div>
 
 	</FORM>
 

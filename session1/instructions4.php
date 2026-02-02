@@ -74,9 +74,8 @@ $_SESSION['orderOfTrialsPractice'] = $orderOfTrialsPractice;
         </p>
 
         <p> Sie können Ihre Entscheidung abgeben, indem Sie auf die Modellnummer unter den Feldern klicken.
-            Sobald Sie ein Feld anklicken, wird dieses grün hinterlegt.
-            Nach dem Klick können Sie Ihre Auswahl mithilfe der Schaltfläche "Confirm" bestätigen.
-            Im Beispiel unten wird die <strong>linke Waschmaschine</strong> ausgewählt.
+            Sobald Sie ein Feld anklicken, wird dieses grün hinterlegt und der nächste Durchgang beginnt.
+            Im Beispiel unten wird die <strong>rechte Waschmaschine</strong> ausgewählt.
         </p>
 
         <!-- Instruction image -->

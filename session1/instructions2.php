@@ -7,16 +7,8 @@ session_start();
 $subject = $_SESSION['subject'];
 $condnum = $_SESSION['condnum'];
 $condvar = $_SESSION['condvar'];
-$trialNum = $_SESSION['trialNumPractice'];
+$trialNum = $_SESSION['trialNum'];
 $timePoint = $_SESSION['timePoint'];
-
-// Don't increase the trial as participant was wrong and will do the same trial again
-// These lines of code ensure that 
-// refreshing the page does not increase the trial number
-if ($_SESSION['trialWasVisited']) {
-    $_SESSION['trialWasVisited'] = false;
-}
-
 
 ?>
 
@@ -43,8 +35,8 @@ if ($_SESSION['trialWasVisited']) {
 	<FORM name="mlwebform" method="POST" onSubmit="return checkForm(this)" action="save.php">
 		<INPUT type=hidden name="procdata" value="">
 		<!-- set all variables here -->
-		<input type=hidden name="expname" value="intertrial">
-		<input type=hidden name="nextURL" value="practiceTrial.php">
+		<input type=hidden name="expname" value="instructions2">
+		<input type=hidden name="nextURL" value="instructions3.php">
 		<input type="hidden" name="trial" value="<?php echo $trialNum ?>">
 		<input type="hidden" name="session" value="<?php echo $timePoint ?>">
 		<input type=hidden name="to_email" value="">
@@ -55,18 +47,37 @@ if ($_SESSION['trialWasVisited']) {
 
 		<div class="cont-box">
 
-            <h4 class="h4-info">
-                <strong>Wrong!</strong>
-            </h4>
+    <!-- The container where the form is created inside -->
+    <div id="container" style="padding: 24px;"></div>
 
-            <h6 class="h6-info">
-                Try again.
-            </h6>
+    	<h4>Instruktionen (2/4)</h4>
 
-			<div class="intertrial-box">
-				<INPUT type="submit" value="+" class="intertrial-button">
-			</div>
-		</div>
+        <p> Zu jedem Waschmaschinen-Modell erhalten Sie folgende Informationen:
+        </p>
+
+        <div class="instruction-box">
+            <p> <strong>Kaufpreis</strong>: Der Marktpreis in Euro, inklusive Mehrwertsteuer (MwSt).</p>
+            <p> <strong>Energieverbrauch</strong>: Der jährliche Stromverbrauch in Kilowattstunden (kWh) und Wasserverbrauch in Litern (l), basierend auf dem durchschnittlichen Nutzungsverhalten in Deutschland.</p>
+            <p> <strong>Beliebtheit</strong>: Die Beliebtheit der Waschmaschine bei den Kunden, basierend auf den Verkaufszahlen.</p>
+        </div>
+
+        <p> Die beiden Waschmaschinen-Modelle unterscheiden sich in allen oder manchen dieser Merkmale. </p>
+
+        <!-- Button to submit the form -->
+        <button type="button"
+                class="confirm-button"
+                onclick="window.location.href='instructions1.php'">
+            Zurück
+        </button>
+
+        <button type="submit"
+                class="confirm-button"
+                name="submit"
+                value="confirm">
+            Weiter
+        </button>
+
+</div>
 
 	</FORM>
 

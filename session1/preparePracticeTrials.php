@@ -35,8 +35,8 @@ $timePoint = $_SESSION['timePoint'];
 	<FORM name="mlwebform" method="POST" onSubmit="return checkForm(this)" action="save.php">
 		<INPUT type=hidden name="procdata" value="">
 		<!-- set all variables here -->
-		<input type=hidden name="expname" value="beginExperiment">
-		<input type=hidden name="nextURL" value="intertrial.php">
+		<input type=hidden name="expname" value="preparePracticeTrials">
+		<input type=hidden name="nextURL" value="intertrialPractice.php">
 		<input type="hidden" name="trial" value="<?php echo $trialNum ?>">
 		<input type="hidden" name="session" value="<?php echo $timePoint ?>">
 		<input type=hidden name="to_email" value="">
@@ -50,38 +50,43 @@ $timePoint = $_SESSION['timePoint'];
     <!-- The container where the form is created inside -->
     <div id="container" style="padding: 24px;"></div>
 
-    	<h4>Ende der Übungsrunden</h4>
+        <h4>Übungsrunden</h4>
 
-    <p> Sie haben alle Übungsrunden abgeschlossen.
-    </p>
+        <p>
+            Für die Übungsrunden folgen Sie bitte den Anweisungen, die oben auf dem Bildschirm
+            hervorgehoben angezeigt werden – zum Beispiel so:
+        </p>
 
-    <p> Sie können die Übungsrunden entweder <strong>wiederholen</strong> oder <strong>das Experiment beginnen</strong>.
-	</p>
+        <h4 class="h4-info">
+            Wählen Sie das <strong>günstigste</strong> Modell.
+        </h4>
 
-    <p>
-        <strong>Zur Erinnerung</strong>: Treffen Sie Ihre Entscheidungen so,<br>
-        <strong>als würden Sie tatsächlich eine neue Waschmaschine kaufen.</strong>
-    </p>
+        <p>Die Anweisungen können lauten:</p>
 
-    <p>
-        Überlegen Sie sich, welches Modell am besten zu Ihren persönlichen Vorlieben passt. <br> Stellen Sie sich vor, dass Sie diese Waschmaschine zu Hause verwenden werden (wobei Sie wissen, dass die durchschnittliche Lebensdauer einer Waschmaschine 10 Jahre beträgt).
-    </p>
+        <div class="instruction-box">
+            <p>Wählen Sie das <strong>günstigste</strong> Modell.</p>
+            <p>Wählen Sie das <strong>beliebteste</strong> Modell.</p>
+            <p>Wählen Sie das Modell mit dem <strong>geringsten</strong> Energieverbrauch.</p>
+            <p><em>Keine Anweisung</em> – wählen Sie das Modell, das Sie bevorzugen.</p>
+        </div>
 
-    <p><strong>Wählen Sie das Modell aus, für das Sie sich auch in einer echten Kaufsituation entscheiden würden.</strong></p>
+        <p>Sie müssen sich diese Anweisungen nicht merken – sie werden jeweils oben auf dem Bildschirm angezeigt.<br>
+            Die Reihenfolge ist zufällig.
+        </p>
 
-    <!-- Button to submit the form -->
-    <button type="button"
-            class="confirm-button"
-            onclick="window.location.href='instructions4.php'">
-        Zurück zu den Übungsrunden
-    </button>
+        <!-- Button to submit the form -->
+        <button type="button"
+                class="confirm-button"
+                onclick="window.location.href='instructions4.php'">
+            Zurück
+        </button>
 
-    <button type="submit"
-            class="confirm-button"
-            name="submit"
-            value="confirm">
-        Beginn Experiment
-    </button>
+        <button type="submit"
+                class="confirm-button"
+                name="submit"
+                value="confirm">
+            Weiter
+        </button>
 
 </div>
 

@@ -232,13 +232,13 @@ function insertRows(dataInput) {
 
     if (topLabels == true && j == 0) {
       $('#container').append(
-        "<div id='headerLabels' class='w3-row w3-white w3-flex' style='justify-content: center;'></div>"
+        "<div id='headerLabels' class='w3-row w3-white w3-flex' style='justify-content: space-between;'></div>"
       );
     }
     $('#container').append(
       "<div id='row" +
         rowCounter +
-        "' class='w3-row w3-white w3-flex' style='justify-content: center;'></div>"
+        "' class='w3-row w3-white w3-flex' style='justify-content: space-between;'></div>"
     );
   }
 
@@ -246,7 +246,7 @@ function insertRows(dataInput) {
     if (dataInput['layout'] == 'optionCol') {
       bottomButtons = true;
       $('#container').append(
-        "<div id='buttons' class='w3-row w3-white w3-flex' style='justify-content: center;'></div>"
+        "<div id='buttons' class='w3-row w3-white w3-flex' style='justify-content: space-between;'></div>"
       );
     } else {
       sideButtons = true;

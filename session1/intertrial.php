@@ -10,6 +10,19 @@ $condvar = $_SESSION['condvar'];
 $trialNum = $_SESSION['trialNum'];
 $timePoint = $_SESSION['timePoint'];
 
+// Increase trial number by one but only 
+// if the previous page was the trial page
+// These lines of code ensure that 
+// refreshing the page does not increase the trial number
+if ($trialNum == 0) {
+	$_SESSION['trialNum'] += 1;
+} else {
+	if ($_SESSION['trialWasVisited']) {
+		$_SESSION['trialNum'] += 1;
+		$_SESSION['trialWasVisited'] = false;
+	}
+}
+
 ?>
 
 <head>
@@ -35,8 +48,8 @@ $timePoint = $_SESSION['timePoint'];
 	<FORM name="mlwebform" method="POST" onSubmit="return checkForm(this)" action="save.php">
 		<INPUT type=hidden name="procdata" value="">
 		<!-- set all variables here -->
-		<input type=hidden name="expname" value="preparePracticeTrials">
-		<input type=hidden name="nextURL" value="intertrialPractice.php">
+		<input type=hidden name="expname" value="intertrial">
+		<input type=hidden name="nextURL" value="trial.php">
 		<input type="hidden" name="trial" value="<?php echo $trialNum ?>">
 		<input type="hidden" name="session" value="<?php echo $timePoint ?>">
 		<input type=hidden name="to_email" value="">
@@ -45,47 +58,9 @@ $timePoint = $_SESSION['timePoint'];
 		<input type=hidden name="condnum" value="<?php echo $condnum ?>">
 		<input type=hidden id="condvar" name="condvar" value="<?php echo $condvar ?>">
 
-		<div class="cont-box">
-
-    <!-- The container where the form is created inside -->
-    <div id="container" style="padding: 24px;"></div>
-
-    	<h4>Übungsrunden</h4>
-
-    <p> Für die Übungsrunden folgen Sie bitte den Anweisungen, die oben auf dem Bildschirm hervorgehoben angezeigt werden – zum Beispiel so:
-    </p>
-
-    <h4 class="h4-info">
-        Wählen Sie das <strong>günstigste</strong> Modell.
-    </h4>
-
-    <p> Die Anweisungen lauten jeweils:
-	</p>
-
-            <p>Wählen Sie das <strong>günstigste</strong> Modell.</p>
-            <p>Wählen Sie das <strong>beliebteste</strong> Modell.</p>
-            <p>Wählen Sie das Modell mit dem <strong>geringsten</strong> Energieverbrauch.</p>
-            <p>Keine Anweisung – wählen Sie das Modell, das Sie bevorzugen.</p>
-
-    <p> Sie müssen sich diese Anweisungen nicht einprägen, sie werden jeweils oben auf dem Bildschirm angezeigt. <br>
-        Die Reihenfolge ist zufällig.
-    </p>
-
-    <!-- Button to submit the form -->
-    <button type="button"
-            class="confirm-button"
-            onclick="window.location.href='instructions4.php'">
-        Zurück
-    </button>
-
-    <button type="submit"
-            class="confirm-button"
-            name="submit"
-            value="confirm">
-        Weiter
-    </button>
-
-</div>
+		<div class="cont-box intertrial-box">
+				<INPUT type="submit" value="+" class="intertrial-button">
+		</div>
 
 	</FORM>
 

@@ -10,19 +10,6 @@ $condvar = $_SESSION['condvar'];
 $trialNum = $_SESSION['trialNum'];
 $timePoint = $_SESSION['timePoint'];
 
-// Increase trial number by one but only 
-// if the previous page was the trial page
-// These lines of code ensure that 
-// refreshing the page does not increase the trial number
-if ($trialNum == 0) {
-	$_SESSION['trialNum'] += 1;
-} else {
-	if ($_SESSION['trialWasVisited']) {
-		$_SESSION['trialNum'] += 1;
-		$_SESSION['trialWasVisited'] = false;
-	}
-}
-
 ?>
 
 <head>
@@ -48,8 +35,8 @@ if ($trialNum == 0) {
 	<FORM name="mlwebform" method="POST" onSubmit="return checkForm(this)" action="save.php">
 		<INPUT type=hidden name="procdata" value="">
 		<!-- set all variables here -->
-		<input type=hidden name="expname" value="intertrial">
-		<input type=hidden name="nextURL" value="trial.php">
+		<input type=hidden name="expname" value="end_of_task">
+		<input type=hidden name="nextURL" value="https://app.prolific.com/submissions/complete?cc=CWK47MH4">
 		<input type="hidden" name="trial" value="<?php echo $trialNum ?>">
 		<input type="hidden" name="session" value="<?php echo $timePoint ?>">
 		<input type=hidden name="to_email" value="">
@@ -59,9 +46,24 @@ if ($trialNum == 0) {
 		<input type=hidden id="condvar" name="condvar" value="<?php echo $condvar ?>">
 
 		<div class="cont-box">
-			<div class="intertrial-box">
-				<INPUT type="submit" value="+" class="intertrial-button">
-			</div>
+
+    			<!-- Placeholder text (you can change this anytime) -->
+    			<h4 class="h4-info">
+        			Vielen Dank für Ihre Teilnahme an dieser Studie!
+    			</h4>
+
+    			<h6 class="h6-info">
+                    Sie können die Studie nun beenden und werden durch Klicken auf die untenstehende Schaltfläche zu Prolific weitergeleitet.
+    			</h6>
+
+    			<!-- Optional placeholder area (keep if layout expects it) -->
+    			<div id="container" class="main-content"></div>
+
+    			<!-- End Experiment button -->
+    			<button class="confirm confirm-button" name="submit" value="end">
+        			Studie beenden
+    			</button>
+
 		</div>
 
 	</FORM>

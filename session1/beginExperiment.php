@@ -35,8 +35,8 @@ $timePoint = $_SESSION['timePoint'];
 	<FORM name="mlwebform" method="POST" onSubmit="return checkForm(this)" action="save.php">
 		<INPUT type=hidden name="procdata" value="">
 		<!-- set all variables here -->
-		<input type=hidden name="expname" value="end_of_task">
-		<input type=hidden name="nextURL" value="https://app.prolific.com/submissions/complete?cc=CWK47MH4">
+		<input type=hidden name="expname" value="beginExperiment">
+		<input type=hidden name="nextURL" value="intertrial.php">
 		<input type="hidden" name="trial" value="<?php echo $trialNum ?>">
 		<input type="hidden" name="session" value="<?php echo $timePoint ?>">
 		<input type=hidden name="to_email" value="">
@@ -47,24 +47,43 @@ $timePoint = $_SESSION['timePoint'];
 
 		<div class="cont-box">
 
-    			<!-- Placeholder text (you can change this anytime) -->
-    			<h4 class="h4-info">
-        			Thank you for participating in this study.
-    			</h4>
+    <!-- The container where the form is created inside -->
+    <div id="container" style="padding: 24px;"></div>
 
-    			<h6 class="h6-info">
-        			You may now end the experiment and get redirected to Prolific by clicking the button below.
-    			</h6>
+    	<h4>Ende der Übungsrunden</h4>
 
-    			<!-- Optional placeholder area (keep if layout expects it) -->
-    			<div id="container" class="main-content"></div>
+    <p> Sie haben alle Übungsrunden abgeschlossen.
+    </p>
 
-    			<!-- End Experiment button -->
-    			<button class="confirm confirm-button" name="submit" value="end">
-        			End Experiment
-    			</button>
+    <p> Sie können die Übungsrunden entweder <strong>wiederholen</strong> oder mit der <strong>Aufgabe beginnen</strong>.
+	</p>
 
-		</div>
+    <p>
+        <strong>Zur Erinnerung</strong>: Treffen Sie Ihre Entscheidungen so,<br>
+        <strong>als würden Sie tatsächlich eine neue Waschmaschine kaufen.</strong>
+    </p>
+
+    <p>
+        Überlegen Sie sich, welches Modell am besten zu Ihren persönlichen Vorlieben passt. <br> Stellen Sie sich vor, dass Sie diese Waschmaschine zu Hause verwenden werden (wobei Sie wissen, dass die durchschnittliche Lebensdauer einer Waschmaschine 10 Jahre beträgt).
+    </p>
+
+    <p><strong>Wählen Sie das Modell aus, für das Sie sich auch in einer echten Kaufsituation entscheiden würden.</strong></p>
+
+    <!-- Button to submit the form -->
+    <button type="button"
+            class="confirm-button"
+            onclick="window.location.href='instructions4.php'">
+        Zurück zu den Übungsrunden
+    </button>
+
+    <button type="submit"
+            class="confirm-button"
+            name="submit"
+            value="confirm">
+        Aufgabe starten
+    </button>
+
+</div>
 
 	</FORM>
 

@@ -10,18 +10,13 @@ $condvar = $_SESSION['condvar'];
 $trialNum = $_SESSION['trialNumPractice'];
 $timePoint = $_SESSION['timePoint'];
 
-// Increase trial number by one but only 
-// if the previous page was the trial page
+// Don't increase the trial as participant was wrong and will do the same trial again
 // These lines of code ensure that 
 // refreshing the page does not increase the trial number
-if ($trialNum == 0) {
-	$_SESSION['trialNumPractice'] += 1;
-} else {
-	if ($_SESSION['trialWasVisited']) {
-		$_SESSION['trialNumPractice'] += 1;
-		$_SESSION['trialWasVisited'] = false;
-	}
+if ($_SESSION['trialWasVisited']) {
+    $_SESSION['trialWasVisited'] = false;
 }
+
 
 ?>
 
@@ -58,10 +53,18 @@ if ($trialNum == 0) {
 		<input type=hidden name="condnum" value="<?php echo $condnum ?>">
 		<input type=hidden id="condvar" name="condvar" value="<?php echo $condvar ?>">
 
-		<div class="cont-box">
-			<div class="intertrial-box">
-				<INPUT type="submit" value="+" class="intertrial-button">
-			</div>
+		<div class="cont-box intertrial-box">
+
+            <h4 class="h4-info">
+                <strong>Falsch!</strong>
+            </h4>
+
+            <INPUT type="submit" value="+" class="intertrial-button">
+
+            <h6 class="h6-info">
+                Versuchen Sie es noch einmal.
+            </h6>
+
 		</div>
 
 	</FORM>
