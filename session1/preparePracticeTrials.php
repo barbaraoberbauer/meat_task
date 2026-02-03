@@ -67,7 +67,7 @@ $timePoint = $_SESSION['timePoint'];
             <p>Wählen Sie das <strong>günstigste</strong> Modell.</p>
             <p>Wählen Sie das <strong>beliebteste</strong> Modell.</p>
             <p>Wählen Sie das Modell mit dem <strong>geringsten</strong> Energieverbrauch.</p>
-            <p><em>Keine Anweisung</em> – wählen Sie das Modell, das Sie bevorzugen.</p>
+            <p>Keine Anweisung – wählen Sie das Modell, <strong>das Sie bevorzugen</strong>.</p>
         </div>
 
         <p>Sie müssen sich diese Anweisungen nicht merken – sie werden jeweils oben auf dem Bildschirm angezeigt.<br>
