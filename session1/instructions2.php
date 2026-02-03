@@ -58,7 +58,7 @@ $timePoint = $_SESSION['timePoint'];
         <div class="instruction-box">
             <p> <strong>Kaufpreis</strong>: Der Marktpreis in Euro, inklusive Mehrwertsteuer (MwSt).</p>
             <p> <strong>Energieverbrauch</strong>: Der jährliche Stromverbrauch in Kilowattstunden (kWh) und Wasserverbrauch in Litern (l), basierend auf dem durchschnittlichen Nutzungsverhalten in Deutschland.</p>
-            <p> <strong>Beliebtheit</strong>: Die Beliebtheit der Waschmaschine bei den Kunden, basierend auf den Verkaufszahlen.</p>
+            <p> <strong>Beliebtheit in Deutschland</strong>: Die Beliebtheit der Waschmaschine bei den Kunden in Deutschland, basierend auf den Verkaufszahlen.</p>
         </div>
 
         <p> Die beiden Waschmaschinen-Modelle unterscheiden sich in allen oder manchen dieser Merkmale. </p>
