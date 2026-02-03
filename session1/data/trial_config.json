@@ -149,13 +149,13 @@
             "A": {
                 "var": "A3",
                 "txt": "among the 100 most sold<br><span class='box-info'>washing machines<\/span>",
-                "box": "Beliebtheit",
+                "box": "Beliebtheit in Deutschland",
                 "style": "cellBox"
             },
             "B": {
                 "var": "B3",
                 "txt": "among the 100 most sold<br><span class='box-info'>washing machines<\/span>",
-                "box": "Beliebtheit",
+                "box": "Beliebtheit in Deutschland",
                 "style": "cellBox"
             }
         },
