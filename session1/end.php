@@ -47,22 +47,25 @@ $timePoint = $_SESSION['timePoint'];
 
 		<div class="cont-box">
 
-    			<!-- Placeholder text (you can change this anytime) -->
-    			<h4 class="h4-info">
-        			Vielen Dank für Ihre Teilnahme an dieser Studie!
-    			</h4>
+            <!-- Placeholder text (you can change this anytime) -->
+            <h4 class="h4-info">
+                Vielen Dank für Ihre Teilnahme an dieser Studie!
+            </h4>
 
-    			<h6 class="h6-info">
-                    Sie können die Studie nun beenden und werden durch Klicken auf die untenstehende Schaltfläche zu Prolific weitergeleitet.
-    			</h6>
+            <p>Sie können die Studie nun beenden und werden durch Klicken <br>
+                auf die untenstehende Schaltfläche zu Prolific weitergeleitet.</p>
 
-    			<!-- Optional placeholder area (keep if layout expects it) -->
-    			<div id="container" class="main-content"></div>
+            <h6 class="h6-info">
+                Um den Vollbildmodus zu verlassen, drücken Sie erneut <br> <strong>F11 (Windows/Linux)</strong> oder <strong>Control + Command + F (macOS)</strong>.
+            </h6>
 
-    			<!-- End Experiment button -->
-    			<button class="confirm confirm-button" name="submit" value="end">
-        			Studie beenden
-    			</button>
+            <!-- Optional placeholder area (keep if layout expects it) -->
+            <div id="container" class="main-content"></div>
+
+            <!-- End Experiment button -->
+            <button class="confirm confirm-button" name="submit" value="end">
+                Studie beenden
+            </button>
 
 		</div>
 
