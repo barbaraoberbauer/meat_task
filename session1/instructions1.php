@@ -65,7 +65,7 @@ $timePoint = $_SESSION['timePoint'];
             </p>
 
             <p>
-                Überlegen Sie sich, welches Modell am besten zu Ihren persönlichen Vorlieben passt. Stellen Sie sich vor, dass Sie diese Waschmaschine zu Hause verwenden werden (wobei Sie wissen, dass die durchschnittliche Lebensdauer einer Waschmaschine 10 Jahre beträgt). Wählen Sie das Modell aus, für das Sie sich auch in einer echten Kaufsituation entscheiden würden.
+                Überlegen Sie sich, welches Modell am besten zu Ihren persönlichen Vorlieben passt. Stellen Sie sich vor, dass Sie diese Waschmaschine zu Hause verwenden werden (wobei Sie wissen, dass die durchschnittliche Lebensdauer einer Waschmaschine 15 Jahre beträgt). Wählen Sie das Modell aus, für das Sie sich auch in einer echten Kaufsituation entscheiden würden.
             </p>
 
         <!-- Button to submit the form -->
