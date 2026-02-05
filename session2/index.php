@@ -148,6 +148,11 @@ shuffle(array: $orderOfTrials);
 // save orderOfTrials as a session variable
 $_SESSION['orderOfTrials'] = $orderOfTrials;
 
+var_dump($subject, $condnum, $condvar);
+print_r($subject);
+print_r($condnum);
+print_r($condvar);
+
 ?>
 
 <!DOCTYPE html>
