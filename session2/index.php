@@ -177,16 +177,14 @@ $_SESSION['orderOfTrials'] = $orderOfTrials;
     <!-- The container where the form is created inside -->
     <div id="container" style="padding: 24px;"></div>
 
-        <h4>Willkommen zu dieser Studie!</h4>
+        <h4>Willkommen zur zweiten Sitzung dieser Studie!</h4>
 
         <p><strong>Um eine optimale Darstellung zu gewährleisten, bitten wir Sie, Ihren Browser in den Vollbildmodus zu schalten.</strong>
             Verwenden Sie dafür <strong>F11 (Windows/Linux)</strong> oder <strong>Control + Command + F (macOS)</strong>. <br>
             <strong> Wichtig:</strong> Verzichten Sie während der Bearbeitung des Experiments bitte darauf, die Seite neu zu laden. </p>
 
         <div class="instruction-box">
-            <p>Dieses Experiment besteht aus <strong>zwei Sitzungen, die an unterschiedlichen Tagen stattfinden</strong>. <strong>13 Tage nach Abschluss der ersten Sitzung werden Sie erneut eingeladen</strong>,
-                an der zweiten Sitzung teilzunehmen. Ab diesem Zeitpunkt haben Sie <strong>11 Tage Zeit, um die zweite Sitzung abzuschließen</strong>.
-                Bitte stellen Sie sicher, dass Sie nach besten Möglichkeiten beide Sitzungen rechtzeitig absolvieren können.</p>
+            <p>Lesen und bestätigen Sie bitte erneut die Einverständniserklärung, <br> bevor Sie mit dem zweiten und letzten Teil der Studie beginnen.</p>
         </div>
 
         <h5>Einverständniserkärung</h5>
