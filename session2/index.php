@@ -16,19 +16,77 @@ if (empty($_GET['PROLIFIC_PID'])) {
 }
 $_SESSION['subject'] = $subject;
 
-// Set condition number (fixed)
-// 1 = control
-$condnum = 1;
-$_SESSION['condnum'] = $condnum;
+// Set condition number (fixed) and attribute translation based off of the condition_assignment.csv
+// condition number: 1 = control; 2 = replacement; 3 = addition
+// condition variable (attribute translation): control, rating, emission
 
-// Set attribute translation (fixed)
-// Will be deleted later as this is only session 1
-$condvar = 'control';
+// load trial data from csv file
+$csvPath = './data/condition_assignment.csv';
+$found = false;
+$condnum = null;
+$condvar = null;
+
+if (($csv = fopen($csvPath, 'r')) !== false) {
+
+    // Read header and map column names to indexes
+    $header = fgetcsv($csv, 0, ';');
+    $columns = array_flip($header);
+
+    while (($row = fgetcsv($csv, 0, ';')) !== false) {
+        if ($row[$columns['prolific_id']] === $subject) {
+            $condnum = (int)$row[$columns['condnum']];
+            $condvar = $row[$columns['condvar']];
+            $found = true;
+            break;
+        }
+    }
+
+    fclose($csv);
+}
+
+/* -----------------------------
+   If not found → random assign
+------------------------------*/
+if (!$found) {
+
+    // Avoid re-randomizing within a session
+    if (!isset($_SESSION['condnum'], $_SESSION['condvar'])) {
+
+        // condition numbers are either 1, 2, or 3
+        $conditions = [1, 2, 3];
+
+        $condnum = array_rand($conditions);
+
+        $_SESSION['condnum'] = $condnum;
+    } else {
+        $condnum = $_SESSION['condnum'];
+    }
+}
+
+/* -----------------------------
+   Now randomly assign condvar based off condnum
+------------------------------*/
+
+if ($_SESSION['condnum'] == 1) {
+
+    $condvar = 'control';
+
+} else {
+
+    // condition variables are either rating or emission
+    $condition_variables = ['rating', 'emission'];
+    $condvar = array_rand($condition_variables);
+}
+
+/* -----------------------------
+   Store in session for later use
+------------------------------*/
+$_SESSION['condnum'] = $condnum;
 $_SESSION['condvar'] = $condvar;
 
 // Set attribute order
-// In Session 1, three attributes are displayed, hence there are
-// 6 possible orders
+// In Session 2, three or four attributes are displayed, hence there are
+// 6 possible orders or 24 possible orders
 // Randomly assign order
 $permnum = rand(min: 1, max: 6);
 $_SESSION['permnum'] = $permnum;
