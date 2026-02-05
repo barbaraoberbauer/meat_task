@@ -50,12 +50,14 @@ if (($csv = fopen($csvPath, 'r')) !== false) {
 if (!$found) {
 
     // Avoid re-randomizing within a session
-    if (!isset($_SESSION['condnum'], $_SESSION['condvar'])) {
+    if (!isset($_SESSION['condnum'])) {
 
         // condition numbers are either 1, 2, or 3
         $conditions = [1, 2, 3];
 
-        $condnum = array_rand($conditions);
+        $idx = rand(0, count($conditions) - 1);
+
+        $condnum = $conditions[$idx];
 
         $_SESSION['condnum'] = $condnum;
     } else {
@@ -73,9 +75,18 @@ if ($_SESSION['condnum'] == 1) {
 
 } else {
 
-    // condition variables are either rating or emission
-    $condition_variables = ['rating', 'emission'];
-    $condvar = array_rand($condition_variables);
+    // Avoid re-randomizing within a session
+    if (!isset($_SESSION['condvar'])) {
+
+        // condition variables are either rating or emission
+        $condition_variables = ['rating', 'emission'];
+        $idx = rand(0, count($condition_variables) - 1);
+        $condvar = $condition_variables[$idx];
+
+    } else {
+        $condvar = $_SESSION['condvar'];
+    }
+
 }
 
 /* -----------------------------
@@ -88,7 +99,12 @@ $_SESSION['condvar'] = $condvar;
 // In Session 2, three or four attributes are displayed, hence there are
 // 6 possible orders or 24 possible orders
 // Randomly assign order
-$permnum = rand(min: 1, max: 6);
+if ($_SESSION['condnum'] == 3) {
+    $permnum = rand(min: 1, max: 24);
+} else {
+    $permnum = rand(min: 1, max: 6);
+}
+
 $_SESSION['permnum'] = $permnum;
 
 // Set array we use for choosing whether the more ecological option
