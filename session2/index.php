@@ -57,8 +57,8 @@ if (isset($_SESSION['timePoint'])) {
     // timePoint already set in session
     $timePoint = $_SESSION['timePoint'];
 } else {
-    // initialize timePoint to 1
-    $timePoint = 1;
+    // initialize timePoint to 2 as this is the second session
+    $timePoint = 2;
     // save timePoint as a session variable
     $_SESSION['timePoint'] = $timePoint;
 }
