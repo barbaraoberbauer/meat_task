@@ -45,27 +45,49 @@ $ecoSide = $_SESSION['ecoSide'];
 <?php
 
 // permutation number
-// determines the attribute order (1-6)
+// determines the attribute order (1-6 or 1-24, depending on condition)
 $permnum = $_SESSION['permnum'];
 
-// Ensure permnum is within valid range 
-// if permnum is below 1, assign it to be 1
-// if permnum is above 6, assign it to 6
-$maxPerm = 6;
-$permnum = ($permnum < 1) ? 1 : $permnum;
-$permnum = ($permnum > $maxPerm) ? $maxPerm : $permnum;
-
 // Each permutation number maps to a specific order of attributes
-// as long as the permnum stays the same for a subject, 
+// as long as the permnum stays the same for a subject,
 // the attribute order will stay the same across trials
-$cond_perms = [
-        1 => ["img", "price", "cons", "pop"],
-        2 => ["img", "price", "pop", "cons"],
-        3 => ["img", "cons", "price", "pop"],
-        4 => ["img", "cons", "pop", "price"],
-        5 => ["img", "pop", "price", "cons"],
-        6 => ["img", "pop", "cons", "price"]
-];
+if ($_SESSION['condnum'] == 3) {
+    $cond_perms = [
+            1 => ["img", "price", "attr_trnsl", "cons", "pop"],
+            2 => ["img", "price", "attr_trnsl", "pop", "cons"],
+            3 => ["img", "price", "cons", "attr_trnsl", "pop"],
+            4 => ["img", "price", "cons", "pop", "attr_trnsl"],
+            5 => ["img", "price", "pop", "attr_trnsl", "cons"],
+            6 => ["img", "price", "pop", "cons", "attr_trnsl"],
+            7 => ["img", "attr_trnsl", "price", "cons", "pop"],
+            8 => ["img", "attr_trnsl", "price", "pop", "cons"],
+            9 => ["img", "attr_trnsl", "cons", "price", "pop"],
+            10 => ["img", "attr_trnsl", "cons", "pop", "price"],
+            11 => ["img", "attr_trnsl", "pop", "price", "cons"],
+            12 => ["img", "attr_trnsl", "pop", "cons", "price"],
+            13 => ["img", "cons", "price", "attr_trnsl", "pop"],
+            14 => ["img", "cons", "price", "pop", "attr_trnsl"],
+            15 => ["img", "cons", "attr_trnsl", "price", "pop"],
+            16 => ["img", "cons", "attr_trnsl", "pop", "price"],
+            17 => ["img", "cons", "pop", "price", "attr_trnsl"],
+            18 => ["img", "cons", "pop", "attr_trnsl", "price"],
+            19 => ["img", "pop", "price", "attr_trnsl", "cons"],
+            20 => ["img", "pop", "price", "cons", "attr_trnsl"],
+            21 => ["img", "pop", "attr_trnsl", "price", "cons"],
+            22 => ["img", "pop", "attr_trnsl", "cons", "price"],
+            23 => ["img", "pop", "cons", "price", "attr_trnsl"],
+            24 => ["img", "pop", "cons", "attr_trnsl", "price"]
+    ];
+} else {
+    $cond_perms = [
+            1 => ["img", "price", "cons", "pop"],
+            2 => ["img", "price", "pop", "cons"],
+            3 => ["img", "cons", "price", "pop"],
+            4 => ["img", "cons", "pop", "price"],
+            5 => ["img", "pop", "price", "cons"],
+            6 => ["img", "pop", "cons", "price"]
+    ];
+}
 
 ?>
 
@@ -114,13 +136,56 @@ $json_config = json_decode(file_get_contents($json_config_path), true);
 $json_config['opt'][0]['label'] = $trialData['name_A'];
 $json_config['opt'][1]['label'] = $trialData['name_B'];
 
-// update attribute values (price, cons, pop)
-$json_config['cell'][1]['A']['txt'] = $trialData['price_A_str'];
-$json_config['cell'][1]['B']['txt'] = $trialData['price_B_str'];
-$json_config['cell'][2]['A']['txt'] = $trialData['cons_A_str'];
-$json_config['cell'][2]['B']['txt'] = $trialData['cons_B_str'];
-$json_config['cell'][3]['A']['txt'] = $trialData['pop_A_str'];
-$json_config['cell'][3]['B']['txt'] = $trialData['pop_B_str'];
+// if condition number is 1, this is the control group and everything remains unchanged
+if ($_SESSION['condnum'] == 1) {
+    // update attribute values (price, cons, pop)
+    $json_config['cell'][1]['A']['txt'] = $trialData['price_A_str'];
+    $json_config['cell'][1]['B']['txt'] = $trialData['price_B_str'];
+    $json_config['cell'][2]['A']['txt'] = $trialData['cons_A_str'];
+    $json_config['cell'][2]['B']['txt'] = $trialData['cons_B_str'];
+    $json_config['cell'][3]['A']['txt'] = $trialData['pop_A_str'];
+    $json_config['cell'][3]['B']['txt'] = $trialData['pop_B_str'];
+    // if condition number is 2, consumption is replaced by rating or emissions
+} elseif ($_SESSION['condnum'] == 2 && $_SESSION['condvar'] == 'rating') {
+    $json_config['cell'][1]['A']['txt'] = $trialData['price_A_str'];
+    $json_config['cell'][1]['B']['txt'] = $trialData['price_B_str'];
+    $json_config['cell'][2]['A']['txt'] = $trialData['rating_A_str'];
+    $json_config['cell'][2]['B']['txt'] = $trialData['rating_B_str'];
+    $json_config['cell'][2]['A']['box'] = 'Bewertung der Umweltfreundlichkeit';
+    $json_config['cell'][2]['B']['box'] = 'Bewertung der Umweltfreundlichkeit';
+    $json_config['cell'][3]['A']['txt'] = $trialData['pop_A_str'];
+    $json_config['cell'][3]['B']['txt'] = $trialData['pop_B_str'];
+} elseif ($_SESSION['condnum'] == 2 && $_SESSION['condvar'] == 'emission') {
+    $json_config['cell'][1]['A']['txt'] = $trialData['price_A_str'];
+    $json_config['cell'][1]['B']['txt'] = $trialData['price_B_str'];
+    $json_config['cell'][2]['A']['txt'] = $trialData['emission_A_str'];
+    $json_config['cell'][2]['B']['txt'] = $trialData['emission_B_str'];
+    $json_config['cell'][2]['A']['box'] = 'Emissionen';
+    $json_config['cell'][2]['B']['box'] = 'Emissionen';
+    $json_config['cell'][3]['A']['txt'] = $trialData['pop_A_str'];
+    $json_config['cell'][3]['B']['txt'] = $trialData['pop_B_str'];
+    // if condition number is 3, attribute translation is added to consumption
+} elseif ($_SESSION['condnum'] == 3 && $_SESSION['condvar'] == 'rating') {
+    $json_config['cell'][1]['A']['txt'] = $trialData['price_A_str'];
+    $json_config['cell'][1]['B']['txt'] = $trialData['price_B_str'];
+    $json_config['cell'][2]['A']['txt'] = $trialData['cons_A_str'];
+    $json_config['cell'][2]['B']['txt'] = $trialData['cons_B_str'];
+    $json_config['cell'][3]['A']['txt'] = $trialData['pop_A_str'];
+    $json_config['cell'][3]['B']['txt'] = $trialData['pop_B_str'];
+    $json_config['cell'][4]['A']['txt'] = $trialData['rating_A_str'];
+    $json_config['cell'][4]['B']['txt'] = $trialData['rating_B_str'];
+} elseif ($_SESSION['condnum'] == 3 && $_SESSION['condvar'] == 'emission') {
+    $json_config['cell'][1]['A']['txt'] = $trialData['price_A_str'];
+    $json_config['cell'][1]['B']['txt'] = $trialData['price_B_str'];
+    $json_config['cell'][2]['A']['txt'] = $trialData['cons_A_str'];
+    $json_config['cell'][2]['B']['txt'] = $trialData['cons_B_str'];
+    $json_config['cell'][3]['A']['txt'] = $trialData['pop_A_str'];
+    $json_config['cell'][3]['B']['txt'] = $trialData['pop_B_str'];
+    $json_config['cell'][4]['A']['txt'] = $trialData['emission_A_str'];
+    $json_config['cell'][4]['B']['txt'] = $trialData['emission_B_str'];
+    $json_config['cell'][4]['A']['box'] = 'Emissionen';
+    $json_config['cell'][4]['B']['box'] = 'Emissionen';
+}
 
 // update opt order 
 // the order in which to display options A and B
