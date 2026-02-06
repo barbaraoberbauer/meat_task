@@ -141,50 +141,84 @@ if ($_SESSION['condnum'] == 1) {
     // update attribute values (price, cons, pop)
     $json_config['cell'][1]['A']['txt'] = $trialData['price_A_str'];
     $json_config['cell'][1]['B']['txt'] = $trialData['price_B_str'];
+    $json_config['cell'][1]['A']['var'] = 'price_A';
+    $json_config['cell'][1]['B']['var'] = 'price_B';
     $json_config['cell'][2]['A']['txt'] = $trialData['cons_A_str'];
     $json_config['cell'][2]['B']['txt'] = $trialData['cons_B_str'];
+    $json_config['cell'][2]['A']['var'] = 'cons_A';
+    $json_config['cell'][2]['B']['var'] = 'cons_B';
     $json_config['cell'][3]['A']['txt'] = $trialData['pop_A_str'];
     $json_config['cell'][3]['B']['txt'] = $trialData['pop_B_str'];
+    $json_config['cell'][3]['A']['var'] = 'pop_A';
+    $json_config['cell'][3]['B']['var'] = 'pop_B';
     // if condition number is 2, consumption is replaced by rating or emissions
 } elseif ($_SESSION['condnum'] == 2 && $_SESSION['condvar'] == 'rating') {
     $json_config['cell'][1]['A']['txt'] = $trialData['price_A_str'];
     $json_config['cell'][1]['B']['txt'] = $trialData['price_B_str'];
+    $json_config['cell'][1]['A']['var'] = 'price_A';
+    $json_config['cell'][1]['B']['var'] = 'price_B';
     $json_config['cell'][2]['A']['txt'] = $trialData['rating_A_str'];
     $json_config['cell'][2]['B']['txt'] = $trialData['rating_B_str'];
     $json_config['cell'][2]['A']['box'] = 'Bewertung der Umweltfreundlichkeit';
     $json_config['cell'][2]['B']['box'] = 'Bewertung der Umweltfreundlichkeit';
+    $json_config['cell'][2]['A']['var'] = 'rating_A';
+    $json_config['cell'][2]['B']['var'] = 'rating_B';
     $json_config['cell'][3]['A']['txt'] = $trialData['pop_A_str'];
     $json_config['cell'][3]['B']['txt'] = $trialData['pop_B_str'];
+    $json_config['cell'][3]['A']['var'] = 'pop_A';
+    $json_config['cell'][3]['B']['var'] = 'pop_B';
 } elseif ($_SESSION['condnum'] == 2 && $_SESSION['condvar'] == 'emission') {
     $json_config['cell'][1]['A']['txt'] = $trialData['price_A_str'];
     $json_config['cell'][1]['B']['txt'] = $trialData['price_B_str'];
+    $json_config['cell'][1]['A']['var'] = 'price_A';
+    $json_config['cell'][1]['B']['var'] = 'price_B';
     $json_config['cell'][2]['A']['txt'] = $trialData['emission_A_str'];
     $json_config['cell'][2]['B']['txt'] = $trialData['emission_B_str'];
     $json_config['cell'][2]['A']['box'] = 'Emissionen';
     $json_config['cell'][2]['B']['box'] = 'Emissionen';
+    $json_config['cell'][2]['A']['var'] = 'emission_A';
+    $json_config['cell'][2]['B']['var'] = 'emission_B';
     $json_config['cell'][3]['A']['txt'] = $trialData['pop_A_str'];
     $json_config['cell'][3]['B']['txt'] = $trialData['pop_B_str'];
+    $json_config['cell'][3]['A']['var'] = 'pop_A';
+    $json_config['cell'][3]['B']['var'] = 'pop_B';
     // if condition number is 3, attribute translation is added to consumption
 } elseif ($_SESSION['condnum'] == 3 && $_SESSION['condvar'] == 'rating') {
     $json_config['cell'][1]['A']['txt'] = $trialData['price_A_str'];
     $json_config['cell'][1]['B']['txt'] = $trialData['price_B_str'];
+    $json_config['cell'][1]['A']['var'] = 'price_A';
+    $json_config['cell'][1]['B']['var'] = 'price_B';
     $json_config['cell'][2]['A']['txt'] = $trialData['cons_A_str'];
     $json_config['cell'][2]['B']['txt'] = $trialData['cons_B_str'];
+    $json_config['cell'][2]['A']['var'] = 'cons_A';
+    $json_config['cell'][2]['B']['var'] = 'cons_B';
     $json_config['cell'][3]['A']['txt'] = $trialData['pop_A_str'];
     $json_config['cell'][3]['B']['txt'] = $trialData['pop_B_str'];
+    $json_config['cell'][3]['A']['var'] = 'pop_A';
+    $json_config['cell'][3]['B']['var'] = 'pop_B';
     $json_config['cell'][4]['A']['txt'] = $trialData['rating_A_str'];
     $json_config['cell'][4]['B']['txt'] = $trialData['rating_B_str'];
+    $json_config['cell'][4]['A']['var'] = 'rating_A';
+    $json_config['cell'][4]['B']['var'] = 'rating_B';
 } elseif ($_SESSION['condnum'] == 3 && $_SESSION['condvar'] == 'emission') {
     $json_config['cell'][1]['A']['txt'] = $trialData['price_A_str'];
     $json_config['cell'][1]['B']['txt'] = $trialData['price_B_str'];
+    $json_config['cell'][1]['A']['var'] = 'price_A';
+    $json_config['cell'][1]['B']['var'] = 'price_B';
     $json_config['cell'][2]['A']['txt'] = $trialData['cons_A_str'];
     $json_config['cell'][2]['B']['txt'] = $trialData['cons_B_str'];
+    $json_config['cell'][2]['A']['var'] = 'cons_A';
+    $json_config['cell'][2]['B']['var'] = 'cons_B';
     $json_config['cell'][3]['A']['txt'] = $trialData['pop_A_str'];
     $json_config['cell'][3]['B']['txt'] = $trialData['pop_B_str'];
+    $json_config['cell'][3]['A']['var'] = 'pop_A';
+    $json_config['cell'][3]['B']['var'] = 'pop_B';
     $json_config['cell'][4]['A']['txt'] = $trialData['emission_A_str'];
     $json_config['cell'][4]['B']['txt'] = $trialData['emission_B_str'];
     $json_config['cell'][4]['A']['box'] = 'Emissionen';
     $json_config['cell'][4]['B']['box'] = 'Emissionen';
+    $json_config['cell'][4]['A']['var'] = 'emission_A';
+    $json_config['cell'][4]['B']['var'] = 'emission_B';
 }
 
 // update opt order 
