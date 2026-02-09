@@ -10,6 +10,59 @@ $condvar = $_SESSION['condvar'];
 $trialNum = $_SESSION['trialNum'];
 $timePoint = $_SESSION['timePoint'];
 
+// Define attributes and text
+$attributes = [
+        'price' => [
+                'label' => 'Kaufpreis',
+                'text'  => 'Der Marktpreis in Euro, inklusive Mehrwertsteuer (MwSt).'
+        ],
+        'energy' => [
+                'label' => 'Energieverbrauch',
+                'text'  => 'Der jährliche Stromverbrauch in Kilowattstunden (kWh) und Wasserverbrauch in Litern (l), basierend auf dem durchschnittlichen Nutzungsverhalten in Deutschland.'
+        ],
+        'popularity' => [
+                'label' => 'Beliebtheit in Deutschland',
+                'text'  => 'Die Beliebtheit der Waschmaschine bei den Kunden in Deutschland, basierend auf den Verkaufszahlen.'
+        ],
+        'rating' => [
+                'label' => 'Bewertung der Umweltfreundlichkeit',
+                'text'  => 'Die durchschnittliche Einschätzung der Umweltfreundlichkeit durch Kunden in Deutschland, basierend auf abgegebenen Bewertungen.'
+
+        ],
+        'emission' => [
+                'label' => 'CO2 Emissionen',
+                'text'  => 'Die jährlichen CO2 Emissionen in Kilogramm (kg), basierend auf dem durchschnittlichen Nutzungsverhalten in Deutschland.'
+        ]
+
+];
+
+// Define conditions
+$conditions = [
+        '1_control' => ['price', 'energy', 'popularity'],
+        '2_emission' => ['price', 'emission', 'popularity'],
+        '2_rating' => ['price', 'rating', 'popularity'],
+        '3_emission' => ['price', 'energy', 'emission', 'popularity'],
+        '3_rating' => ['price', 'energy', 'rating', 'popularity']
+];
+
+// Set current condition
+if ($_SESSION['condnum'] == 1) {
+    $currentCondition = '1_control';
+    // if condition number is 2, consumption is replaced by rating or emissions
+} elseif ($_SESSION['condnum'] == 2 && $_SESSION['condvar'] == 'rating') {
+    $currentCondition = '2_rating';
+} elseif ($_SESSION['condnum'] == 2 && $_SESSION['condvar'] == 'emission') {
+    $currentCondition = '2_emission';
+    // if condition number is 3, attribute translation is added to consumption
+} elseif ($_SESSION['condnum'] == 3 && $_SESSION['condvar'] == 'rating') {
+    $currentCondition = '3_rating';
+} elseif ($_SESSION['condnum'] == 3 && $_SESSION['condvar'] == 'emission') {
+    $currentCondition = '3_emission';
+}
+
+// Set visible attributes
+$visibleAttributes = $conditions[$currentCondition] ?? [];
+
 ?>
 
 <head>
@@ -56,9 +109,12 @@ $timePoint = $_SESSION['timePoint'];
         </p>
 
         <div class="instruction-box">
-            <p> <strong>Kaufpreis</strong>: Der Marktpreis in Euro, inklusive Mehrwertsteuer (MwSt).</p>
-            <p> <strong>Energieverbrauch</strong>: Der jährliche Stromverbrauch in Kilowattstunden (kWh) und Wasserverbrauch in Litern (l), basierend auf dem durchschnittlichen Nutzungsverhalten in Deutschland.</p>
-            <p> <strong>Beliebtheit in Deutschland</strong>: Die Beliebtheit der Waschmaschine bei den Kunden in Deutschland, basierend auf den Verkaufszahlen.</p>
+            <?php foreach ($visibleAttributes as $key): ?>
+                <p>
+                    <strong><?= $attributes[$key]['label']; ?></strong>:
+                    <?= $attributes[$key]['text']; ?>
+                </p>
+            <?php endforeach; ?>
         </div>
 
         <p> Die beiden Waschmaschinen-Modelle unterscheiden sich in allen oder manchen dieser Merkmale. </p>

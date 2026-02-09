@@ -1,7 +1,9 @@
 # Computational Mechanisms of Attribute Translations - Task
-This repository contains the code for the task of the project "Computational Mechanisms of Attribute Translations" (Study 2). The results are published in the article: TBA. Authors are [].
+This repository contains the code for the task of the project "Computational Mechanisms of Attribute Translations" (Replication study). 
+The results are published in the article: TBA. 
+Authors are Barbara Oberbauer, Ulf J.J. Hahnel, Sebastian Gluth.
 
-The osf-project and preregistration can be found here: .
+The osf-project and preregistration can be found here: https://doi.org/10.17605/OSF.IO/Z2C5E.
 
 Up until publication, this repository will be frequently updated.
 
@@ -9,14 +11,14 @@ Up until publication, this repository will be frequently updated.
 
 
 ### Content of Repository
-This repository contains the php scripts for running the task. This task may either be run on a remote server or be hosted locally. See the MouselabWEB [documentation](https://www.mouselabweb.org/index.html) or below for instructiosn on how to host it locally.
+This repository contains the php scripts for running the task. This task may either be run on a remote server or be hosted locally. See the MouselabWEB [documentation](https://www.mouselabweb.org/index.html) or below for instructions on how to host it locally.
 
 ----
 
 ### Setup Experiment
-Participants are recruited through prolific and their prolific id is added to the experiment URL. In `index.php`, participants' id `$subject` is set to either their prolific id or - in case no prolific id could be found in the URL- to 'anonymous'.     
+Participants are recruited through prolific and their prolific id is added to the experiment URL. In `index.php`, participants' id `$subject` is set to either their prolific id or - in case no prolific id can be found in the URL - to 'anonymous'.     
 
-Participants are assigned to one of three groups. The group they are assigned to is coded in `$condnum`. The control group (`condnum = 1` ) will see the attributes price, consumption, and popularity in both sessions. The replacement group (`condnum = 2`) will see an attribute translation in Session 2 that **replaces** the original attribute energy and water consumption. The addition group (`condnum = 3`) will see an attribute translation in Session 2 that is presented **in addition** to the original attriubte energy and water consumption.
+In session 2, participants are assigned to one of three groups. The group they are assigned to is coded in `$condnum`. The control group (`condnum = 1` ) will see the attributes price, consumption, and popularity in both sessions. The replacement group (`condnum = 2`) will see an attribute translation in Session 2 that **replaces** the original attribute energy and water consumption. The addition group (`condnum = 3`) will see an attribute translation in Session 2 that is presented **in addition** to the original attriubte energy and water consumption.
 
 Half of the participants in the replacement and addition group, respectively, will receive a rating as attribute translation (`condvar == 'rating'`) and the other half will see carbon emissions as attribute translation (`condvar == 'emission'`). 
 

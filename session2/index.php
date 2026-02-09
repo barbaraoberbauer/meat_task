@@ -36,6 +36,8 @@ if (($csv = fopen($csvPath, 'r')) !== false) {
         if ($row[$columns['prolific_id']] === $subject) {
             $condnum = (int)$row[$columns['condnum']];
             $condvar = $row[$columns['condvar']];
+            $_SESSION['condnum'] = $condnum;
+            $_SESSION['condvar'] = $condvar;
             $found = true;
             break;
         }
@@ -69,31 +71,25 @@ if (!$found) {
    Now randomly assign condvar based off condnum
 ------------------------------*/
 
-if ($_SESSION['condnum'] == 1) {
+// Avoid re-randomizing within a session
+if (!isset($_SESSION['condvar'])) {
 
-    $condvar = 'control';
+    if ($_SESSION['condnum'] == 1) {
 
-} else {
+        $condvar = 'control';
+        $_SESSION['condvar'] = $condvar;
 
-    // Avoid re-randomizing within a session
-    if (!isset($_SESSION['condvar'])) {
+    } else {
 
         // condition variables are either rating or emission
         $condition_variables = ['rating', 'emission'];
         $idx = rand(0, count($condition_variables) - 1);
         $condvar = $condition_variables[$idx];
+        $_SESSION['condvar'] = $condvar;
 
-    } else {
-        $condvar = $_SESSION['condvar'];
     }
 
 }
-
-/* -----------------------------
-   Store in session for later use
-------------------------------*/
-$_SESSION['condnum'] = $condnum;
-$_SESSION['condvar'] = $condvar;
 
 // Set attribute order
 // In Session 2, three or four attributes are displayed, hence there are

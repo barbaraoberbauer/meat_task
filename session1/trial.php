@@ -117,10 +117,16 @@ $json_config['opt'][1]['label'] = $trialData['name_B'];
 // update attribute values (price, cons, pop)
 $json_config['cell'][1]['A']['txt'] = $trialData['price_A_str'];
 $json_config['cell'][1]['B']['txt'] = $trialData['price_B_str'];
+$json_config['cell'][1]['A']['var'] = 'price_A';
+$json_config['cell'][1]['B']['var'] = 'price_B';
 $json_config['cell'][2]['A']['txt'] = $trialData['cons_A_str'];
 $json_config['cell'][2]['B']['txt'] = $trialData['cons_B_str'];
+$json_config['cell'][2]['A']['var'] = 'cons_A';
+$json_config['cell'][2]['B']['var'] = 'cons_B';
 $json_config['cell'][3]['A']['txt'] = $trialData['pop_A_str'];
 $json_config['cell'][3]['B']['txt'] = $trialData['pop_B_str'];
+$json_config['cell'][3]['A']['var'] = 'pop_A';
+$json_config['cell'][3]['B']['var'] = 'pop_B';
 
 // update opt order 
 // the order in which to display options A and B
