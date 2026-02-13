@@ -26,6 +26,23 @@ $orderOfTrialsPractice[] = 4;
 // Save order as session variable
 $_SESSION['orderOfTrialsPractice'] = $orderOfTrialsPractice;
 
+// Set images
+// if condition number is 1, this is the control group
+if ($_SESSION['condnum'] == 1) {
+    $image = "imgs/responding_control.png";
+    // if condition number is 2, consumption is replaced by rating or emissions
+} elseif ($_SESSION['condnum'] == 2 && $_SESSION['condvar'] == 'rating') {
+    $image = "imgs/responding_replace_rating.png";
+} elseif ($_SESSION['condnum'] == 2 && $_SESSION['condvar'] == 'emission') {
+    $image = "imgs/responding_replace_emission.png";
+    // if condition number is 3, attribute translation is added to consumption
+} elseif ($_SESSION['condnum'] == 3 && $_SESSION['condvar'] == 'rating') {
+    $image = "imgs/responding_add_rating.png";
+} elseif ($_SESSION['condnum'] == 3 && $_SESSION['condvar'] == 'emission') {
+    $image = "imgs/responding_add_emission.png";
+}
+
+
 ?>
 
 <head>
@@ -81,7 +98,7 @@ $_SESSION['orderOfTrialsPractice'] = $orderOfTrialsPractice;
         <!-- Instruction image -->
         <div style="text-align: center; margin: 20px 0;">
             <img
-                    src="imgs/responding.png"
+                    src="<?php echo $image ?>"
                     alt="Beispielansicht der Antworteingabe"
                     style="max-width: 100%; height: auto;">
         </div>
