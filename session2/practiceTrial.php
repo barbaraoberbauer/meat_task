@@ -85,6 +85,21 @@ if ($_SESSION['condnum'] == 3) {
     ];
 }
 
+// Set possible tasks
+if ($_SESSION['condnum'] == 1) {
+    $possibleTrialNumFixed = [1, 2, 3, 6];
+    // if condition number is 2, consumption is replaced by rating or emissions
+} elseif ($_SESSION['condnum'] == 2 && $_SESSION['condvar'] == 'rating') {
+    $possibleTrialNumFixed = [1, 2, 4, 6];
+} elseif ($_SESSION['condnum'] == 2 && $_SESSION['condvar'] == 'emission') {
+    $possibleTrialNumFixed = [1, 2, 5, 6];
+    // if condition number is 3, attribute translation is added to consumption
+} elseif ($_SESSION['condnum'] == 3 && $_SESSION['condvar'] == 'rating') {
+    $possibleTrialNumFixed = [1, 2, 3, 4, 6];
+} elseif ($_SESSION['condnum'] == 3 && $_SESSION['condvar'] == 'emission') {
+    $possibleTrialNumFixed = [1, 2, 3, 5, 6];
+}
+
 
 ?>
 
@@ -99,7 +114,7 @@ $csv = fopen(filename: $csvPath, mode: 'r'); // open csv for reading
 $header = fgetcsv(stream: $csv, separator: ';'); // read header row
 
 // Get the trial number we need from the randomized order
-$fixedTrialNumber = $orderOfTrials[$trialNum - 1]; // -1 because array is 0-indexed
+$fixedTrialNumber = $possibleTrialNumFixed[$orderOfTrials[$trialNum - 1]-1]; // -1 because array is 0-indexed
 
 // variable to hold trial data
 $trialData = null;
@@ -245,6 +260,12 @@ switch ($trialData['rule']) {
     case 'most_ecological':
         $correctChoice = ($trialData['cons_A'] < $trialData['cons_B']) ? "A" : "B";
         break;
+    case 'best_rating':
+        $correctChoice = ($trialData['cons_A'] < $trialData['cons_B']) ? "A" : "B";
+        break;
+    case 'least_emissions':
+        $correctChoice = ($trialData['cons_A'] < $trialData['cons_B']) ? "A" : "B";
+        break;
     case 'any':
         $correctChoice = ""; // both choices are possible
         break;
@@ -259,9 +280,13 @@ switch ($trialData['rule']) {
 // If at end of the experiment, go to thanks.html
 // Otherwise, go to intertrial.html
 $nextPage = "setAfterConfirm";
-if ($trialNum == 4) {
+if (($_SESSION['condnum'] == 1 || $_SESSION['condnum'] == 2) && $trialNum == 4) {
     $nextPage = "beginExperiment.php";
-} 
+}
+
+if ($_SESSION['condnum'] == 3 && $trialNum == 5) {
+    $nextPage = "beginExperiment.php";
+}
 
 // Create a session variable that confirms that the trial page has been visited
 // This variable will be used on the inter trial page again. 
