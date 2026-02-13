@@ -15,16 +15,40 @@ $trialNumPractice = 0;
 $_SESSION['trialNumPractice'] = $trialNumPractice;
 
 // Set order of trials practice
-// Trials 1–3 should be randomized
+// Trials 1–3 (1-4 for addition group) should be randomized
 // Set order here to make it possible for participants to repeat instructions and practice trials
-$orderOfTrialsPractice = range(1, 3);
-shuffle($orderOfTrialsPractice);
+if ($_SESSION['condnum'] == 3) {
+    $orderOfTrialsPractice = range(1, 4);
+    shuffle($orderOfTrialsPractice);
+    // preference trial should always be last
+    $orderOfTrialsPractice[] = 5;
 
-// Trial 4 should always be last
-$orderOfTrialsPractice[] = 4;
+} else {
+    $orderOfTrialsPractice = range(1, 3);
+    shuffle($orderOfTrialsPractice);
+    // preference trial should always be last
+    $orderOfTrialsPractice[] = 4;
+}
 
 // Save order as session variable
 $_SESSION['orderOfTrialsPractice'] = $orderOfTrialsPractice;
+
+// Set images
+// if condition number is 1, this is the control group
+if ($_SESSION['condnum'] == 1) {
+    $image = "imgs/responding_control.png";
+    // if condition number is 2, consumption is replaced by rating or emissions
+} elseif ($_SESSION['condnum'] == 2 && $_SESSION['condvar'] == 'rating') {
+    $image = "imgs/responding_replace_rating.png";
+} elseif ($_SESSION['condnum'] == 2 && $_SESSION['condvar'] == 'emission') {
+    $image = "imgs/responding_replace_emission.png";
+    // if condition number is 3, attribute translation is added to consumption
+} elseif ($_SESSION['condnum'] == 3 && $_SESSION['condvar'] == 'rating') {
+    $image = "imgs/responding_add_rating.png";
+} elseif ($_SESSION['condnum'] == 3 && $_SESSION['condvar'] == 'emission') {
+    $image = "imgs/responding_add_emission.png";
+}
+
 
 ?>
 
@@ -81,7 +105,7 @@ $_SESSION['orderOfTrialsPractice'] = $orderOfTrialsPractice;
         <!-- Instruction image -->
         <div style="text-align: center; margin: 20px 0;">
             <img
-                    src="imgs/responding.png"
+                    src="<?php echo $image ?>"
                     alt="Beispielansicht der Antworteingabe"
                     style="max-width: 100%; height: auto;">
         </div>

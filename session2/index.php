@@ -14,6 +14,56 @@ if (empty($_GET['PROLIFIC_PID'])) {
 } else {
     $subject = $_GET['PROLIFIC_PID'];
 }
+
+// --------------------------------------------------------- COMMENT OUT
+
+// Define valid subject IDs
+$valid_ids = [
+        "control1",
+        "rating2",
+        "rating3",
+        "emission2",
+        "emission3",
+];
+
+// If no PROLIFIC_PID and no form submission → show form
+if (empty($_GET['PROLIFIC_PID']) && empty($_POST['subject_id'])) {
+    ?>
+    <html>
+    <head>
+        <title>Enter Password</title>
+    </head>
+    <body>
+    <h2>Please enter your password</h2>
+    <form method="post" action="">
+        <label for="subject_id">Password:</label>
+        <input type="text" id="subject_id" name="subject_id" required>
+        <button type="submit">Submit</button>
+    </form>
+    </body>
+    </html>
+    <?php
+    exit();
+}
+
+// If form was submitted
+if (!empty($_POST['subject_id'])) {
+    $subject = trim($_POST['subject_id']);
+
+    // Check if ID is valid
+    if (!in_array($subject, $valid_ids)) {
+        echo "<h2>You have no permission to enter this study.</h2>";
+        exit();
+    }
+
+} elseif (!empty($_GET['PROLIFIC_PID'])) {
+    $subject = $_GET['PROLIFIC_PID'];
+} else {
+    $subject = $_SESSION['subject'] ?? 'anonymous';
+}
+
+// -------------------------------------------------- COMMENT OUT
+
 $_SESSION['subject'] = $subject;
 
 // Set condition number (fixed) and attribute translation based off of the condition_assignment.csv
