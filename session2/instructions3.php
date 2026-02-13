@@ -10,6 +10,22 @@ $condvar = $_SESSION['condvar'];
 $trialNum = $_SESSION['trialNum'];
 $timePoint = $_SESSION['timePoint'];
 
+// Set images
+// if condition number is 1, this is the control group
+if ($_SESSION['condnum'] == 1) {
+    $image = "imgs/instr_open_attributes.png";
+    // if condition number is 2, consumption is replaced by rating or emissions
+} elseif ($_SESSION['condnum'] == 2 && $_SESSION['condvar'] == 'rating') {
+    $image = "imgs/instr_open_attributes_replace_rating.png";
+} elseif ($_SESSION['condnum'] == 2 && $_SESSION['condvar'] == 'emission') {
+    $image = "imgs/instr_open_attributes_replace_emission.png";
+    // if condition number is 3, attribute translation is added to consumption
+} elseif ($_SESSION['condnum'] == 3 && $_SESSION['condvar'] == 'rating') {
+    $image = "imgs/instr_open_attributes_add_rating.png";
+} elseif ($_SESSION['condnum'] == 3 && $_SESSION['condvar'] == 'emission') {
+    $image = "imgs/instr_open_attributes_add_emission.png";
+}
+
 ?>
 
 <head>
@@ -58,7 +74,7 @@ $timePoint = $_SESSION['timePoint'];
 	<!-- Instruction image -->
 	<div style="text-align: center; margin: 20px 0;">
     	<img 
-        	src="imgs/instr_open_attributes.png" 
+        	src="<?php echo $image ?>"
         	alt="Beispielansicht der Informationsfelder"
         	style="max-width: 100%; height: auto;">
 	</div>
