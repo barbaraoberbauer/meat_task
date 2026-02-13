@@ -10,6 +10,57 @@ $condvar = $_SESSION['condvar'];
 $trialNum = $_SESSION['trialNum'];
 $timePoint = $_SESSION['timePoint'];
 
+// Define practice instructions
+$instructions = [
+        'price' => [
+                'text'  => 'Wählen Sie das <strong>günstigste</strong> Modell.'
+        ],
+        'energy' => [
+                'text'  => 'Wählen Sie das Modell mit dem <strong>geringsten</strong> Energieverbrauch.'
+        ],
+        'popularity' => [
+                'text'  => 'Wählen Sie das <strong>beliebteste</strong> Modell.'
+        ],
+        'rating' => [
+                'text'  => 'Wählen Sie das Modell mit der <strong>besten</strong> Bewertung der Umweltfreundlichkeit.'
+
+        ],
+        'emission' => [
+                'text'  => 'Wählen Sie das Modell mit den <strong>geringsten</strong> CO2 Emissionen.'
+        ],
+        'any' => [
+                'text'  => 'Keine Anweisung - wählen Sie das Modell, <strong>das Sie bevorzugen</strong>.'
+        ]
+
+];
+
+// Define conditions
+$conditions = [
+        '1_control' => ['price', 'popularity', 'energy', 'any'],
+        '2_emission' => ['price', 'popularity', 'emission', 'any'],
+        '2_rating' => ['price', 'popularity', 'rating', 'any'],
+        '3_emission' => ['price', 'popularity', 'energy', 'emission', 'any'],
+        '3_rating' => ['price', 'popularity', 'energy', 'rating', 'any']
+];
+
+// Set current condition
+if ($_SESSION['condnum'] == 1) {
+    $currentCondition = '1_control';
+    // if condition number is 2, consumption is replaced by rating or emissions
+} elseif ($_SESSION['condnum'] == 2 && $_SESSION['condvar'] == 'rating') {
+    $currentCondition = '2_rating';
+} elseif ($_SESSION['condnum'] == 2 && $_SESSION['condvar'] == 'emission') {
+    $currentCondition = '2_emission';
+    // if condition number is 3, attribute translation is added to consumption
+} elseif ($_SESSION['condnum'] == 3 && $_SESSION['condvar'] == 'rating') {
+    $currentCondition = '3_rating';
+} elseif ($_SESSION['condnum'] == 3 && $_SESSION['condvar'] == 'emission') {
+    $currentCondition = '3_emission';
+}
+
+// Set visible attributes
+$visibleInstructions = $conditions[$currentCondition] ?? [];
+
 ?>
 
 <head>
@@ -63,12 +114,13 @@ $timePoint = $_SESSION['timePoint'];
 
         <p>Die Anweisungen können lauten:</p>
 
-        <div class="instruction-box">
-            <p>Wählen Sie das <strong>günstigste</strong> Modell.</p>
-            <p>Wählen Sie das <strong>beliebteste</strong> Modell.</p>
-            <p>Wählen Sie das Modell mit dem <strong>geringsten</strong> Energieverbrauch.</p>
-            <p>Keine Anweisung – wählen Sie das Modell, <strong>das Sie bevorzugen</strong>.</p>
-        </div>
+            <div class="instruction-box">
+                <?php foreach ($visibleInstructions as $key): ?>
+                    <p>
+                        <?= $instructions[$key]['text']; ?>
+                    </p>
+                <?php endforeach; ?>
+            </div>
 
         <p>Sie müssen sich diese Anweisungen nicht merken – sie werden jeweils oben auf dem Bildschirm angezeigt.<br>
             Die Reihenfolge ist zufällig.
