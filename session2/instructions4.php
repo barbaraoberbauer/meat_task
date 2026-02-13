@@ -15,13 +15,20 @@ $trialNumPractice = 0;
 $_SESSION['trialNumPractice'] = $trialNumPractice;
 
 // Set order of trials practice
-// Trials 1–3 should be randomized
+// Trials 1–3 (1-4 for addition group) should be randomized
 // Set order here to make it possible for participants to repeat instructions and practice trials
-$orderOfTrialsPractice = range(1, 3);
-shuffle($orderOfTrialsPractice);
+if ($_SESSION['condnum'] == 3) {
+    $orderOfTrialsPractice = range(1, 4);
+    shuffle($orderOfTrialsPractice);
+    // preference trial should always be last
+    $orderOfTrialsPractice[] = 5;
 
-// Trial 4 should always be last
-$orderOfTrialsPractice[] = 4;
+} else {
+    $orderOfTrialsPractice = range(1, 3);
+    shuffle($orderOfTrialsPractice);
+    // preference trial should always be last
+    $orderOfTrialsPractice[] = 4;
+}
 
 // Save order as session variable
 $_SESSION['orderOfTrialsPractice'] = $orderOfTrialsPractice;
