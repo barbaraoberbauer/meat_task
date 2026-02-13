@@ -13,7 +13,7 @@ $timePoint = $_SESSION['timePoint'];
 // Set images
 // if condition number is 1, this is the control group
 if ($_SESSION['condnum'] == 1) {
-    $image = "imgs/instr_open_attributes.png";
+    $image = "imgs/instr_open_attributes_control.png";
     // if condition number is 2, consumption is replaced by rating or emissions
 } elseif ($_SESSION['condnum'] == 2 && $_SESSION['condvar'] == 'rating') {
     $image = "imgs/instr_open_attributes_replace_rating.png";
