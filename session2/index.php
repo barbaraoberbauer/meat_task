@@ -16,6 +16,7 @@ if (empty($_GET['PROLIFIC_PID'])) {
 }
 
 // --------------------------------------------------------- COMMENT OUT
+/*
 
 // Define valid subject IDs
 $valid_ids = [
@@ -62,6 +63,7 @@ if (!empty($_POST['subject_id'])) {
     $subject = $_SESSION['subject'] ?? 'anonymous';
 }
 
+*/
 // -------------------------------------------------- COMMENT OUT
 
 $_SESSION['subject'] = $subject;
@@ -194,11 +196,12 @@ shuffle(array: $orderOfTrials);
 // save orderOfTrials as a session variable
 $_SESSION['orderOfTrials'] = $orderOfTrials;
 
+/*
 var_dump($subject, $condnum, $condvar);
 print_r($subject);
 print_r($condnum);
 print_r($condvar);
-
+*/
 ?>
 
 <!DOCTYPE html>
