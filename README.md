@@ -1,5 +1,5 @@
-# Computational Mechanisms of Attribute Translations - Task
-This repository contains the code for the task of the project "Computational Mechanisms of Attribute Translations" (Replication study). 
+# Computational modeling reveals dissociable mechanisms of attribute translations - Task
+This repository contains the code for the task of the project "Computational modeling reveals dissociable mechanisms of attribute translations" (Study 2). 
 The results are published in the article: TBA. 
 Authors are Barbara Oberbauer, Ulf J.J. Hahnel, Sebastian Gluth.
 
