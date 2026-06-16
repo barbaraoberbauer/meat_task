@@ -223,7 +223,7 @@ print_r($condvar);
         //override defaults
         mlweb_outtype = "CSV"; // must match what save.php expects
         mlweb_fname = "mlwebform";
-        chkFrm = true; // enables validation
+        chkFrm = false; // enables validation
         warningTxt = "Some questions have not been answered. Please answer all questions before continuing!";
     </script>
 	
