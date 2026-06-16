@@ -64,3 +64,11 @@ You can create tables with different names within the same database for differen
 (using the create_table.php script).
 - a subdirectory called tmp with read/write access for all users.
 You might have to set these priorities yourself using an FTP program (chmod 777 on the tmp folder). This is needed for the datalyser.
+
+#### Corresponding Author
+
+Barbara Oberbauer, barbara.oberbauer@uni-hamburg.de
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20718470.svg)](https://doi.org/10.5281/zenodo.20718470)
+
+
