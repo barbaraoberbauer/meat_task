@@ -1,6 +1,6 @@
 # Computational modeling reveals dissociable mechanisms of attribute translations - Task
 This repository contains the code for the task of the project "Computational modeling reveals dissociable mechanisms of attribute translations" (Study 2). 
-The results are published in the article: TBA. 
+The results are published in the article: https://doi.org/10.1038/s44271-026-00549-x. 
 Authors are Barbara Oberbauer, Ulf J.J. Hahnel, Sebastian Gluth.
 
 The osf-project and preregistration can be found here: https://doi.org/10.17605/OSF.IO/Z2C5E.
